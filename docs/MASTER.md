@@ -1,6 +1,6 @@
 # MASTER -- every experiment
 
-_47 experiments across 10 domains · 46 done · 0 running · 1 blocked · repo `bahira/experiments` · dashboard https://bahira.github.io/experiments/_
+_47 experiments across 10 domains · 47 done · 0 running · 0 blocked · repo `bahira/experiments` · dashboard https://bahira.github.io/experiments/_
 
 Every number comes from a real run. Negative results are kept. Statuses: done = measured, blocked = needs a resource.
 
@@ -23,9 +23,9 @@ _agent `sentinel` · 2026-12-10 · report `I-09-xpv4-real-data.md`_
 
 ## compression  (7)
 
-### ⛔ G1 · ZipNN roundtrip bit-exact?
-**metric:** `UNVERIFIED`
-75% of bytes differ; multiset changes; u16 reads inconsistent -> unsafe decompress buffer in the mingw build. Needs an official wheel.
+### ✅ G1 · ZipNN roundtrip bit-exact?
+**metric:** `bit-exact on official wheel 0.1.1 (4 dtypes + weight matrix)`
+On the mingw build (0.5.4) the roundtrip was NOT bit-exact: 75% of bytes differed and u16 reads were inconsistent -> unsafe decompress buffer. With the official wheel (zipnn 0.1.1, pip --only-binary) the roundtrip is bit-exact for float32, float16, uint8, int16 and a weight-like matrix (ratios 1.17-3.06). The old verdict was a build problem, not ZipNN.
 _agent `sentinel` · 2026-12-10 · report `G1-zipnn-roundtrip.md`_
 
 ### ✅ G2-G4 · Fair 1-thread throughput + N-run stats
