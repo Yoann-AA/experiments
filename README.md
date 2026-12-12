@@ -74,6 +74,19 @@ Scripts use absolute paths from the author's machine and need local models in th
 the private `xeno_py` codec. Adapt `sys.path` / `CKPT` to your setup. `docs/gen_chart.py`
 regenerates the overview chart from `docs/feed.json`.
 
+## Quickstart (checks)
+
+Everything CI runs, locally:
+
+```bash
+pip install -r requirements.txt
+python docs/check_feed.py      # feed schema, ids, domains/agents, report files, README links
+python docs/marginals.py       # every marginal sums to the number of experiments
+python docs/gen_chart.py && python docs/gen_master.py
+python -m pytest tests -q      # regression tests (pinned headline numbers, determinism)
+python tools/feed_query.py --local
+```
+
 ## License
 
 MIT for the scripts in this repo.

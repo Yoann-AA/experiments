@@ -1,0 +1,7 @@
+# Runtime dependencies of the checked-in tooling and tests.
+# The experiments themselves pull heavier stacks (torch, scipy, ...) -- each script
+# states what it needs; keep this file to what CI and the repo tools require.
+numpy>=1.24
+psutil>=5.9
+jsonschema>=4.18
+pytest>=7.4
