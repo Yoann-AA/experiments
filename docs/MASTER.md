@@ -194,8 +194,8 @@ Power traces are exact conjugacy invariants (57 distinct spectra/2000 braids); T
 _agent `sentinel` · 2026-12-11 · report `J-batch3-bounds-shannon.md`_
 
 ### ✅ J-37 · INVARIANTS-NUMERIQUES-VRAM
-**metric:** `L_inf=0 invariants on CPU; T4 speedups scan 30420x, minp 8.02x, tree 24.77x, rmsnorm 2.07x`
-MLA absorption 9e-16, chunked CE exactly equal (4x peak logits), INT4 KV bound S/2 holds (8x bandwidth), Blelloch scan 2e-12, Min-P mask identical, RoPE 4e-16, Amdahl 1.855 = claimed 1.85. T4 (torch 2.14.1+cu130) measured: scan 30419.9x vs 452.61 claimed (BUT L_inf = nan -- the parallel-scan formula overflows, so the speedup is NOT valid), minp 8.02x vs 3.39 (masks identical), tree 24.77x vs 17.68 (L_inf 9.5e-7), fused RMSNorm Triton 2.07x vs 5.39 (L_inf 7.2e-7); Amdahl with the measured numbers 1.812 vs 1.855.
+**metric:** `L_inf<=7e-7 invariants on CPU; T4 speedups scan 2500x, minp 10.27x, tree 25.90x, rmsnorm 2.07x`
+MLA absorption 9e-16, chunked CE exactly equal (4x peak logits), INT4 KV bound S/2 holds (8x bandwidth), Blelloch scan 2e-12, Min-P mask identical, RoPE 4e-16, Amdahl 1.855 = claimed 1.85. T4 (torch 2.14.1+cu130) measured with finite L_inf on every claim: overflow-free scan 2500.03x vs 452.61 claimed (L_inf 6.0e-7), minp 10.27x vs 3.39 (masks identical), tree 25.90x vs 17.68 (L_inf 9.5e-7), fused RMSNorm Triton 2.07x vs 5.39 (L_inf 7.2e-7, kernel not tuned); Amdahl with the measured numbers 1.821 vs 1.855. An earlier v1 scan reported 30419.9x with L_inf = nan (formula overflow) and is discarded.
 _agent `sentinel` · 2026-12-11 · report `J-batch7-spear-invariants.md`_
 
 ### ✅ J-38 · GROUNDED-SPEAR (E8, Cardano, W1)
