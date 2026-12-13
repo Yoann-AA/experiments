@@ -190,7 +190,7 @@ _agent `sentinel` · 2026-12-11 · report `J-batch12-goal-ideas.md`_
 
 ### ✅ J-35 · XENO-KNOT-B3 (Fibonacci braiding)
 **metric:** `power-trace invariant 4.6e-16; T-fid 0.997@L16`
-Power traces are exact conjugacy invariants (57 distinct spectra/2000 braids); T-gate fidelity rises with braid length then plateaus (random search, not the paper compiler).
+Power traces are exact conjugacy invariants (57 distinct spectra/2000 braids); T-gate fidelity rises with braid length then plateaus (random search, not the paper compiler). Scale-up (J35-scaleup.md): 58 named knots + 8000 stress words to length 1000, max error 9.5e-13 against 4 independent paths (spectral, Newton recurrence, exact determinant, unitarity).
 _agent `sentinel` · 2026-12-11 · report `J-batch3-bounds-shannon.md`_
 
 ### ✅ J-37 · INVARIANTS-NUMERIQUES-VRAM

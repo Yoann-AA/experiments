@@ -90,7 +90,7 @@
      "metric": "0 points below Shannon, gap +0.845 bits", "detail": "Gaussian source, Lloyd-Max 1-8 bits: every empirical (rate,distortion) point respects R(D)=0.5log2(s2/D); scalar quantizer is 0.845 bits suboptimal on average.",
      "report": "J-batch3-bounds-shannon.md", "agent": "sentinel", "date": "2026-12-11"},
     {"id": "J-35", "title": "XENO-KNOT-B3 (Fibonacci braiding)", "domain": "ml", "status": "done",
-     "metric": "power-trace invariant 4.6e-16; T-fid 0.997@L16", "detail": "Power traces are exact conjugacy invariants (57 distinct spectra/2000 braids); T-gate fidelity rises with braid length then plateaus (random search, not the paper compiler).",
+     "metric": "power-trace invariant 4.6e-16; T-fid 0.997@L16", "detail": "Power traces are exact conjugacy invariants (57 distinct spectra/2000 braids); T-gate fidelity rises with braid length then plateaus (random search, not the paper compiler). Scale-up (J35-scaleup.md): 58 named knots + 8000 stress words to length 1000, max error 9.5e-13 against 4 independent paths (spectral, Newton recurrence, exact determinant, unitarity).",
      "report": "J-batch3-bounds-shannon.md", "agent": "sentinel", "date": "2026-12-11"},
     {"id": "J-07", "title": "Tensor-Train contraction (bound-pruned)", "domain": "ml", "status": "done",
      "metric": "exact 3.2e-13; low-rank 51x smaller", "detail": "TT inner product exact vs dense; random tensor full-rank (no win), low-rank(2) tensor 80 vs 4096 elements (51x) at 1e-14.",
