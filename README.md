@@ -26,9 +26,9 @@ Ground rule: **no unmeasured numbers**. A result is only "done" when a run prove
 |---|---|---|
 | XENO weight compression (Qwen2.5-0.5B, 169 BF16 tensors) | ratio **0.6664** bit-exact vs zstd-19 0.7714, lzma-9 0.7078 | XENO wins on ratio, ~76-107x faster |
 | ZipNN baseline | ratio 0.6661 @ 296 MB/s | ties XENO on ratio, faster -> scope claim to zstd/lzma |
-| ZipNN roundtrip | 75% of bytes differ on the mingw build | **UNVERIFIED** (not lossless-proven here) |
+| ZipNN roundtrip | bit-exact on the official wheel 0.1.1 (4 dtypes + weight matrix) | TRUE — the earlier non-exact bytes came from the mingw build |
 | E=0 / degenerate buckets | bit-exact, no crash, floor 0.5031 | TRUE |
-| XPv4 argmax on real Q,K,V | 4/16 (int8) -> 0/16 (int4) -> **16/16 (FP32)** | cause = tier-0 key quantization; pruning sound (30x kept) |
+| XPv4 argmax on real Q,K,V | 4/16 (int8) -> 0/16 (int4) -> **16/16 exact with FP32 rerank** (5.6x) | int8 selection is the limit; the earlier "cause = tier-0 quantization" was an election bug (see I-09) |
 | Plato's Key, same family (base<->instruct) | cosine **0.9968**, retrieval top-8 **99.8%** | TRUE |
 | Plato's Key, cross-family (Qwen<->distilgpt2) | cosine **-0.003 -> 0.854**, top-8 65% | TRUE (partial) |
 | Plato's Key, brain MRI images | cosine **0.23 -> 0.62**, top-8 92% (2169 imgs) | TRUE |
@@ -39,6 +39,15 @@ Ground rule: **no unmeasured numbers**. A result is only "done" when a run prove
 | blind-isometry search | argmax invariant; **R recoverable** (cos 1.0) | TRUE (obfuscation, not encryption) |
 | repulsive partition ascent | NN dist **1.76x**, log-density -11.7 | TRUE (qualitative) |
 | local kernel ridge | KRR 0.27 vs **MLP 0.0093** | MLP wins (contradicts paper) |
+
+## Benchmarks on Actions
+
+The heavy corpus scripts run on GitHub-hosted runners (free on public repos) instead of a
+laptop: `gh workflow run bench.yml -f scripts="j36_hear_the_drum j31_les_turbulence"`
+(or any names under `science/`, without `.py`). The workflow runs them on `ubuntu-latest`
+and commits each stdout under `docs/bench/actions/<script>.txt`, so the results are
+readable from the repository. `ci.yml` validates the feed and runs the test suite on
+every push.
 
 ## Layout
 
