@@ -72,5 +72,8 @@ for k in ("xeno", "zstd", "lzma"):
     print(f"  {k:5s} {s[k]/1e6:7.1f} MB  ratio {s[k]/s['raw']:.4f}  "
           f"speed {s['raw']/1e6/max(s['t'+k[0]], 1e-9):7.1f} MB/s")
 print("  XENO roundtrip: bit-exact on every tensor")
-from common import save_json
-save_json("e07_weight_compression.json", s)
+try:
+    from common import save_json
+    save_json("e07_weight_compression.json", s)
+except ImportError:
+    print("(common.py not importable here: summary printed only, per-tensor data in e07_per_tensor.jsonl)")

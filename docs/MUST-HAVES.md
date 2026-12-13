@@ -1,0 +1,82 @@
+# MUST-HAVES - les 50 chantiers prioritaires
+
+Objectif : ce qui rend ce projet précurseur, classé en trois paliers (TOP 10, TOP 25,
+TOP 50), calibré pour cette machine : 2 cœurs, 16 Go, pas de GPU, plus GitHub Actions
+(gratuit sur les dépôts publics). Règle : un item n'est « fait » que mesuré - un chiffre,
+une commande, une preuve. Jamais déclaré.
+
+Légende faisabilité : **L** local · **A** Actions CI · **D** dataset · **C** compute · **S** spec à lire.
+Effort : ⚡ < 1 h · ⏱ une demi-journée · 🐘 plusieurs jours.
+
+## TOP 10 - maintenant (le socle)
+
+| # | Chantier | Pourquoi c'est précurseur | Fais. | Effort | Fini quand |
+|---|---|---|---|---|---|
+| M-01 | Racine du 4/16 de l'argmax XPv4 | L'écart synthétique→réel est LE résultat du Paper 2 ; sans la cause, pas de claim | L | ⚡ | verdict A/B/C prouvé avec chiffres (`docs/bench/J02-root-cause.md`) |
+| M-02 | Probe int8 exacte à coût int8 (correction du biais de quantification) | Un argmax exact sans payer le FP32 : c'est l'innovation du kernel | L | ⏱ | hits int8 = hits FP32 à B=16, et speedup mesuré ≥ int8 actuel |
+| M-03 | Garde-fou anti-donnée-périmée | Le `.bin` T=4096 avait été écrasé par T=8960 : tout run était faux sans erreur | L | ⚡ | un script vérifie le hash du `.bin` contre le npz avant chaque run |
+| M-04 | Baseline zstd (I-05) + rapport Paper 1 final | Ferme le dernier trou du Paper 1 : XENO vs zstd vs lzma vs ZipNN sur le même checkpoint | L | ⏱ | ratios + MB/s des 4 codecs sur Qwen2.5-0.5B, roundtrip bit-exact |
+| M-05 | CI comme banc principal (bench.yml) | Toute l'inférence et les benchmarks tournent là-bas, gratuitement, sans bloquer | A | ⚡ | workflow dispatchable, résultats re-committés, badge dans le README |
+| M-06 | Plato sur vrais hidden states à D≠128 | Croise les deux axes jamais croisés : généralisation en D ET données réelles | L | ⏱ | s et R retrouvés sur Qwen pour D=64/128/256, cos > 0.99 |
+| M-07 | XPv4 à contexte long sur la CI (T=8960, puis plus) | La courbe hits/speedup vs T est le vrai argument de rétention | A | ⏱ | courbe mesurée à T = 4096 / 8960 / au-delà |
+| M-08 | J-03 : critère d'élagage alternatif (borne duale) | Le paper promet de l'élagage exact ; on n'a pas reproduit le leur | L | ⏱ | critère prouvé 0 faux négatif + taux d'élagage mesuré |
+| M-09 | Dashboard complet (aucune expérience orpheline) | La crédibilité du projet tient à la traçabilité de chaque chiffre | A | ⚡ | chaque mesure a une entrée de feed + rapport, `check_feed` vert |
+| M-10 | Brouillon de soumission Paper 1 (XENO) | Transforme les mesures en livrable publiable | S | 🐘 | draft avec uniquement des claims mesurés + table de résultats |
+
+## TOP 25 - ensuite (les approfondissements)
+
+| # | Chantier | Pourquoi | Fais. | Effort | Fini quand |
+|---|---|---|---|---|---|
+| M-11 | J-09 retrieval à 16M/64M sur la CI | La mémoire est le seul obstacle (runner 16 Go) | A | ⏱ | recall exact + % ouvert à 16M |
+| M-12 | J-10 à 2^23 sur la CI | Pousse la queue de la courbe sous-linéaire | A | ⏱ | exactitude maintenue, temps mesuré |
+| M-13 | J-33 spin-glass 28-32 qubits | La frontière exacte vs heuristique se déplace avec n | L | ⏱ | Emin exact à n plus grand, % élagué, temps |
+| M-14 | Atlas XPv4 par couche/tête sur Qwen | Où l'argmax int8 casse : couche 0 seulement ou partout ? | L | ⏱ | table hits par couche |
+| M-15 | XPv4 int4 vs int8 : erreur par D | Rend la dégradation quantifiée, pas anecdotique | L | ⚡ | table D × précision |
+| M-16 | Plato D=1024 sur la CI | Le coût cubique passe mieux là-bas | A | ⚡ | RESULT: PASS à D=1024, temps |
+| M-17 | Validation AVX-512 vs AVX2 (entiers identiques) | Un invariant silencieux s'il casse | L | ⚡ | égalité bit à bit sur bancs aléatoires |
+| M-18 | J-05 Shannon RD à D plus grand | La frontière exacte tient-elle en grande dimension ? | L | ⏱ | 0 point sous Shannon, écart mesuré |
+| M-19 | J-13 LID sur un 2e modèle | Le LID 809→2.5 est-il un artefact du modèle ? | L | ⏱ | même forme de courbe ou non |
+| M-20 | J-25 Heston : biais non résolu | Le seul chiffre du corpus avec un biais explicite | L | ⏱ | biais < 1 SE ou biais documenté quantifié |
+| M-21 | J-31 LES : 3 sous-grilles comparées | La convergence grille était « non concluante » | L | ⏱ | erreur sous-grille vs DNS par résolution |
+| M-22 | J-30 exoplanet : 2e molécule | Le mask dans 1σ sur CH4 mais pas Teq : généralise ? | L | ⏱ | posterior vs MCMC sur 2e espèce |
+| M-23 | XENO vs ZipNN sur Llama-3 | Un seul modèle réel ne fait pas une généralité | D | ⏱ | ratios sur un 2e checkpoint |
+| M-24 | NEGATIVE-RESULTS consolidé | Les négatifs sont un actif, s'ils sont indexés | L | ⚡ | `docs/NEGATIVE-RESULTS.md` + entrée feed |
+| M-25 | Repro checker local vs CI | Le CI devient la référence, le local le vérifie | A | ⚡ | `tools/repro_check.py` compare stdout hors timings |
+
+## TOP 50 - la suite (la couverture)
+
+| # | Chantier | Pourquoi | Fais. | Effort |
+|---|---|---|---|---|
+| M-26 | J-06 FMM à D=32/48 : la courbe du curse | 5.6x @D=2 → 1.0x @D=64 : où exactement ? | L | ⚡ |
+| M-27 | J-07 TT à rangs plus élevés | La borne exacte tient-elle hors du faible rang ? | L | ⚡ |
+| M-28 | J-08 marginalisation à 2^21 | Le 3257x était à échelle réduite | L | ⏱ |
+| M-29 | J-11 CP : init multiple | Le résultat « monotone, suboptimal » mérite un contre-exemple | L | ⚡ |
+| M-30 | J-12 flow : courbe de convergence en pas | Le « convergé à ~50 pas » est un point, pas une courbe | L | ⚡ |
+| M-31 | J-14 repulsive : température | La KL vs référence dépend du réglage | L | ⚡ |
+| M-32 | J-15 blind isometry : bruit croissant | La récupération de R tient-elle avec du bruit ? | L | ⚡ |
+| M-33 | J-16 radiance : scène plus grande | 48 % de chunks ouverts : à confirmer | L | ⚡ |
+| M-34 | J-17 RFF : ratio OMP vs N | 3.03x : à quelle taille ? | L | ⚡ |
+| M-35 | J-18 KRR : D plus grand | Le MLP 10x meilleur : à tout réglage ? | L | ⏱ |
+| M-36 | J-19 MPPI : seeds sur la CI | Le K-sweep non monotone mérite des seeds | A | ⚡ |
+| M-37 | J-20 synth : grammaire plus difficile | 54 candidats exacts : sur quoi ? | L | ⏱ |
+| M-38 | J-21 causal : rung 4 | Rung-3 = Rung-2 : jusqu'où ? | L | ⏱ |
+| M-39 | J-22 DP : composition | e^eps exact pour une mécanisme, composé ? | L | ⚡ |
+| M-40 | J-23 Kessler : orbites hautes | Fermeture 2e-13 à basse altitude | L | ⚡ |
+| M-41 | J-27 CRISPR : guides réels | BVH exact mais plus lent que la brute : sur données réelles ? | D | ⏱ |
+| M-42 | J-28 acoustique : hétérogénéité | 52 % de chunks : sur un milieu plus dur ? | L | ⏱ |
+| M-43 | J-29 hypocenter : stations réelles | Le piège stations mortes est démontré : généralisation ? | D | ⏱ |
+| M-44 | J-32 protéine : PDB réel | Le gain est prouvé sur manifold synthétique seulement | D | 🐘 |
+| M-45 | J-34 forensics : autres graphes | AUC 22.4 vs 0.27 : un seul graphe | D | ⏱ |
+| M-46 | J-36 audio : jauges multiples | Jauge partielle, E 1.32 vs 0.89 | L | ⏱ |
+| M-47 | J-39 LoRA : rangs plus élevés | 9.7x en 8D, 1.2x plein rang : la frontière | L | ⏱ |
+| M-48 | J-04 dual bounds : adversarial plus dur | 0 faux négatif : sur des cas construits pour casser ? | L | ⏱ |
+| M-49 | J-35 knot : autres nœuds | Power-trace 4.6e-16 : invariant pour toute la table ? | L | ⚡ |
+| M-50 | XENO sur un 3e modèle (opt-125m) | La généralité du codec se prouve par la diversité | D | ⏱ |
+
+## Ordre d'exécution
+
+1. Les ⚡ faisables en parallèle (subagents), en commençant par ceux du TOP 10.
+2. Les ⏱ sur la CI quand le GPU n'est pas requis, en local sinon.
+3. Les 🐘 en dernier, un seul à la fois.
+
+Chaque item terminé : chiffre mesuré, rapport, entrée de feed, puis commit + push.
