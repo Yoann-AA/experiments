@@ -9,6 +9,10 @@ on:
         description: "space-separated script names under science/ (without .py)"
         required: false
         default: "j10_histogram_softmax j24_3body_chaos j26_metabolic_fba j31_les_turbulence j36_hear_the_drum"
+      repeats:
+        description: "runs per script (shared runners are noisy: 3+ gives a usable spread)"
+        required: false
+        default: "1"
 
 permissions:
   contents: write
@@ -28,12 +32,16 @@ jobs:
         run: |
           mkdir -p docs/bench/actions
           for s in ${{ inputs.scripts }}; do
-            echo "=== $s ==="
-            {
-              echo "# $s on ubuntu-latest, $(date -u +%FT%TZ)"
-              /usr/bin/time -f "wall %e s, max RSS %M KB" python "science/$s.py" || echo "FAILED with exit $?"
-            } > "docs/bench/actions/$s.txt" 2>&1
-            tail -n 3 "docs/bench/actions/$s.txt"
+            for r in $(seq 1 ${{ inputs.repeats }}); do
+              out="docs/bench/actions/$s.txt"
+              [ "${{ inputs.repeats }}" = "1" ] || out="docs/bench/actions/$s.run$r.txt"
+              echo "=== $s run $r ==="
+              {
+                echo "# $s on ubuntu-latest, $(date -u +%FT%TZ), run $r"
+                /usr/bin/time -f "wall %e s, max RSS %M KB" python "science/$s.py" || echo "FAILED with exit $?"
+              } > "$out" 2>&1
+              tail -n 3 "$out"
+            done
           done
       - name: Commit the results
         run: |
