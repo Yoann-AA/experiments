@@ -26,8 +26,10 @@ D_cut = 4
 
 if SWEEP:
     import subprocess
-    n = 12
-    while True:
+    # stop before the runner's ~16 GB: E plus several (NA, NB) temporaries at n=15 already OOM there
+    n = int(os.environ.get("J33_SWEEP_FROM", "12"))
+    n_max = int(os.environ.get("J33_SWEEP_TO", "14"))
+    while n <= n_max:
         t0 = time.time()
         r = subprocess.run([sys.executable, __file__, str(n)])
         rss = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 2**20 if resource else float("nan")
