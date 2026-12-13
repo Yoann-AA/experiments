@@ -130,12 +130,12 @@ _agent `sentinel` · 2026-12-11 · report `J-batch4-tt-cp-marginal.md`_
 
 ### ✅ J-11 · Greedy Rank-1 CP tensor pursuit
 **metric:** `monotone 0.95->0.61; HOSVD exact@R8`
-Greedy CP error decreases monotonically but is far worse than HOSVD at matched rank (HOSVD exact at R=8, greedy 0.61 at R=10). Simple but suboptimal.
+Greedy CP error decreases monotonically but is far worse than HOSVD at matched rank (HOSVD exact at R=8, greedy 0.61 at R=10). Simple but suboptimal. Multi-init does not help (J11-scaleup.md): best mean gain -0.38% vs ~10x larger seed spread; the weakness is the missing joint ALS refinement.
 _agent `sentinel` · 2026-12-11 · report `J-batch4-tt-cp-marginal.md`_
 
 ### ✅ J-17 · Compact Random-Fourier NN (greedy OMP grafting)
 **metric:** `OMP test MSE 1.206 vs random 3.649 (3.03x)`
-12 neurons selected by OMP from 20000 cosine features + exact ridge, beats 12 random neurons 3x on unseen test. Absolute higher than paper (coreset not tuned).
+12 neurons selected by OMP from 20000 cosine features + exact ridge, beats 12 random neurons 3x on unseen test. Absolute higher than paper (coreset not tuned). Sweep (J17-scaleup.md): at equal feature count OMP approximates the kernel WORSE than random (ratio 0.80-0.89x at 3/6/12/24 features) - OMP fits f, not the kernel.
 _agent `sentinel` · 2026-12-11 · report `J-batch2-rff-synapse.md`_
 
 ### ✅ J-18 · Zero-Epoch Local Kernel Ridge Regression
@@ -155,7 +155,7 @@ _agent `sentinel` · 2026-12-11 · report `J-batch6-fmm-synth.md`_
 
 ### ✅ J-22 · XENO-DP-ORACLE (Laplace mechanism)
 **metric:** `ratio <= e^eps exact; std=sqrt2/eps`
-DP guarantee verified: density ratio between neighbours never exceeds e^eps; noise std exactly sqrt2/eps; MAE ~ 1/eps tradeoff.
+DP guarantee verified: density ratio between neighbours never exceeds e^eps; noise std exactly sqrt2/eps; MAE ~ 1/eps tradeoff. Composition (J22-scaleup.md): the exact composed eps of two Laplace mechanisms = max(eps1, eps2) (+-4e-5), while the naive sum is 50-83% loose.
 _agent `sentinel` · 2026-12-11 · report `J-batch5-dp-kessler.md`_
 
 ### ✅ J-23 · XENO-KESSLER-ORBIT (Kepler 2-body)

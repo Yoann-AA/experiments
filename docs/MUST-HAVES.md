@@ -80,3 +80,19 @@ Effort : ⚡ < 1 h · ⏱ une demi-journée · 🐘 plusieurs jours.
 3. Les 🐘 en dernier, un seul à la fois.
 
 Chaque item terminé : chiffre mesuré, rapport, entrée de feed, puis commit + push.
+
+## État mesuré (2026-12-13)
+
+Fait, avec le chiffre mesuré (détails dans `docs/` du dépôt) :
+
+- **M-01** racine du 4/16 : verdict B - l'élection finale partait du `m_best` int8 surestimé (`J02-root-cause.md`).
+- **M-02** (partiel) : correctif d'élection - 16/16 hits exacts avec rerank, 5.6x vs FP32 ; int8 pur 4/16.
+- **M-03** : `check_i08_bin.py` vérifie le hash du `.bin` T=4096 contre le npz.
+- **M-04** : I-05 clos - XENO 0.6664 vs zstd-19 0.7714 vs lzma-9 0.7078, roundtrip bit-exact.
+- **M-05** : `bench.yml` dispatchable, 35 scripts en 289.8 s sur Actions, 35/35 sans échec, badges ajoutés.
+- **M-09** : audit - 14 docs non référencés par le feed, dont 6 rapports J-xx-result (écart noté).
+- **M-13** : J-33 exact à 28 qubits (6.1 Go de pic) ; 30q ne tient pas.
+- **M-15** : int4 vs int8 par D - avec rerank exact, int4 ne dégrade rien (16/16) ; sans rerank, D=128 4/16 → 0/16.
+- **M-18** : J-05 à N=800k, b=1..8 - 0 point sous Shannon, écart +0.947 (défaut +0.845).
+- **M-24** : `docs/NEGATIVE-RESULTS.md` consolidé (23 sections + table récap).
+- **M-26** : J-06 - le gain FMM disparaît déjà à D=8 (5.6x seulement à D=2).
