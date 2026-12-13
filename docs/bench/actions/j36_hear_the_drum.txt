@@ -1,0 +1,31 @@
+# j36_hear_the_drum on ubuntu-latest, 2026-12-13T13:25:08Z
+=== J-36 reduced-scale experiment (numpy, CPU) ===
+library            : 8 shapes x 16 rotations = 128 entries   (paper: N = 2^20 = 1,048,576)
+grid               : 65x65 on [-1.4,1.4]^2, 5-point Dirichlet, eigvalsh
+query              : a2=+0.0570 b2=-0.0310 a3=+0.0410 b3=+0.0260  (= entry 0)
+query lambda true  : [+5.65121, +13.35609, +15.15240, +24.51004, +25.62176, +30.27402, +38.39420, +39.31558, +45.14834, +49.94640]
+query lambda noisy : [+5.74583, +13.42489, +14.75342, +24.58517, +25.34497, +31.21713, +38.69559, +41.00997, +47.35139, +48.77488]
+sigma              : 2.32723  (= 0.08 * mean(lambda_q))
+posterior mass on the 16 query rotations: 0.112031
+rotation check     : max_phi |l(phi)-l(0)|/l(0) = 1.2387 %   (< 2 %: PASS)
+disk check         : lambda1 = 5.56678 vs Bessel 5.78319  (rel err 3.742 %)
+oracle E (delta at entry 0)                : 0.000000e+00
+extra: noise-only floor (synth from lambda_q): 1.093434
+extra: perfect-gauge E (canonical query)   : 0.191700
+top posterior entries (idx, weight, d^2): (91, 0.0100, 7.11), (83, 0.0100, 7.11), (95, 0.0100, 7.11), (87, 0.0100, 7.11), (80, 0.0098, 7.35), (88, 0.0098, 7.35)
+d^2 of the 16 query rotations: min 9.88 median 10.90 max 12.60
+E unconstrained (O(2)-averaged)            : 1.316639
+E gauge-fixed (b2=0, a2>=0)                : 0.893904
+ratio E_unconstrained / E_gauge-fixed      : 1.4729
+posterior-mean coefficients unconstrained: [+0.00000, -0.00000, +0.00000, -0.00000]
+posterior-mean coefficients gauge-fixed  : [+0.04696, -0.00000, -0.00000, +0.00000]
+true coefficients              : [+0.05700, -0.03100, +0.04100, +0.02600]
+(a2,b2) amplitude: true 0.06488 | unconstrained 0.00000 | gauge-fixed 0.04696
+PASS criterion (E_unc > 2*E_g and E_g < 0.25): FAIL (1.3166 > 1.7878: False; 0.8939 < 0.25: False)
+--- extra: 20 noise seeds (the spec fixes none) ---
+E_unc      : median 1.3166  min 1.3166  max 1.3166
+E_gauge    : median 0.8939  min 0.8519  max 0.9154
+ratio      : median 1.4729  min 1.4384  max 1.5456
+mass_orbit : median 0.1406  min 0.0340  max 0.2288
+passes E_unc>2E_g: 0/20;  passes E_g<0.25: 0/20;  passes both: 0/20
+wall 19.56 s, max RSS 91928 KB

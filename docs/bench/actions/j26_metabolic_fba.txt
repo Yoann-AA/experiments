@@ -1,0 +1,35 @@
+# j26_metabolic_fba on ubuntu-latest, 2026-12-13T13:24:56Z
+draw 00: K= 10 | Dinkelbach lam=0.958793 passes=3 idx_ok=1 lam_ok=1 | maxprod=0.936945 lift=+2.3% | prune 3125/3125 fp=0 | LP=0.984163 sample=0.958793 gap=0.025370 | ko: LP=n/a sample=n/a | sparse: prune 3125/3125 fp=0 ko_n=0 ko_sample=n/a ko_gap=n/a
+draw 01: K= 26 | Dinkelbach lam=1.031278 passes=3 idx_ok=1 lam_ok=1 | maxprod=0.994714 lift=+3.7% | prune 3125/3125 fp=0 | LP=1.278922 sample=1.031278 gap=0.247644 | ko: LP=1.278922 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=59201 ko_sample=1.278922 ko_gap=0.000000
+draw 02: K=  6 | Dinkelbach lam=1.200680 passes=3 idx_ok=1 lam_ok=1 | maxprod=1.167786 lift=+2.8% | prune 3125/3125 fp=0 | LP=1.202158 sample=1.200680 gap=0.001479 | ko: LP=1.202158 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=83170 ko_sample=1.202158 ko_gap=0.000000
+draw 03: K= 14 | Dinkelbach lam=1.242154 passes=3 idx_ok=1 lam_ok=1 | maxprod=1.155337 lift=+7.5% | prune 3125/3125 fp=0 | LP=1.285431 sample=1.242154 gap=0.043277 | ko: LP=1.285431 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=34979 ko_sample=1.285431 ko_gap=0.000000
+draw 04: K= 34 | Dinkelbach lam=1.158476 passes=2 idx_ok=1 lam_ok=1 | maxprod=1.158476 lift=+0.0% | prune 3125/3125 fp=0 | LP=1.411044 sample=1.158476 gap=0.252569 | ko: LP=1.411044 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=40005 ko_sample=1.411044 ko_gap=0.000000
+draw 05: K= 24 | Dinkelbach lam=0.791703 passes=3 idx_ok=1 lam_ok=1 | maxprod=0.775758 lift=+2.1% | prune 3125/3125 fp=0 | LP=0.832114 sample=0.791703 gap=0.040412 | ko: LP=0.816726 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=64129 ko_sample=0.816726 ko_gap=0.000000
+draw 06: K=  6 | Dinkelbach lam=1.012367 passes=3 idx_ok=1 lam_ok=1 | maxprod=0.989062 lift=+2.4% | prune 3125/3125 fp=0 | LP=1.015336 sample=1.012367 gap=0.002970 | ko: LP=1.015336 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=83558 ko_sample=1.015336 ko_gap=0.000000
+draw 07: K= 16 | Dinkelbach lam=1.080692 passes=2 idx_ok=1 lam_ok=1 | maxprod=1.080692 lift=+0.0% | prune 3125/3125 fp=0 | LP=1.152870 sample=1.080692 gap=0.072177 | ko: LP=1.139785 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=74141 ko_sample=1.139785 ko_gap=0.000000
+draw 08: K= 10 | Dinkelbach lam=1.013698 passes=2 idx_ok=1 lam_ok=1 | maxprod=1.013698 lift=+0.0% | prune 3125/3125 fp=0 | LP=1.033064 sample=1.013698 gap=0.019366 | ko: LP=1.009933 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=79587 ko_sample=1.009933 ko_gap=0.000000
+draw 09: K= 30 | Dinkelbach lam=1.020259 passes=3 idx_ok=1 lam_ok=1 | maxprod=1.004283 lift=+1.6% | prune 3125/3125 fp=0 | LP=1.341445 sample=1.020259 gap=0.321185 | ko: LP=1.341445 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=50103 ko_sample=1.341445 ko_gap=0.000000
+draw 10: K= 18 | Dinkelbach lam=1.224394 passes=3 idx_ok=1 lam_ok=1 | maxprod=1.160161 lift=+5.5% | prune 3125/3125 fp=0 | LP=1.320164 sample=1.224394 gap=0.095770 | ko: LP=1.307114 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=65215 ko_sample=1.307114 ko_gap=0.000000
+draw 11: K= 20 | Dinkelbach lam=1.205674 passes=3 idx_ok=1 lam_ok=1 | maxprod=1.182799 lift=+1.9% | prune 3125/3125 fp=0 | LP=1.256559 sample=1.205674 gap=0.050885 | ko: LP=1.256559 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=58335 ko_sample=1.256559 ko_gap=0.000000
+draw 12: K= 22 | Dinkelbach lam=1.291122 passes=2 idx_ok=1 lam_ok=1 | maxprod=1.291122 lift=+0.0% | prune 3125/3125 fp=0 | LP=1.407442 sample=1.291122 gap=0.116320 | ko: LP=1.407442 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=70948 ko_sample=1.407442 ko_gap=0.000000
+draw 13: K= 12 | Dinkelbach lam=0.943777 passes=3 idx_ok=1 lam_ok=1 | maxprod=0.898005 lift=+5.1% | prune 3125/3125 fp=0 | LP=0.990032 sample=0.943777 gap=0.046256 | ko: LP=0.990032 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=74332 ko_sample=0.990032 ko_gap=0.000000
+draw 14: K= 36 | Dinkelbach lam=1.387432 passes=4 idx_ok=1 lam_ok=1 | maxprod=1.299365 lift=+6.8% | prune 3125/3125 fp=0 | LP=1.626664 sample=1.387432 gap=0.239232 | ko: LP=1.626664 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=45426 ko_sample=1.626664 ko_gap=0.000000
+draw 15: K= 34 | Dinkelbach lam=1.138212 passes=3 idx_ok=1 lam_ok=1 | maxprod=1.092724 lift=+4.2% | prune 3125/3125 fp=0 | LP=1.493467 sample=1.138212 gap=0.355255 | ko: LP=1.480799 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=57488 ko_sample=1.480799 ko_gap=0.000000
+draw 16: K= 28 | Dinkelbach lam=1.327301 passes=3 idx_ok=1 lam_ok=1 | maxprod=1.272879 lift=+4.3% | prune 3125/3125 fp=0 | LP=1.603025 sample=1.327301 gap=0.275724 | ko: LP=1.122518 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=26174 ko_sample=1.122518 ko_gap=0.000000
+draw 17: K= 22 | Dinkelbach lam=1.092451 passes=3 idx_ok=1 lam_ok=1 | maxprod=1.049682 lift=+4.1% | prune 3125/3125 fp=0 | LP=1.340701 sample=1.092451 gap=0.248250 | ko: LP=1.340701 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=66588 ko_sample=1.340701 ko_gap=0.000000
+draw 18: K= 20 | Dinkelbach lam=0.975934 passes=3 idx_ok=1 lam_ok=1 | maxprod=0.974411 lift=+0.2% | prune 3125/3125 fp=0 | LP=1.135325 sample=0.975934 gap=0.159391 | ko: LP=0.907860 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=38482 ko_sample=0.907860 ko_gap=0.000000
+draw 19: K= 24 | Dinkelbach lam=1.173937 passes=3 idx_ok=1 lam_ok=1 | maxprod=1.113648 lift=+5.4% | prune 3125/3125 fp=0 | LP=1.338321 sample=1.173937 gap=0.164383 | ko: LP=1.172336 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=64303 ko_sample=1.172336 ko_gap=0.000000
+
+SUMMARY (reduced scale: N=100_000, 10 reactions, 20 draws)
+rays K: min=6 median=21 max=36 (bound C(10,5)=252)
+(a) Dinkelbach exact lambda match 20/20, argmax index match 20/20
+    Q-evaluations (passes): [3, 3, 3, 3, 2, 3, 3, 2, 2, 3, 3, 3, 2, 3, 4, 3, 3, 3, 3, 3]; <=3: 19/20
+    lift over max-product corner: mean +3.0% (min +0.0%, max +7.5%)
+(b) continuous ensemble prune fraction: mean 100.0% (min 100.0%, max 100.0%); false prunes 0
+    sparse diagnostic prune fraction: mean 5.0% (min 0.0%, max 100.0%); false prunes 0
+(c) polytope-vs-sample gap (unconstrained): mean 0.138896 median 0.106045 max 0.355255; all >= 0: True
+    knockout sample optimum defined: continuous 0/20, sparse 19/20
+    knockout gap (sparse, LP - sample): mean 0.000000 max 0.000000
+total false prunes (all draws, both ensembles): 0
+runtime 0.9 s
+wall 0.98 s, max RSS 86640 KB

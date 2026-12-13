@@ -1,0 +1,8 @@
+# j10_histogram_softmax on ubuntu-latest, 2026-12-13T13:24:18Z
+encoded 2097152 vectors in 26.3s (cached to ./j10_enc_2097152_4096_256.npz)
+2097152 vectors, 1 byte/entry = 0.0020 GiB of codes, avg vectors/quantized point 2.3
+|m_best - m_ref| max      = 0.00e+00   (paper: 1.78e-15)
+|lnZ_hist - lnZ_ref| max  = 1.78e-15   (paper: 1.63e-13)
+top-1 bucket agreement    = 100.0%   exp() calls/query <= 906084 vs N=2097152
+time ratio O1+O2 / brute  = 0.52x   (s1 1.960 ms, s2 2.936 ms, brute 9.427 ms per query)
+wall 30.98 s, max RSS 5982792 KB
