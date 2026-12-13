@@ -1,5 +1,8 @@
-# j10_histogram_softmax on ubuntu-latest, 2026-12-13T17:25:45Z, run 1
-/usr/bin/time: cannot run J10_LOGN=23: No such file or directory
-Command exited with non-zero status 127
-wall 0.00 s, max RSS 904 KB
-FAILED with exit 127
+# j10_histogram_softmax on ubuntu-latest, 2026-12-13T17:42:19Z, run 1
+encoded 8388608 vectors in 136.0s (cached to ./j10_enc_8388608_4096_256.npz)
+8388608 vectors, 1 byte/entry = 0.0078 GiB of codes, avg vectors/quantized point 8.0
+|m_best - m_ref| max      = 0.00e+00   (paper: 1.78e-15)
+|lnZ_hist - lnZ_ref| max  = 1.78e-15   (paper: 1.63e-13)
+top-1 bucket agreement    = 100.0%   exp() calls/query <= 1047649 vs N=8388608
+time ratio O1+O2 / brute  = 0.09x   (s1 1.259 ms, s2 3.682 ms, brute 56.454 ms per query)
+wall 155.84 s, max RSS 12758648 KB
