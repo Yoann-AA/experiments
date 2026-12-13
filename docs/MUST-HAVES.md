@@ -102,3 +102,8 @@ Fait, avec le chiffre mesuré (détails dans `docs/` du dépôt) :
 - **M-34** : J-17 a nombre de features egal - OMP approche pire le noyau que l'aleatoire (0.80-0.89x).
 - **M-39** : J-22 composition - eps exact de deux Laplace = max(eps1,eps2) (+-4e-5), la somme est 50-83 % trop lache.
 - **M-49** : J-35 - 58 noeuds + 8000 mots de stress, erreur max 9.5e-13 par 4 voies independantes.
+- **M-11** : J-09 sur Actions a N=16M - argmax exact sur les deux jeux (9.91 % de blocs ouverts en clustered, 16.57 % en uniforme), logZ err 0, 68.9 s, mais 15.6 Go de pic : 16M est la limite du runner, pas 64M.
+- **M-12** : J-10 sur Actions a 2^23 - exact (lnZ err 1.78e-15 vs 1.63e-13 du paper), top-1 100 %, O1+O2 = 0.09x du brute, 155.8 s, 12.76 Go.
+- **M-16** : Plato D=1024 - PASS local en 811.7 s (s=1.85001 vs 1.85, orth_err 2.6e-10, 0 violation de bornes) ; workflow `plato.yml` pret, le temps sur runner reste a mesurer.
+- **M-25** : `tools/repro_check.py` - compare le stdout local et CI (retrait en-tete/timings, tolerance) ; j22 IDENTIQUE, j07 differe de 1e-14 puis IDENTIQUE avec --atol 1e-12.
+- **M-30** : J-12 (r4) sur Actions avec la courbe - minimum ~0.005 a 110-120 pas (0.0068 a 50), 0.0057 final vs 0.2360 pour le bruit (97.6 % plus pres) en 18 s.
