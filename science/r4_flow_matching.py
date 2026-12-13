@@ -5,10 +5,13 @@ conditional flow matching: x_t = (1-t)x0 + t x1, regress v(x_t,t) on (x1-x0).
 Sample by integrating the ODE from noise. Metric: energy distance (lower = closer),
 vs the naive baseline (source noise left un-transported).
 """
+import os
 import numpy as np
 import torch, torch.nn as nn
 
 torch.manual_seed(0); np.random.seed(0)
+STEP_CAP = int(os.environ.get("J12_STEP_CAP", "0"))   # 0 = only the default sweep; >0 = curve up to that many steps
+CURVE_EVERY = int(os.environ.get("J12_EVERY", "10"))
 
 def two_moons(n):
     th = np.random.rand(n) * np.pi
@@ -55,6 +58,10 @@ print(f"\n{'Euler steps':>11s} {'energy dist':>11s}")
 for steps in (5, 10, 50, 100, 500):
     gen = sample(steps)
     print(f"{steps:11d} {energy_distance(gen, tgt):11.4f}")
+if STEP_CAP:
+    print(f"\n{'Euler steps':>11s} {'energy dist':>11s}   (curve every {CURVE_EVERY}, recomputed from samples)")
+    for steps in range(CURVE_EVERY, STEP_CAP + 1, CURVE_EVERY):
+        print(f"{steps:11d} {energy_distance(sample(steps), tgt):11.4f}")
 gen = sample(100)
 ed_gen = energy_distance(gen, tgt)
 noise = np.random.randn(2000, 2)

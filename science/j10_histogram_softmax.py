@@ -13,7 +13,7 @@ import time
 import numpy as np
 
 rng = np.random.default_rng(0)
-N, D, B, K = 1 << 21, 64, 4096, 256
+N, D, B, K = 1 << int(os.environ.get("J10_LOGN", "21")), 64, 4096, 256   # paper: 2^30
 scale = 1.0 / np.sqrt(D)
 CH = 50_000
 CACHE = os.path.join(os.environ.get("TEMP", "."), f"j10_enc_{N}_{B}_{K}.npz")

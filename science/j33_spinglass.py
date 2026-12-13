@@ -10,11 +10,33 @@ The full 4096 x 4096 energy matrix is the brute-force reference.
 Scope: n qubits per half via argv (default 12 = 24 qubits) / D_cut=4 here (the paper does 40 qubits / D_cut=8).
 """
 import sys
+import time
+import os
 import numpy as np
 
+try:
+    import resource                                   # peak child RSS, KB on Linux
+except ImportError:
+    resource = None
+
 rng = np.random.default_rng(0)
-nA = nB = int(sys.argv[1]) if len(sys.argv) > 1 else 12   # qubits per half (default 12 = 24 total)
+SWEEP = sys.argv[1:2] == ["--sweep"] or os.environ.get("J33_SWEEP") == "1"   # grow 12, 13, ... until a run fails
+nA = nB = 12 if SWEEP else (int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 12)   # qubits per half (default 12 = 24 total)
 D_cut = 4
+
+if SWEEP:
+    import subprocess
+    n = 12
+    while True:
+        t0 = time.time()
+        r = subprocess.run([sys.executable, __file__, str(n)])
+        rss = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 2**20 if resource else float("nan")
+        print(f"SWEEP n={n} ({2*n} qubits): {'OK' if r.returncode == 0 else 'FAILED rc=' + str(r.returncode)}"
+              f" in {time.time()-t0:.1f}s, peak child RSS {rss:.2f} GB", flush=True)
+        if r.returncode != 0:
+            break
+        n += 1
+    sys.exit(0)
 NA, NB = 1 << nA, 1 << nB
 C = 16
 nch = NA // C

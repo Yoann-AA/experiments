@@ -8,10 +8,12 @@ Exact argmax = descend blocks by min(UBs), stop when UB <= best. Gibbs logZ(beta
 opened/pruned masses and the error vs brute force. Brute force over all N is the reference.
 Scope: N = 4M here (the paper runs 100.66M), clustered AND uniform data.
 """
+import os
 import numpy as np
 
 rng = np.random.default_rng(0)
-d, N, C = 64, 4_000_000, 16
+d, C = 64, 16
+N = int(os.environ.get("J09_N", "4000000"))   # paper: 100.66M; CI can afford more than the laptop
 nblk = N // C
 q = rng.standard_normal(d)
 shifts = np.arange(d, dtype=np.uint64)

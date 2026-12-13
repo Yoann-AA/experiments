@@ -13,6 +13,14 @@ on:
         description: "runs per script (shared runners are noisy: 3+ gives a usable spread)"
         required: false
         default: "1"
+      requirements:
+        description: "pip packages to install (e.g. numpy scipy torch --index-url https://download.pytorch.org/whl/cpu)"
+        required: false
+        default: "numpy scipy"
+      args:
+        description: "env assignments prefixed to the command (e.g. J10_LOGN=23 J09_N=16000000)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -27,7 +35,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install
-        run: pip install numpy scipy
+        run: pip install ${{ inputs.requirements }}
       - name: Run the selected scripts
         run: |
           mkdir -p docs/bench/actions
@@ -38,7 +46,7 @@ jobs:
               echo "=== $s run $r ==="
               {
                 echo "# $s on ubuntu-latest, $(date -u +%FT%TZ), run $r"
-                /usr/bin/time -f "wall %e s, max RSS %M KB" python "science/$s.py" || echo "FAILED with exit $?"
+                /usr/bin/time -f "wall %e s, max RSS %M KB" ${{ inputs.args }} python "science/$s.py" || echo "FAILED with exit $?"
               } > "$out" 2>&1
               tail -n 3 "$out"
             done
