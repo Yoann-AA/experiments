@@ -46,7 +46,7 @@ jobs:
               echo "=== $s run $r ==="
               {
                 echo "# $s on ubuntu-latest, $(date -u +%FT%TZ), run $r"
-                /usr/bin/time -f "wall %e s, max RSS %M KB" ${{ inputs.args }} python "science/$s.py" || echo "FAILED with exit $?"
+                /usr/bin/time -f "wall %e s, max RSS %M KB" env ${{ inputs.args }} python "science/$s.py" || echo "FAILED with exit $?"
               } > "$out" 2>&1
               tail -n 3 "$out"
             done
