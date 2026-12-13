@@ -1,0 +1,44 @@
+name: plato
+
+# Compile and run the Plato C experiment at a chosen embedding width D on a
+# GitHub-hosted runner instead of a laptop.
+# Trigger from the UI or: gh workflow run plato.yml -f D=1024
+on:
+  workflow_dispatch:
+    inputs:
+      D:
+        description: "embedding width D (compile-time -DD)"
+        required: false
+        default: "128"
+
+permissions:
+  contents: write
+
+jobs:
+  plato:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install gcc
+        run: sudo apt-get update && sudo apt-get install -y gcc
+      - name: Build and run
+        run: |
+          mkdir -p docs/bench/actions
+          out="docs/bench/actions/plato_D${{ inputs.D }}.txt"
+          {
+            echo "# plato D=${{ inputs.D }} on ubuntu-latest, $(date -u +%FT%TZ)"
+            gcc -O2 -Wall -DD=${{ inputs.D }} -o plato plato/c/xp_plato_d128.c -lm \
+              && /usr/bin/time -f "wall %e s, max RSS %M KB" ./plato \
+              || echo "FAILED with exit $?"
+          } > "$out" 2>&1
+          cat "$out"
+      - name: Commit the results
+        if: always()                                   # a killed run still publishes what it wrote
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/bench/actions
+          git commit -m "plato: Actions result for D=${{ inputs.D }}" || { echo "nothing to commit"; exit 0; }
+          git pull --rebase --autostash                  # concurrent runs push at the same time
+          git push
