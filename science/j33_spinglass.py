@@ -7,12 +7,14 @@ Chunk pairs (16 x 16) are bounded by min of:
   ball bound: EA_max + EB_max + <muA,muB> + |muA| RB + |muB| RA + RA RB
 Exact ground state = descend by UB; logZ(beta) with the pruned-mass error bound.
 The full 4096 x 4096 energy matrix is the brute-force reference.
-Scope: 24 qubits / D_cut=4 here (the paper does 40 qubits / D_cut=8).
+Scope: n qubits per half via argv (default 12 = 24 qubits) / D_cut=4 here (the paper does 40 qubits / D_cut=8).
 """
+import sys
 import numpy as np
 
 rng = np.random.default_rng(0)
-nA = nB = 12
+nA = nB = int(sys.argv[1]) if len(sys.argv) > 1 else 12   # qubits per half (default 12 = 24 total)
+D_cut = 4
 NA, NB = 1 << nA, 1 << nB
 C = 16
 nch = NA // C
@@ -25,13 +27,13 @@ def couplings(n):
     return J + J.T
 
 JA, JB = couplings(nA), couplings(nB)
-Jc = rng.standard_normal((4, 4))
+Jc = rng.standard_normal((D_cut, D_cut))
 EA = 0.5 * np.einsum("ai,ij,aj->a", sA, JA, sA)
 EB = 0.5 * np.einsum("bi,ij,bj->b", sB, JB, sB)
-ba, bb = sA[:, 8:12], sB[:, 0:4]
-bia = ((np.arange(NA)[:, None] >> np.arange(8, 12)) & 1) @ (1 << np.arange(4))
-bib = ((np.arange(NB)[:, None] >> np.arange(4)) & 1) @ (1 << np.arange(4))
-btab = 2 * ((np.arange(16)[:, None] >> np.arange(4)) & 1) - 1
+ba, bb = sA[:, nA-D_cut:], sB[:, :D_cut]
+bia = ((np.arange(NA)[:, None] >> np.arange(nA-D_cut, nA)) & 1) @ (1 << np.arange(D_cut))
+bib = ((np.arange(NB)[:, None] >> np.arange(D_cut)) & 1) @ (1 << np.arange(D_cut))
+btab = 2 * ((np.arange(1 << D_cut)[:, None] >> np.arange(D_cut)) & 1) - 1
 ctab = btab @ Jc @ btab.T
 
 E = EA[:, None] + EB[None, :] + ctab[bia[:, None], bib[None, :]]     # (4096, 4096)
@@ -60,6 +62,7 @@ lb_ball = (EA_min[:, None] + EB_min[None, :] + muA @ muB.T
            - np.linalg.norm(muA, axis=1)[:, None] * RB[None, :]
            - np.linalg.norm(muB, axis=1)[None, :] * RA[:, None] - RA[:, None] * RB[None, :])
 LB = np.maximum(lb_box, lb_ball)
+del cross   # dead after UB/LB; frees an (NA, NB) copy before the logZ temporaries
 tblock = E.reshape(nch, C, nch, C)
 print(f"bounds valid: UB >= max {bool((UB >= tblock.max((1, 3)) - 1e-9).all())}, "
       f"LB <= min {bool((LB <= tblock.min((1, 3)) + 1e-9).all())}")

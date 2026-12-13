@@ -111,3 +111,16 @@ Deux problèmes trouvés en rejouant ce rapport :
    ouvert pour 12 queries, malgré une borne qui devrait le garantir (à investiguer : borne
    invalide sur données réelles, ou l'élection finale `arg_best` vs `t_l0arg`, ligne 827-839).
    Le 16/16 du tableau ci-dessus n'est pas reproductible avec ce code et cette donnée.
+
+## Correctif 2026-12-13 : la cause est l'élection finale, pas le probe
+
+Analyse (rapport `J02-root-cause.md`) : à B=16, le vrai max est dans la page 0, sa page est
+ouverte et il est scoré exactement pour **16/16** queries ; avec rerank il est même dans
+`t_l0arg` 16/16, mais 4 seulement sont élus. L'élection finale (lignes 827-839) initialise
+`final_max = m_best` (score int8 du probe, **surestimé**) et ne remplace que si le score
+exact est strictement supérieur → le gagnant exact perd 12 fois sur 16.
+
+Correctif (une ligne) : avec `XP_FP32_RERANK`, élire sur les scores exacts seuls
+(`final_max = -FLT_MAX`). Mesuré après correctif : hits **1/1, 8/8, 16/16** ; min_cos 1.0 ;
+dlogZ 6e-5 ; **5.6x** vs FP32 à B=16. Le chemin int8 pur reste 4/16 (la sélection int8 du
+chunk pass flippe le gagnant) → J-02 reste P, mais l'argmax exact est prouvé à coût réduit.

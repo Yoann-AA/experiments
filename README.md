@@ -6,6 +6,9 @@ finance and medical imaging. Every number comes from a real run; negative result
 
 **Live dashboard → https://bahira.github.io/experiments/**
 
+![ci](https://github.com/bahira/experiments/actions/workflows/ci.yml/badge.svg)
+![bench](https://github.com/bahira/experiments/actions/workflows/bench.yml/badge.svg)
+
 ![overview](docs/assets/overview.svg)
 
 ## What this is

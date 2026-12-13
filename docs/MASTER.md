@@ -178,10 +178,10 @@ _agent `sentinel` · 2026-12-11 · report `J-batch12-goal-ideas.md`_
 32^3 grid, 8 stations, 3 offline (paper 2^20, 16). Posterior mean/std match brute force to 6.4e-14/5.1e-13 km; the naive Q_offline=0 trap is 31.36 km off while the active-mask residual is 0.00. 25.78% blocks opened vs 0.708%. Demix lambda 3.60 vs true 3.5 but the mean stays 12.19 km off (restored is not located).
 _agent `sentinel` · 2026-12-11 · report `J-batch12-goal-ideas.md`_
 
-### ✅ J-33 · Exact Bounded-Cut Spin-Glass (24 qubits)
-**metric:** `Emin exact, 99.96% pairs pruned`
-24 qubits / D_cut=4 (paper: 40 qubits / D_cut=8): ground state -56.839049 exact with 28/65536 chunk pairs evaluated (99.96% pruned); logZ(beta=4) not pruned with simple bounds (100% opened).
-_agent `sentinel` · 2026-12-11 · report `J-batch11-retrieval-spinglass.md`_
+### ✅ J-33 · Exact Bounded-Cut Spin-Glass (28 qubits)
+**metric:** `Emin exact, 99.99% pairs pruned at 28 qubits`
+24/26/28 qubits (paper: 40 qubits / D_cut=8): ground state exact at every size (brute-force match), 99.96/99.997/99.99% chunk pairs pruned, 12.1/25.6/229.0 s, 0.5/2.1/6.1 GB peak. 30 qubits needs ~26 GB -> does not fit. logZ(beta=4) still 100% opened: not pruned with simple bounds.
+_agent `sentinel` · 2026-12-13 · report `J-batch11-retrieval-spinglass.md`_
 
 ### ✅ J-34 · Spectral Heat-Kernel Forensics (graph anomaly)
 **metric:** `ring-bg dist 22.44 vs 0.27; top-8 prec 0.52; N_eff ratio 98.7`
