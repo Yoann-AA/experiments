@@ -65,7 +65,7 @@ def run(D, N=1500, K=50, theta=0.5, seed=0):
     return speed, rel
 
 
-res = {D: run(D) for D in (2, 8, 64)}
+res = {D: run(D) for D in (2, 8, 16, 32, 48, 64)}
 gains = [s for s, _ in res.values()]
 print("\nVERDICT:", "TRUE (far-field multipole gives real speedup)"
       if min(gains) > 2 else

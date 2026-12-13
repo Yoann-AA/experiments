@@ -5,11 +5,19 @@ quantizer we measure the achieved distortion D_emp and the true rate H(quantizer
 (entropy, not just b bits). Every empirical (rate, distortion) point must lie ABOVE the exact
 R(D) curve (you cannot beat Shannon). We measure the gap. Single pass, no fabrication.
 """
+import argparse
 import numpy as np
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--N", type=int, default=400000)
+ap.add_argument("--bits", default="1,2,3,4,5,6,8")
+ap.add_argument("--iters", type=int, default=25)
+a = ap.parse_args()
+bits = [int(b) for b in a.bits.split(",")]
 
 rng = np.random.default_rng(0)
 sigma = 1.0
-N = 400000
+N = a.N
 x = rng.standard_normal(N) * sigma
 var = x.var()
 exact_R = lambda D: 0.5 * np.log2(var / D)
@@ -17,11 +25,11 @@ exact_R = lambda D: 0.5 * np.log2(var / D)
 print(f"Gaussian source, sigma^2={var:.4f}, N={N}")
 print(f"{'bits':>4s} {'levels':>6s} {'D_emp':>9s} {'H(rate)':>8s} {'R(D) bound':>11s} {'gap H-R(D)':>10s}")
 rows = []
-for b in [1, 2, 3, 4, 5, 6, 8]:
+for b in bits:
     levels = 2 ** b
     # Lloyd-Max-style: k-means 1D on the samples (gives near-optimal quantizer)
     centers = np.quantile(x, (np.arange(levels) + 0.5) / levels).astype(np.float64)
-    for _ in range(25):
+    for _ in range(a.iters):
         idx = np.clip(np.searchsorted((centers[1:] + centers[:-1]) / 2, x), 0, levels - 1)
         for l in range(levels):
             m = idx == l
