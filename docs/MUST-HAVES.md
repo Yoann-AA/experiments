@@ -96,3 +96,9 @@ Fait, avec le chiffre mesuré (détails dans `docs/` du dépôt) :
 - **M-18** : J-05 à N=800k, b=1..8 - 0 point sous Shannon, écart +0.947 (défaut +0.845).
 - **M-24** : `docs/NEGATIVE-RESULTS.md` consolidé (23 sections + table récap).
 - **M-26** : J-06 - le gain FMM disparaît déjà à D=8 (5.6x seulement à D=2).
+- **M-27** : J-07 à tous les rangs - exactitude tenue (<=2.4e-13 jusqu'à r=16), vitesse TT > dense seulement à r=1 (1.48x) ; le vrai gain est le stockage (7-1024x).
+- **M-29** : J-11 multi-init - aucun gain (meilleur moyenne -0.38 %, ~10x plus petit que l'écart entre seeds) ; le trou est l'ALS.
+- **M-31** : J-14 beta 10-80 - ratio NN 1.55-1.82x, logZ -2.13 a -33.65, saturation a 50-80.
+- **M-34** : J-17 a nombre de features egal - OMP approche pire le noyau que l'aleatoire (0.80-0.89x).
+- **M-39** : J-22 composition - eps exact de deux Laplace = max(eps1,eps2) (+-4e-5), la somme est 50-83 % trop lache.
+- **M-49** : J-35 - 58 noeuds + 8000 mots de stress, erreur max 9.5e-13 par 4 voies independantes.
