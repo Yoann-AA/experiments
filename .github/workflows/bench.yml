@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install
-        run: pip install numpy
+        run: pip install numpy scipy
       - name: Run the selected scripts
         run: |
           mkdir -p docs/bench/actions
