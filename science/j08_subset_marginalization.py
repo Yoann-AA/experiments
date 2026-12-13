@@ -5,11 +5,12 @@ an arbitrary subset = summing over the complement axes. We verify exactness agai
 brute-force accumulation and measure the speedup of the vectorized contraction. Every
 number measured.
 """
+import os
 import time
 import numpy as np
 
 rng = np.random.default_rng(0)
-NV = 20                       # variables
+NV = int(os.environ.get("J08_NV", 20))  # variables (20 default, 21 = 2M scale-up)
 J = rng.random((2,) * NV)      # joint (unnormalised), 1M entries
 J /= J.sum()
 print(f"joint tensor: shape {J.shape} = {J.size} entries")

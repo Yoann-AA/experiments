@@ -7,11 +7,23 @@ a ball around their centroid: log w <= -beta/2 max(0, ||q-mu|| - R)^2, and a blo
 pruned only when that bound is below the current best log-weight minus 28 (certified).
 Every number measured. Scope: N=4096 surfels in 3D (paper: 2^20 surfels, 32-D keys).
 """
+import argparse
+import time
+
 import numpy as np
 
-rng = np.random.default_rng(0)
-N, NRING = 4096, 1024
-sigma = 0.05
+ap = argparse.ArgumentParser()
+ap.add_argument("--n", type=int, default=4096)
+ap.add_argument("--nring", type=int, default=1024)
+ap.add_argument("--nblk", type=int, default=64)
+ap.add_argument("--sigma", type=float, default=0.05)
+ap.add_argument("--seed", type=int, default=0)
+args = ap.parse_args()
+assert args.n % args.nblk == 0 and args.nring <= args.n
+
+rng = np.random.default_rng(args.seed)
+N, NRING = args.n, args.nring
+sigma = args.sigma
 beta = 1.0 / sigma ** 2
 
 th = rng.uniform(0, 2 * np.pi, NRING)
@@ -33,7 +45,7 @@ def morton3d(p, bits=10):
 order = np.argsort(morton3d(X))
 X = X[order]
 V = V[order]
-NBLK = 64
+NBLK = args.nblk
 B = N // NBLK
 blocks = X.reshape(NBLK, B, 3)
 mu = blocks.mean(1)
@@ -70,11 +82,13 @@ print(f"N={N} surfels ({NRING} ring + {N-NRING} background), beta={beta:.1f} (si
 print(f"{'query':>9s} {'RGB max err':>12s} {'lnZ err':>9s} {'opened':>7s} {'cert gap':>9s} {'lnZ':>10s}")
 qs = {"ring": ring[0], "bg": bg[0], "interior": np.array([0.45, 0.45, 0.45])}
 res = {}
+t0 = time.perf_counter()
 for name, q in qs.items():
     Lp, lzp, frac, cert = gather(q, True)
     Lr, lzr, _, _ = gather(q, False)
     res[name] = (Lp, lzp, frac)
     print(f"{name:>9s} {np.abs(Lp - Lr).max():12.2e} {abs(lzp - lzr):9.2e} {100*frac:6.1f}% {cert:9.2f} {lzp:10.3f}")
+print(f"\ntiming: {len(qs)} queries x (pruned+reference) in {1000*(time.perf_counter()-t0):.1f} ms")
 
 Lp2, lzp2, frac2, _ = gather(qs["ring"], True)
 Lp1, lzp1, frac1, _ = gather(qs["ring"], True)
