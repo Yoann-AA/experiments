@@ -80,3 +80,34 @@ exact (`fp32_dot_128(q_f32, K_fp32 + tok*D)`). Résultat (`XP_FP32_RERANK` aussi
 **Conclusion prouvée** : l'argmax est exact (16/16) avec un probe FP32, tout en gardant le pruning
 (speedup 3.5x à B=16). L'unique source d'erreur d'argmax était la quantification int8/int4 des clés
 Tier-0. Le pruning lui-même est sain sur données réelles.
+
+## Mise à jour 2026-12-13 : 16/16 NON reproduit, et une donnée périmée
+
+Deux problèmes trouvés en rejouant ce rapport :
+
+1. **`top10/i08_qkv_D128_T4096.bin` n'était plus la donnée T=4096.** Le fichier fait
+   13 762 560 octets = 3 x 8960 x 128 x 4 (export T=8960 de l'expérience G-2) : un run
+   `-DN_TOK=4096` y lisait le K[0:4096] correct mais **V et Q décalés** (V = K[4096:8192]).
+   La donnée T=4096 a été régénérée depuis `i08_qkv_L0_H2x128_T4096.npz` sous un
+   nouveau nom (`i08_qkv_D128_T4096_real.bin`) sans toucher au fichier T=8960.
+   Contrôle : le build int8 redonne exactement les chiffres du rapport (1/1, 2/8, 4/16 ;
+   min_cos 0.9948 ; dlogZ 1.707), donc la donnée régénérée est la bonne.
+
+2. **Le probe FP32 (et le rerank) ne donnent pas 16/16 ici.** Mesures sur cette donnée
+   (mingw gcc, 4096 tokens, B=16) :
+
+   | build | hits B=16 | min_cos | dlogZ |
+   |---|---|---|---|
+   | int8 (défaut) | 4/16 | 0.9948 | 1.707 |
+   | shortlist int8 top-32 + re-scoring exact (`-DPROBE_TOPK=32`) | 4/16 | 0.9948 | 1.707 |
+   | probe FP32 complet (`-DPROBE_FP32`) | 4/16 | 0.9948 | 1.707 |
+   | rerank exact (`-DXP_FP32_RERANK`) | 4/16 | 1.000000 | 6e-5 |
+   | rerank + probe FP32 | 4/16 | 1.000000 | 6e-5 |
+
+   Le shortlist (implémenté ici : le probe int8 classe les tokens ouverts, puis les 32
+   meilleurs sont re-scorés en FP32 exact) donne le même argmax que le probe FP32 complet :
+   **la quantification du probe de pages ne change pas l'argmax élu** sur ces données.
+   Avec rerank, V et logZ sont exacts mais l'argmax reste 4/16 : le vrai max n'est donc pas
+   ouvert pour 12 queries, malgré une borne qui devrait le garantir (à investiguer : borne
+   invalide sur données réelles, ou l'élection finale `arg_best` vs `t_l0arg`, ligne 827-839).
+   Le 16/16 du tableau ci-dessus n'est pas reproductible avec ce code et cette donnée.
