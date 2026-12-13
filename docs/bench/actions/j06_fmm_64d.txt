@@ -1,0 +1,7 @@
+# j06_fmm_64d on ubuntu-latest, 2026-12-13T13:41:14Z
+D= 2 N=1500 K=50 theta=0.5: monopole=   63099 exact=  341747 (   5.6x fewer)  rel.err=3.59e-02
+D= 8 N=1500 K=50 theta=0.5: monopole=    1080 exact= 2221829 (   1.0x fewer)  rel.err=1.13e-02
+D=64 N=1500 K=50 theta=0.5: monopole=    9927 exact= 2234642 (   1.0x fewer)  rel.err=1.14e-02
+
+VERDICT: FALSE for high D (D=64 speedup 1.0x ~ none: curse of dimensionality)
+wall 8.12 s, max RSS 84852 KB

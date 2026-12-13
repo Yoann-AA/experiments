@@ -1,0 +1,7 @@
+# j20_program_synth on ubuntu-latest, 2026-12-13T13:42:00Z
+examples: 25  target: a*a+b
+unique candidate programs explored: 54
+synthesized: (b + (a * a))
+matches all examples: True
+VERDICT: TRUE (program synthesized, fits all examples)
+wall 0.00 s, max RSS 9732 KB

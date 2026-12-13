@@ -1,0 +1,13 @@
+# j35_knot_b3 on ubuntu-latest, 2026-12-13T13:42:26Z
+(a) power-trace conjugacy invariance: max|Tr(U^m)-Tr(V^m)| = 4.00e-16  (expect ~0)
+(b) 2000 random length-8 braids -> 57 distinct power-trace spectra
+(c) best T-gate fidelity by braid length (random search):
+    L= 4: best fidelity = 0.945503
+    L= 8: best fidelity = 0.945503
+    L=12: best fidelity = 0.988857
+    L=16: best fidelity = 0.996923
+    L=20: best fidelity = 0.988857
+    L=24: best fidelity = 0.988857
+
+Note: exact 0.998986 at L=24 (paper) needs its compiler; random search shows the trend only.
+wall 7.38 s, max RSS 47328 KB

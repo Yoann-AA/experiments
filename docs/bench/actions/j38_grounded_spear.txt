@@ -1,0 +1,13 @@
+# j38_grounded_spear on ubuntu-latest, 2026-12-13T13:42:52Z
+E8 roots: 240 (expect 240), all norm^2=2: True
+Th.8  max |sum r r^T - 60 I8| = 0.00e+00  -> EXACT
+E8 decode q#0: fast=0.847029  brute=0.847029  match=True  fast point in E8=True
+E8 decode q#1: fast=0.761825  brute=0.761825  match=True  fast point in E8=True
+E8 decode q#2: fast=0.825609  brute=0.825609  match=True  fast point in E8=True
+Th.5  Cardano vs LAPACK over 100k sym 3x3: max |dlambda| = 1.49e-13
+Th.4  W1 closed form=0.008894163506  exact sorted coupling=0.008894163506  diff=0.00e+00
+Th.3  measured sup||grad g|| = 4.6447  bound = 5.8578  holds=True
+pend proof catch  from 0.30: final theta=+0.0000  theta_dot=-0.0000  |u|max=0.88
+pend hybrid paper from 3.14: final theta=-3.1416  theta_dot=+0.0000  |u|max=0.00
+pend hybrid paper from 2.74: final theta=-0.0129  theta_dot=+0.0004  |u|max=2.00
+wall 0.74 s, max RSS 210932 KB

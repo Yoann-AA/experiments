@@ -1,8 +1,8 @@
-# j24_3body_chaos on ubuntu-latest, 2026-12-13T13:24:49Z
+# j24_3body_chaos on ubuntu-latest, 2026-12-13T13:42:03Z
 T=8.0 steps=40000 dt=2.00e-04
 energy  E0=-1.28714200  Ef=-1.28714200  drift=6.05e-13
 momentum P0=[9.99999994e-09 0.00000000e+00]  Pf=[ 1.00000102e-08 -5.55111512e-15]  drift=1.02e-14
 separation 1e-6 -> 2.236e-05  |  fitted Lyapunov exponent lambda ~= 0.113 / time (>0 = chaos)
 
 VERDICT: TRUE (energy+momentum conserved, positive Lyapunov = chaotic)
-wall 7.18 s, max RSS 40260 KB
+wall 7.15 s, max RSS 40400 KB

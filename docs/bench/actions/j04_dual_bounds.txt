@@ -1,0 +1,12 @@
+# j04_dual_bounds on ubuntu-latest, 2026-12-13T13:41:11Z
+D=64 chunk=256 trials=400
+false negatives  AABB: 0   ball: 0   dual: 0  (must be 0)
+dual bound mean slack (true - bound): 8.7519  (>=0 = valid)
+dual bound tightness: mean bound/true = 0.103
+
+under rotation R:
+  ball bound shift: 1.78e-15  (expect ~0 = invariant)
+  AABB bound shift: 0.3367  (expect NON-zero)
+
+VERDICT: TRUE (dual bound valid, ball rotation-invariant)
+wall 0.18 s, max RSS 45424 KB

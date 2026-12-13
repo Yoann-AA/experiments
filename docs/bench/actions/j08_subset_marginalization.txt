@@ -1,0 +1,9 @@
+# j08_subset_marginalization on ubuntu-latest, 2026-12-13T13:41:23Z
+joint tensor: shape (2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2) = 1048576 entries
+keep [0, 5, 11, 19]                   shape (2, 2, 2, 2)  exact=True  vec   5.16ms  brute    671.9ms  (130x)
+keep [3, 7]                           shape (2, 2)  exact=True  vec   0.17ms  brute    610.4ms  (3649x)
+keep [2, 4, 6, 8, 10, 12, 14, 16, 18] shape (2, 2, 2, 2, 2, 2, 2, 2, 2)  exact=True  vec  19.10ms  brute    826.5ms  (43x)
+
+full marginal sum = 1.000000 (must be 1.0)
+VERDICT: TRUE (exact subset marginalization, vectorized faster than brute force)
+wall 2.20 s, max RSS 48792 KB

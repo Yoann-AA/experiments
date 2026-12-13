@@ -1,0 +1,4 @@
+# j09_bitbucket on ubuntu-latest, 2026-12-13T13:41:25Z
+clustered (4096 anchors, <=5 flips): N=4000000  argmax exact=True  argmax blocks opened 54253/250000 (21.70%)  Gibbs(beta=10) opened 32.05%  logZ err=0.0e+00 (pruned-mass bound 1.4e-16)
+uniform random    : N=4000000  argmax exact=True  argmax blocks opened 69096/250000 (27.64%)  Gibbs(beta=10) opened 61.84%  logZ err=0.0e+00 (pruned-mass bound 4.6e-16)
+wall 4.67 s, max RSS 4308780 KB

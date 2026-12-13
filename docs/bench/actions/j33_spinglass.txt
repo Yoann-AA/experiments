@@ -1,0 +1,7 @@
+# j33_spinglass on ubuntu-latest, 2026-12-13T13:42:25Z
+exact (brute): Emin = -56.839049   lnZ(4.0) = 228.306531   over 16777216 states
+bounds valid: UB >= max True, LB <= min True
+mean slack: UB-box 4.99  LB-box 5.89
+ground state: Emin=-56.839049 (exact -56.839049, match=True)  chunk pairs evaluated 28/65536 (0.04% kept, 99.96% pruned)
+Gibbs: pairs opened 100.00%   lnZ err = 0.00e+00   pruned-mass bound 0.00e+00
+wall 0.45 s, max RSS 703328 KB

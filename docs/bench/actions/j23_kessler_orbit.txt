@@ -1,0 +1,9 @@
+# j23_kessler_orbit on ubuntu-latest, 2026-12-13T13:42:01Z
+a=1.0 e=0.3 mu=1.0  period T=6.283185
+analytic specific energy = -mu/(2a) = -0.5000000000   numeric E0 = -0.5000000000
+  steps=  1000: closure |r(T)-r0| = 1.65e-09   dE = 7.74e-12   dL = 4.08e-12
+  steps= 10000: closure |r(T)-r0| = 2.29e-13   dE = 6.55e-15   dL = 7.55e-15
+  steps=100000: closure |r(T)-r0| = 2.49e-13   dE = 2.60e-14   dL = 2.33e-14
+
+VERDICT: energy/angular-momentum conserved to high precision, orbit closes at T (Kepler a=1,e=0.3)
+wall 2.67 s, max RSS 55272 KB

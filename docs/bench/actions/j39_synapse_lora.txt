@@ -1,0 +1,24 @@
+# j39_synapse_lora on ubuntu-latest, 2026-12-13T13:42:53Z
+intrinsic dim 64 (N=65536, probes 32/64 observed, sigma=0.25, beta=40.0, retrieval 1.79 ms CPU):
+    SGD 80 steps (lr=0.2): test MSE 0.0987   ridge: 0.0986   isometric retrieval: 0.0943   -> retrieval BEATS SGD (1.0x)
+intrinsic dim 64 (N=65536, probes 32/64 observed, sigma=0.25, beta=40.0, retrieval 1.66 ms CPU):
+    SGD 80 steps (lr=0.1): test MSE 0.1529   ridge: 0.1529   isometric retrieval: 0.1222   -> retrieval BEATS SGD (1.3x)
+intrinsic dim 64 (N=65536, probes 32/64 observed, sigma=0.25, beta=40.0, retrieval 1.43 ms CPU):
+    SGD 80 steps (lr=0.1): test MSE 0.1462   ridge: 0.1461   isometric retrieval: 0.1265   -> retrieval BEATS SGD (1.2x)
+intrinsic dim 64 (N=65536, probes 32/64 observed, sigma=0.25, beta=40.0, retrieval 1.64 ms CPU):
+    SGD 80 steps (lr=0.1): test MSE 0.1456   ridge: 0.1454   isometric retrieval: 0.1369   -> retrieval BEATS SGD (1.1x)
+intrinsic dim 64 (N=65536, probes 32/64 observed, sigma=0.25, beta=40.0, retrieval 1.64 ms CPU):
+    SGD 80 steps (lr=0.1): test MSE 0.1379   ridge: 0.1378   isometric retrieval: 0.1045   -> retrieval BEATS SGD (1.3x)
+  MEAN over 5 seeds, intrinsic 64: SGD 0.1362 +- 0.0194   retrieval 0.1169 +- 0.0154   -> 1.2x
+intrinsic dim  8 (N=65536, probes 32/64 observed, sigma=0.25, beta=40.0, retrieval 1.65 ms CPU):
+    SGD 80 steps (lr=0.2): test MSE 0.1218   ridge: 0.1218   isometric retrieval: 0.0038   -> retrieval BEATS SGD (32.2x)
+intrinsic dim  8 (N=65536, probes 32/64 observed, sigma=0.25, beta=40.0, retrieval 1.59 ms CPU):
+    SGD 80 steps (lr=0.1): test MSE 0.1273   ridge: 0.1275   isometric retrieval: 0.0067   -> retrieval BEATS SGD (19.0x)
+intrinsic dim  8 (N=65536, probes 32/64 observed, sigma=0.25, beta=40.0, retrieval 1.62 ms CPU):
+    SGD 80 steps (lr=0.1): test MSE 0.1367   ridge: 0.1370   isometric retrieval: 0.0260   -> retrieval BEATS SGD (5.3x)
+intrinsic dim  8 (N=65536, probes 32/64 observed, sigma=0.25, beta=40.0, retrieval 1.62 ms CPU):
+    SGD 80 steps (lr=0.1): test MSE 0.1081   ridge: 0.1086   isometric retrieval: 0.0065   -> retrieval BEATS SGD (16.5x)
+intrinsic dim  8 (N=65536, probes 32/64 observed, sigma=0.25, beta=40.0, retrieval 1.41 ms CPU):
+    SGD 80 steps (lr=0.1): test MSE 0.1584   ridge: 0.1586   isometric retrieval: 0.0240   -> retrieval BEATS SGD (6.6x)
+  MEAN over 5 seeds, intrinsic  8: SGD 0.1305 +- 0.0168   retrieval 0.0134 +- 0.0095   -> 9.7x
+wall 0.54 s, max RSS 175700 KB

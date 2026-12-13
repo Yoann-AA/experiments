@@ -1,0 +1,15 @@
+# j05_shannon_rd on ubuntu-latest, 2026-12-13T13:41:11Z
+Gaussian source, sigma^2=1.0028, N=400000
+bits levels     D_emp  H(rate)  R(D) bound gap H-R(D)
+   1      2    0.3638   1.0000      0.7314    +0.2686
+   2      4    0.1179   1.9112      1.5444    +0.3668
+   3      8    0.0347   2.8359      2.4268    +0.4090
+   4     16    0.0105   3.8835      3.2909    +0.5926
+   5     32    0.0039   4.9370      4.0108    +0.9261
+   6     64    0.0015   5.9668      4.6795    +1.2873
+   8    256    0.0003   7.9906      5.9285    +2.0622
+
+points below the Shannon bound (must be 0): 0
+mean rate gap H - R(D): +0.8446 bits
+VERDICT: TRUE (empirical RD respects the exact bound)
+wall 3.39 s, max RSS 61476 KB

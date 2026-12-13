@@ -1,0 +1,13 @@
+# r2_mppi_cartpole on ubuntu-latest, 2026-12-13T13:42:53Z
+MPPI   mean reward (all) = +0.100   steady-state (last 1/3) = +0.526
+Random mean reward      = +0.017
+final |theta| MPPI = 1.016 rad (58.2 deg from upright)
+
+VERDICT: MPPI partially controls vs random +0.017
+improvement: +0.510 reward over random
+
+=== sweep: does more compute help? (K rollouts, steady-state reward) ===
+K= 100: steady-state reward = +0.988   (whole-run mean +0.246)
+K= 400: steady-state reward = +0.526   (whole-run mean +0.100)
+K= 800: steady-state reward = +0.941   (whole-run mean +0.256)
+wall 149.48 s, max RSS 43120 KB

@@ -1,0 +1,11 @@
+# j16_radiance on ubuntu-latest, 2026-12-13T13:41:59Z
+N=4096 surfels (1024 ring + 3072 background), beta=400.0 (sigma=0.05), 64 blocks of 64
+    query  RGB max err   lnZ err  opened  cert gap        lnZ
+     ring     2.22e-16  0.00e+00   48.4%    -72.12      2.815
+       bg     4.44e-16  2.22e-16   31.2%    -63.05      0.000
+ interior     0.00e+00  0.00e+00   54.7%    -46.91     -5.861
+
+determinism: two runs bit-identical = True
+ring lnZ 2.815 vs background lnZ 0.000 -> ring denser: True
+PASS criterion (RGB err < 1e-9 and <25% opened on ring): False
+wall 0.06 s, max RSS 42020 KB

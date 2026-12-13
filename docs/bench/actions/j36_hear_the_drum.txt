@@ -1,4 +1,4 @@
-# j36_hear_the_drum on ubuntu-latest, 2026-12-13T13:25:08Z
+# j36_hear_the_drum on ubuntu-latest, 2026-12-13T13:42:33Z
 === J-36 reduced-scale experiment (numpy, CPU) ===
 library            : 8 shapes x 16 rotations = 128 entries   (paper: N = 2^20 = 1,048,576)
 grid               : 65x65 on [-1.4,1.4]^2, 5-point Dirichlet, eigvalsh
@@ -28,4 +28,4 @@ E_gauge    : median 0.8939  min 0.8519  max 0.9154
 ratio      : median 1.4729  min 1.4384  max 1.5456
 mass_orbit : median 0.1406  min 0.0340  max 0.2288
 passes E_unc>2E_g: 0/20;  passes E_g<0.25: 0/20;  passes both: 0/20
-wall 19.56 s, max RSS 91928 KB
+wall 18.73 s, max RSS 91968 KB

@@ -1,0 +1,11 @@
+# j14_repulsive_ascent on ubuntu-latest, 2026-12-13T13:41:59Z
+stored N=65536 D=64 modes=64 beta=30.0
+start: nn_dist=0.6140  log-density=+16.442
+end  : nn_dist=1.0806  log-density=+4.722
+
+nearest-neighbor distance expansion: 1.76x  (0.6140 -> 1.0806)
+log-density drop: +16.442 -> +4.722  (delta -11.721)
+steps nn_dist: 0.63 0.64 0.66 0.69 0.71 0.73 0.74 0.76 0.79 0.83 0.91 1.00 1.03 1.05 1.07 1.07 1.08 1.08
+
+VERDICT: TRUE (probe fled the cluster into a void)
+wall 0.35 s, max RSS 142236 KB

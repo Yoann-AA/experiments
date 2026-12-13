@@ -1,0 +1,9 @@
+# j28_acoustic_surgery on ubuntu-latest, 2026-12-13T13:42:12Z
+20 draws, N=8192, 512 chunks of 16, c0=0.01
+argmax mismatches vs oracle: 0/20   (0 = zero false negatives)
+Dinkelbach iterations: mean 3.6
+chunks opened per iteration: mean 265.1 / 512  (51.8%)
+organ-intensity suppression vs best-target baseline: median 4.9x  min 1.0x
+  (c0=0.01 floors I_B, so suppression is capped near I_B(focus)/c0 -- the paper's 1e6x must exclude c0)
+target-amplitude retention vs best-target: mean 0.647
+wall 0.32 s, max RSS 59612 KB

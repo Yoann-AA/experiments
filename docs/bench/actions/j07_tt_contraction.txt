@@ -1,0 +1,14 @@
+# j07_tt_contraction on ubuntu-latest, 2026-12-13T13:41:23Z
+order D=6 physical N=4  dense elements=4096
+TT ranks A: [4, 16, 64, 16, 4, 1]
+reconstruction max error: 2.33e-14
+inner product  dense=-18.1377412709  TT=-18.1377412709  |diff|=5.47e-13
+storage  dense=4096  TT(A+B)=17472  (0.2x)
+  -> random tensor is full-rank: TT does NOT help (honest). TT wins on structured tensors:
+low-rank(2) tensor: dense=4096  TT=80  (51.2x smaller)  recon_err=1.07e-14  ranks=[2, 2, 2, 2, 2, 1]
+  tol=1e-12: storage=17472  recon_err=2.33e-14  (bound respected: True)
+  tol=1e-06: storage=17472  recon_err=2.33e-14  (bound respected: True)
+  tol=1e-03: storage=17472  recon_err=2.33e-14  (bound respected: True)
+
+VERDICT: TRUE (TT contraction exact)
+wall 0.08 s, max RSS 45592 KB

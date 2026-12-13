@@ -1,0 +1,10 @@
+# j20b_synth_grammar on ubuntu-latest, 2026-12-13T13:42:00Z
+depth 1: raw combos=      80  new unique sigs=    24  dedup ratio=   3.3x  pool=28
+depth 2: raw combos=    3920  new unique sigs=   915  dedup ratio=   4.3x  pool=943
+depth 3: raw combos=   48706  new unique sigs= 16671  dedup ratio=   2.9x  pool=17614
+
+total raw=52706  unique kept=17610  overall dedup=3.0x
+synthesized: +(min(a, b), max(*(a, a), *(b, b)))
+matches all examples: True  (may differ from max(a*a+b, a+b*b): synthesis ambiguity)
+VERDICT: TRUE (synthesized with semantic dedup)
+wall 0.13 s, max RSS 21424 KB

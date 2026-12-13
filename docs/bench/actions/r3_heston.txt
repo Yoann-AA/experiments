@@ -1,0 +1,18 @@
+# r3_heston on ubuntu-latest, 2026-12-13T13:45:23Z
+=== validation xi->0 : closed form vs Black-Scholes(sigma=sqrt(theta)) ===
+heston(xi~0)=8.916030  BS(sigma=sqrt(theta))=8.916037  |diff|=7.23e-06
+
+=== Heston réel : forme fermée vs Monte Carlo ===
+closed form = 8.637773
+Monte Carlo = 8.669772 +/- 0.018126 (1 SE)  |  +1.77 SE d'écart
+BS(sigma=sqrt(theta)) = 8.916037  (pour situer, pas le même modèle)
+
+VERDICT: consistent (<3 SE)
+vol stochastique (xi=0.3, rho=-0.6) change le prix de -0.2783 vs BS vol plate
+
+=== audit : biais de discrétisation vs bruit Monte Carlo ===
+steps=   50: MC=8.600720 +/- 0.018040  (-2.05 SE vs forme fermée)
+steps=  100: MC=8.604585 +/- 0.018011  (-1.84 SE vs forme fermée)
+steps=  400: MC=8.623903 +/- 0.018055  (-0.77 SE vs forme fermée)
+steps= 1600: MC=8.608633 +/- 0.018052  (-1.61 SE vs forme fermée)
+wall 37.70 s, max RSS 71080 KB

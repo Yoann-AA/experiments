@@ -1,0 +1,11 @@
+# j37_numerical_invariants on ubuntu-latest, 2026-12-13T13:42:52Z
+MLA   max |score_std - score_abs| = 8.88e-16  (KV stored as 8 latents instead of 16 per head)
+CE    full=39.414521688156  chunked=39.414521688156  vs fp64 ref=39.414521688156  |chunk-ref|=0.00e+00  peak logits 1024000 -> 256000 (4x)
+INT4  max |Delta| = 0.2114   bound S/2 = 0.2191   holds=True   bytes 8 -> 0.5 (8x bandwidth)
+SCAN  max |sequential - log-formula| = 1.91e-12
+MINP  masks identical: True   kept 16/10000
+ROPE  max |matrix - phasor| = 4.44e-16
+AMDAHL  S_global = 1.8550  (paper claims 1.85x)
+
+NOT verifiable here: the GPU speedups (2.32x..452.61x on Tesla T4) -- no GPU on this machine.
+wall 0.08 s, max RSS 78536 KB

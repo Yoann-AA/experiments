@@ -1,0 +1,5 @@
+# j20c_synth_repair on ubuntu-latest, 2026-12-13T13:42:00Z
+tests: 49  synthesized: +(max(a, 0), max(b, 0))
+fits all tests: True  generalizes to 121 unseen points: True
+VERDICT: TRUE (hole repaired from tests, and it generalizes)
+wall 0.01 s, max RSS 10624 KB

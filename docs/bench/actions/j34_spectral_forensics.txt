@@ -1,0 +1,15 @@
+# j34_spectral_forensics on ubuntu-latest, 2026-12-13T13:42:25Z
+/home/runner/work/experiments/experiments/science/j34_spectral_forensics.py:65: RuntimeWarning: invalid value encountered in divide
+  p = w / w.sum()
+/home/runner/work/experiments/experiments/science/j34_spectral_forensics.py:67: RuntimeWarning: divide by zero encountered in log
+  return np.log(w.mean()), np.exp(S), d2
+M=4000 graphs, 40 nodes, 8 injected rings, signature dim 64
+ sigma   Neff hub   Neff ring    ratio  top8 prec  top8 rec  ring-bg   bg-bg
+  0.05        1.0         1.0      1.0       0.52      0.59    22.44    0.27
+  0.10        1.0         1.0      1.0       0.52      0.59    22.44    0.27
+  0.25        4.3         1.0      4.3       0.52      0.59    22.44    0.27
+  0.50       20.7         1.0     20.7       0.52      0.59    22.44    0.27
+  1.00       98.7         1.0     98.7       0.52      0.59    22.44    0.27
+
+(paper claims: hub N_eff=627883 vs ring N_eff=10, i.e. ratio ~6e4, at sigma=0.10)
+wall 0.52 s, max RSS 104812 KB

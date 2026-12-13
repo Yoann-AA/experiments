@@ -1,0 +1,14 @@
+# j22_dp_oracle on ubuntu-latest, 2026-12-13T13:42:00Z
+  eps  scale 1/eps  emp std  sqrt2/eps  max ratio    e^eps     MAE
+  0.1        10.00   14.148     14.142     1.1052   1.1052  10.003
+  0.5         2.00    2.827      2.828     1.6487   1.6487   2.000
+  1.0         1.00    1.414      1.414     2.7183   2.7183   1.000
+  2.0         0.50    0.707      0.707     7.3891   7.3891   0.500
+
+notes:
+- max ratio <= e^eps at every epsilon: the DP guarantee holds (verified on the grid).
+- emp std ~ sqrt2/eps: the Laplace scale is correctly calibrated to sensitivity/eps.
+- MAE ~ 1/eps: utility improves as epsilon grows (less privacy) -- the tradeoff.
+
+VERDICT: TRUE (DP guarantee holds, noise calibrated, utility/privacy tradeoff measured)
+wall 0.28 s, max RSS 103072 KB

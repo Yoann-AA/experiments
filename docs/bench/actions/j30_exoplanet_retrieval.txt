@@ -1,0 +1,33 @@
+# j30_exoplanet_retrieval on ubuntu-latest, 2026-12-13T13:42:12Z
+[check] vectorised A/B distances match direct loop: OK
+[check] posterior mode == active-mask argmin: OK
+[check] AABB lower bound <= exact distance on every tile (A and B): OK
+
+d=32 bands, 0.60-5.30 um, sigma=0.05, logH2O=-3.0
+masked indices [9, 10, 11, 12] (lam = [1.965, 2.116, 2.268, 2.419] um), 4/32 = 12.5% masked
+grid 64x64 = 4096 spectra; spacing 0.0635 dex, 23.81 K
+
+truth                 logCH4 = -2.100   Teq = 1250.0 K
+posterior mean        logCH4 = -2.479   Teq = 1086.6 K
+posterior std         logCH4 =  0.738   Teq =  408.7 K
+MCMC mean (1e5)       logCH4 = -2.457   Teq = 1112.9 K   (accept 86%)
+MCMC std              logCH4 =  0.734   Teq =  411.7 K
+
+A zero-pad   logCH4 = -4.000   Teq = 500.0 K
+  |Delta| vs posterior mean: 1.521 dex, 586.6 K
+B active-mask logCH4 = -1.778   Teq = 500.0 K
+  |Delta| vs posterior mean: 0.701 dex, 586.6 K
+
+coverage (|estimate - posterior mean| <= n sigma):  1sigma [logCH4, Teq]  2sigma [logCH4, Teq]
+  theta*        [True, True]  [True, True]
+  A zero-pad    [False, False]  [False, True]
+  B active-mask [True, False]  [True, True]
+
+pruning proxy (8x8 tiles opened): A zero-pad 1/64 = 1.56%   B active-mask 3/64 = 4.69%   ratio A/B 0.33x
+  tiles pruned at final best:      A 63/64 = 98.4%   B 61/64 = 95.3%
+
+PASS CRITERION (mechanism, not paper numbers):
+  A strongly biased (>=0.5 dex or >=200 K): YES
+  B within 1 sigma for both params:         NO
+  B opens fewer tiles than A:               NO
+wall 1.70 s, max RSS 66072 KB

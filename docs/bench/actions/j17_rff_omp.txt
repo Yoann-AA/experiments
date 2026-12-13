@@ -1,0 +1,7 @@
+# j17_rff_omp on ubuntu-latest, 2026-12-13T13:41:59Z
+candidates 20000, selected 12 neurons, D=8 (4 active)
+OMP-grafted : Train MSE 0.86844  Test MSE 1.20565
+random-12  : Train MSE 2.93903  Test MSE 3.64883
+
+generalization gain: 3.03x lower test error from selection vs random
+wall 0.37 s, max RSS 230220 KB

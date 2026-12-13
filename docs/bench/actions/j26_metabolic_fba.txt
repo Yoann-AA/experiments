@@ -1,4 +1,4 @@
-# j26_metabolic_fba on ubuntu-latest, 2026-12-13T13:24:56Z
+# j26_metabolic_fba on ubuntu-latest, 2026-12-13T13:42:11Z
 draw 00: K= 10 | Dinkelbach lam=0.958793 passes=3 idx_ok=1 lam_ok=1 | maxprod=0.936945 lift=+2.3% | prune 3125/3125 fp=0 | LP=0.984163 sample=0.958793 gap=0.025370 | ko: LP=n/a sample=n/a | sparse: prune 3125/3125 fp=0 ko_n=0 ko_sample=n/a ko_gap=n/a
 draw 01: K= 26 | Dinkelbach lam=1.031278 passes=3 idx_ok=1 lam_ok=1 | maxprod=0.994714 lift=+3.7% | prune 3125/3125 fp=0 | LP=1.278922 sample=1.031278 gap=0.247644 | ko: LP=1.278922 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=59201 ko_sample=1.278922 ko_gap=0.000000
 draw 02: K=  6 | Dinkelbach lam=1.200680 passes=3 idx_ok=1 lam_ok=1 | maxprod=1.167786 lift=+2.8% | prune 3125/3125 fp=0 | LP=1.202158 sample=1.200680 gap=0.001479 | ko: LP=1.202158 sample=n/a | sparse: prune 0/3125 fp=0 ko_n=83170 ko_sample=1.202158 ko_gap=0.000000
@@ -31,5 +31,5 @@ rays K: min=6 median=21 max=36 (bound C(10,5)=252)
     knockout sample optimum defined: continuous 0/20, sparse 19/20
     knockout gap (sparse, LP - sample): mean 0.000000 max 0.000000
 total false prunes (all draws, both ensembles): 0
-runtime 0.9 s
-wall 0.98 s, max RSS 86640 KB
+runtime 0.8 s
+wall 0.90 s, max RSS 86568 KB

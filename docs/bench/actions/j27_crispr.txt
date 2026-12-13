@@ -1,0 +1,34 @@
+# j27_crispr on ubuntu-latest, 2026-12-13T13:42:11Z
+J-27 reduced-scale experiment -- synthetic, numpy only
+beta=18.0  L=16  D=64  w_p=1+0.5*p/15 (invented)  prune<1e-16
+
+[bound self-check] min over 200 sampled nodes of (bound - max leaf): -1.776e-15  -> VALID
+[main guide] M=4096 guide=locus#2000 with 3 substitutions
+  Z_bvh = 8.239752e+159   Z_brute = 8.239752e+159   rel_err = 0.000e+00
+  A_on = 2.045667e+01   P_on = 0.500000
+  leaves evaluated = 26/4096 = 0.0063
+
+[metric (a)] max relative Z error over 5 random guides, M=4096:
+  per-guide rel_err = 3.698e-16, 0.000e+00, 1.599e-16, 5.300e-16, 0.000e+00
+  max = 5.300e-16   -> PASS (pass: <= 1e-12)
+
+[metric (b)] fraction of leaves evaluated and ms/query:
+  M=  4096: leaves=26/4096 (0.0063)  nodes_visited=3691  BVH 1.014 ms/query  | brute 0.041 ms  | rel_err=0.00e+00
+  M= 65536: leaves=31/65536 (0.0005)  nodes_visited=46301  BVH 12.978 ms/query  | brute 0.499 ms  | rel_err=3.28e-15
+
+[metric (c)] Dinkelbach on 1-SNP pair (WT=guide of locus#2000, SNP at p=8):
+  c0 = 1.0 (chosen; not specified)
+  lambda_k = 0.901264, 1.034588, 1.604444, 1.604444
+  t_k      = 2000, 3958, 242, 242
+  F(lambda_k) = 2.377e+01, 2.330e+00, 5.699e-01, 0.000e+00
+  iterations = 4   -> PASS (<= 10)
+  lambda_k non-decreasing: True
+  F(lambda_k) non-increasing (measured): True
+  Dinkelbach argmax t = 242   brute argmax t = 242   same: True
+  Dinkelbach ratio = 1.604444   brute ratio = 1.604444   rel_diff = 0.00e+00
+  A_mut = 1.604444  A_wt = 0.000000
+  selectivity = exp(beta*dA) = 3486780731704.129883   brute exp(beta*dA) = 3486780731704.129883   rel_diff = 0.00e+00
+
+Note: this tests BVH exactness/pruning and the Dinkelbach solver at reduced
+scale.  It does NOT test 1M-scale timing or any biological number.
+wall 0.27 s, max RSS 163468 KB

@@ -1,0 +1,9 @@
+# j03_xpv4_factorized on ubuntu-latest, 2026-12-13T13:41:10Z
+  d   B  bound valid  blocks opened   rel error
+  8   8         True         100.0%    1.21e-14
+  8  64         True         100.0%    1.21e-14
+ 16   8         True          96.8%    5.96e-07
+ 16  64         True         100.0%    1.39e-14
+ 64   8         True         100.0%    9.17e-15
+ 64  64         True         100.0%    9.17e-15
+wall 0.48 s, max RSS 181940 KB

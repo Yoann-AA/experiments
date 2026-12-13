@@ -1,0 +1,11 @@
+# j21_causal_rung3 on ubuntu-latest, 2026-12-13T13:42:00Z
+   z  analytic 3z  Rung-2 do (MC)   Rung-3 CF
+-1.0      -2.9991         -3.0013     -2.9991
+ 0.0       0.0009         -0.0001      0.0009
+ 1.0       3.0009          3.0019      3.0009
+ 2.0       6.0009          6.0007      6.0009
+
+Rung-2 error vs analytic (max): 0.0021605238967534746
+Rung-3 vs Rung-2 (max): 0.0010504820190040398
+VERDICT: TRUE (Rung-2 matches analytic, Rung-3 counterfactual mean = interventional mean)
+wall 0.57 s, max RSS 165628 KB

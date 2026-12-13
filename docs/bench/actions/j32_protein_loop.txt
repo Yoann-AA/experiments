@@ -1,0 +1,23 @@
+# j32_protein_loop on ubuntu-latest, 2026-12-13T13:42:24Z
+========================================================================
+J-32 reduced-scale CPU experiment -- SYNTHETIC manifold
+  N = 16384 = 2^14   (paper: 2^20)   library 16000 / queries 384   seed 0
+  base arc: semicircle span 3.142 rad, R = 37.5130 A, adjacent = 3.8 A
+  max |bond - 3.8| after generation: 1.599e-14 A
+  anchors 16 res (0..7,24..31) = 48 coords; masked 16 res (8..23) = 48 coords
+  h = median NN anchor distance (256 samples) = 0.31778 A
+  mean Neff = 2044.2474 ± 1077.3293   (min 7.2816, max 4618.3062)
+  AABB chunks of 128: opened 99.860% (sd 2.732%)   max |lb - actual| = 0.000e+00 (must be <= 0)
+  per-query kernel wall time: 0.4822 ± 0.0804 ms  (NOT comparable to 1.63 ms)
+------------------------------------------------------------------------
+  method        Loop-Middle-RMSD (A)      Anchor-RMSD (A)
+  oracle        0.0000 ± 0.0000           0.0000 ± 0.0000
+  R0            0.2045 ± 0.0788           0.1333 ± 0.0576
+  R1            0.1151 ± 0.0579           0.0262 ± 0.0083
+  kernel        0.1442 ± 0.0686           0.0449 ± 0.0133
+  kernel_pruned 0.1442 ± 0.0686           0.0449 ± 0.0133
+------------------------------------------------------------------------
+  kernel beats R0: True   kernel beats R1: False
+  claim supported (kernel beats both clearly): False
+========================================================================
+wall 0.96 s, max RSS 117692 KB
