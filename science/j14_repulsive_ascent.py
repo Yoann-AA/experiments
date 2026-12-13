@@ -6,6 +6,7 @@ softmax-weighted mean, project back to the sphere. Starting inside a dense clust
 nearest-neighbor distance should expand while the log-density drops (it flees to a void).
 Every number measured.
 """
+import os
 import numpy as np
 
 rng = np.random.default_rng(0)
@@ -16,7 +17,7 @@ K = rng.standard_normal((M, D)); K /= np.linalg.norm(K, axis=1, keepdims=True)
 X = (K[:, None, :] + 0.15 * rng.standard_normal((M, per, D))).reshape(-1, D)
 X /= np.linalg.norm(X, axis=1, keepdims=True)        # [N, D] on the sphere
 N = X.shape[0]
-beta = 30.0
+beta = float(os.environ.get("J14_BETA", "30.0"))
 print(f"stored N={N} D={D} modes={M} beta={beta}")
 
 def logdensity(x):   # log Z - log N  = logsumexp(beta X x) - log N

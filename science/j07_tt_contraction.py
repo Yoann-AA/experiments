@@ -5,6 +5,9 @@ singular values below a bound. Contract two TTs exactly (inner product) and comp
 the dense computation. Verifies: TT reconstruction error, exact contraction, and the
 storage/FLOP win. Bound-pruned = exact up to the (tiny) pruning bound, measured.
 """
+import sys
+import time
+
 import numpy as np
 
 rng = np.random.default_rng(0)
@@ -45,6 +48,50 @@ def tt_size(cores):
     return sum(c.size for c in cores)
 
 
+def low_rank_tensor(r, D=D, N=N):
+    T = np.zeros((N,) * D)
+    for _ in range(r):
+        vecs = [rng.standard_normal(N) for _ in range(D)]
+        term = vecs[0]
+        for v in vecs[1:]:
+            term = np.multiply.outer(term, v)
+        T += term
+    return T
+
+
+def median_time(fn, reps=50):
+    # single-shot timings on a 2-core box are noisy; take the median of reps runs
+    ts = []
+    for _ in range(reps):
+        t0 = time.perf_counter()
+        fn()
+        ts.append(time.perf_counter() - t0)
+    return float(np.median(ts))
+
+
+# rank sweep (opt-in): structured tensor of TT rank ~r, higher order -> where does TT pay off?
+if "--sweep" in sys.argv:
+    DS, NS = 8, 4                   # 4^8 = 65536 dense
+    print(f"sweep: order D={DS} physical N={NS}  dense elements={NS**DS}")
+    for r in (1, 2, 4, 8, 16, 32):
+        rng = np.random.default_rng(1)
+        A, B = low_rank_tensor(r, DS, NS), low_rank_tensor(r, DS, NS)
+        t0 = time.perf_counter()
+        tA, tB = tt_svd(A), tt_svd(B)
+        t_svd = time.perf_counter() - t0
+        tt_dot = tt_inner(tA, tB)
+        dense_inner = float((A * B).sum())
+        t_tt = median_time(lambda: tt_inner(tA, tB))
+        t_dense = median_time(lambda: float((A * B).sum()))
+        sz = tt_size(tA) + tt_size(tB)
+        err = abs(dense_inner - tt_dot) / abs(dense_inner)
+        print(f"  r={r:2d}: ranks={[c.shape[2] for c in tA]}  storage TT={sz:6d} ({A.size/sz:5.1f}x)  "
+              f"|dense|={abs(dense_inner):.3e}  rel_err={err:.2e}  "
+              f"t_svd={t_svd:.3f}s  t_tt={t_tt*1e3:.3f}ms  t_dense={t_dense*1e3:.3f}ms  "
+              f"speedup(contract)={t_dense/t_tt:.2f}x")
+    sys.exit(0)
+
+
 A = rng.standard_normal((N,) * D)
 B = rng.standard_normal((N,) * D)
 
@@ -65,16 +112,6 @@ print(f"storage  dense={dense_size}  TT(A+B)={tt_sz}  ({dense_size/tt_sz:.1f}x)"
 print("  -> random tensor is full-rank: TT does NOT help (honest). TT wins on structured tensors:")
 
 # low-rank structured tensor: TT should compress massively while staying exact
-def low_rank_tensor(r):
-    T = np.zeros((N,) * D)
-    for _ in range(r):
-        vecs = [rng.standard_normal(N) for _ in range(D)]
-        term = vecs[0]
-        for v in vecs[1:]:
-            term = np.multiply.outer(term, v)
-        T += term
-    return T
-
 L = low_rank_tensor(2)
 tL = tt_svd(L)
 Lrec = tt_reconstruct(tL)

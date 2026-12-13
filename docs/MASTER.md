@@ -91,7 +91,7 @@ _agent `sentinel` · 2026-12-11 · report `J-batch10-partial-completion.md`_
 
 ### ✅ J-14 · Repulsive Partition-Function Ascent (void discovery)
 **metric:** `NN 1.76x, log-density -11.7`
-Anti-Hopfield probe flees cluster to a void: NN dist 0.61->1.08, log-density +16.4->+4.7 over 18 steps. N=65k (paper 1M), same behaviour smaller magnitude.
+Anti-Hopfield probe flees cluster to a void: NN dist 0.61->1.08, log-density +16.4->+4.7 over 18 steps. N=65k (paper 1M), same behaviour smaller magnitude. Beta sweep (J14-scaleup.md): NN ratio 1.55-1.82x and logZ -2.13 to -33.65 for beta 10-80, saturating at 50-80.
 _agent `sentinel` · 2026-12-11 · report `J-batch-blind-krr-repulsive.md`_
 
 ### ✅ R-4 · Flow matching 2D (Schrodinger-Flow seed)
@@ -120,7 +120,7 @@ _agent `sentinel` · 2026-12-11 · report `J-batch6-fmm-synth.md`_
 
 ### ✅ J-07 · Tensor-Train contraction (bound-pruned)
 **metric:** `exact 3.2e-13; low-rank 51x smaller`
-TT inner product exact vs dense; random tensor full-rank (no win), low-rank(2) tensor 80 vs 4096 elements (51x) at 1e-14.
+TT inner product exact vs dense; random tensor full-rank (no win), low-rank(2) tensor 80 vs 4096 elements (51x) at 1e-14. Rank sweep (J07-scaleup.md): exactness holds at every rank (<=2.4e-13 to r=16), but TT contraction is faster than dense only at r=1 (1.48x); the real win is storage (7-1024x smaller).
 _agent `sentinel` · 2026-12-11 · report `J-batch4-tt-cp-marginal.md`_
 
 ### ✅ J-08 · Arbitrary-subset marginalization over 1M
