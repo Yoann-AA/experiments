@@ -8,6 +8,9 @@ ciphertext pairs (security boundary = obfuscation, not encryption).
 We do it for real: real Qwen hidden states -> PCA 64D -> rotate -> compare retrieval,
 ball bound, box bound, and Procrustes recovery of R.
 """
+import os
+import sys
+import time
 import numpy as np
 import torch
 from transformers import AutoModel, AutoTokenizer
@@ -74,3 +77,25 @@ R_rec = M_hat.T
 rec_err = np.linalg.norm(R_rec - R)
 cos = np.trace(R_rec.T @ R) / D
 print(f"Procrustes recovery of R from (K, K~): ||R_rec - R|| = {rec_err:.2e}  cos = {cos:.6f}  (=> R is recoverable)")
+
+# Optional noise sweep: is R still recoverable when K~ = R K + noise?
+# noise_sweep sets SIGMA (comma list) and SEEDS (count). Default: nothing runs.
+if os.environ.get("noise_sweep"):
+    sigmas = [float(s) for s in os.environ.get("SIGMA", "0,1e-6,1e-3,1e-2,1e-1").split(",")]
+    seeds = int(os.environ.get("SEEDS", "5"))
+    scale = np.linalg.norm(K) / np.sqrt(K.size)   # RMS entry of K
+    print(f"\nnoise sweep: N={N} D={D} seeds={seeds} K_rms={scale:.3f}")
+    print("sigma | R_err_mean | R_err_std | cos_mean | time_s")
+    for sigma in sigmas:
+        errs, coss = [], []
+        t0 = time.perf_counter()
+        for s in range(seeds):
+            rng = np.random.default_rng(s)
+            Knoisy = Kt + sigma * scale * rng.standard_normal(Kt.shape)
+            U, S, Vt2 = np.linalg.svd(K.T @ Knoisy)
+            R_hat = (U @ Vt2).T
+            errs.append(np.linalg.norm(R_hat - R))
+            coss.append(np.trace(R_hat.T @ R) / D)
+        dt = time.perf_counter() - t0
+        print(f"{sigma:g} | {np.mean(errs):.4e} | {np.std(errs):.4e} | {np.mean(coss):.6f} | {dt:.3f}")
+    sys.exit(0)
