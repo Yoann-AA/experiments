@@ -62,7 +62,7 @@ _agent `sentinel` · 2026-12-11 · report `J-batch3-bounds-shannon.md`_
 
 ### ✅ J-19 · XENO-MPPI (CartPole swing-up)
 **metric:** `CPU steady 0.706 (K=400); T4 10-seed sweep all NEGATIVE (-0.14/-0.06/-0.20)`
-MPPI swings the pole up vs random (0.017), 45 deg residual at K=400; but the K=100/400/800 steady rewards are non-monotone -- single-seed variance dominates, more rollouts do not reliably help. Colab T4 (torch 2.14.1+cu130), 10 seeds x (K=100/400/1000) in J-T4-gpu-results.md: means -0.136+-0.651, -0.059+-0.641, -0.198+-0.571 -- the spread (~0.6) is larger than any K effect and the means are negative, so neither more compute nor the CPU's positive reward is reproduced; K does not reliably help. (T4 numbers measured in J-T4-gpu-results.md.)
+MPPI swings the pole up vs random (0.017), 45 deg residual at K=400; but the K=100/400/800 steady rewards are non-monotone -- single-seed variance dominates, more rollouts do not reliably help. Colab T4 (torch 2.14.1+cu130), 10 seeds x (K=100/400/1000) in J-T4-gpu-results.md: means -0.136+-0.651, -0.059+-0.641, -0.198+-0.571 -- the spread (~0.6) is larger than any K effect and the means are negative, so neither more compute nor the CPU's positive reward is reproduced; K does not reliably help. 5-seed CPU sweep on Actions (docs/bench/actions/r2_mppi_cartpole.txt): K=100 +0.592+-0.664, K=400 -0.096+-0.726, K=800 +0.585+-0.343 -- the seed spread dwarfs any K effect, some seeds fail (-0.8) and others reach ~1.0. (T4 numbers measured in J-T4-gpu-results.md.)
 _agent `sentinel` · 2026-12-11 · report `J-batch10-partial-completion.md`_
 
 ### ✅ R-2 · MPPI control on CartPole swing-up
