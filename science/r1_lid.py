@@ -4,12 +4,14 @@ Levina-Bickel MLE on Qwen2.5-0.5B hidden states: for each point, ratio of the k-
 neighbor distance to each nearer neighbor. Reports LID per layer -> how the intrinsic
 dimension of the representation changes with depth. Fully measured, no assumption.
 """
+import os
 import numpy as np
 import torch
 from transformers import AutoModel, AutoTokenizer
 
-MODEL = "Qwen/Qwen2.5-0.5B"
+MODEL = os.environ.get("R1_MODEL", "Qwen/Qwen2.5-0.5B")
 T, K = 4096, 10   # points sampled, neighbors for the MLE
+KS = tuple(int(x) for x in os.environ.get("R1_KS", "5,10,20").split(","))   # k sweep on last layer
 TEXT = ("Attention maps queries to keys and mixes values. Compression removes redundancy. "
         "A rotation preserves distances. Retrieval finds nearest memory. ") * 80
 
@@ -47,7 +49,7 @@ arr = np.array([r[1] for r in rows if np.isfinite(r[1])])
 print(f"\nLID mean across layers: min={arr.min():.2f} (L{int(arr.argmin())})  max={arr.max():.2f} (L{int(arr.argmax())})  median={np.median(arr):.2f}")
 print("multi-k stability on last layer:")
 Xl = np.unique(H[-1].astype(np.float64), axis=0)
-for kk in (5, 10, 20):
+for kk in KS:
     mn, md = levina_bickel(Xl, k=kk)
     print(f"  k={kk:2d}: mean={mn:.2f} median={md:.2f}")
-print("embedding dim is 896 -> LID is far lower: intrinsic dimension is a small fraction")
+print(f"embedding dim is {H[-1].shape[1]} -> LID is far lower: intrinsic dimension is a small fraction")
