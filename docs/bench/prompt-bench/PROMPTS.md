@@ -57,3 +57,16 @@ charge utile ; tableaux et notation exacte plutot que prose.
 EXECUTION : si un environnement est monte, executer et coller stdout ; sinon code deterministe pret a
 copier et derivation exacte - jamais de sortie fabriquee.
 CLOTURE : une a deux lignes - ce qui a ete saute, le risque residuel.
+
+## Round 2 - ablations on real tasks (2026-12-14)
+
+Base = SENTINEL-APEX v1 (C). Each variant adds exactly one clause, so a gain is attributable.
+
+- **V3** + CALIBRATION: every number carries `[verifie: <exact command>]` or `[non verifie]`.
+- **V4** + SELF-FALSIFICATION: before finalizing, try to falsify your own answer, run the test if possible.
+- **V5** + INTERNAL CONSISTENCY: when auditing a document, check every summary claim against its tables.
+- **V6** + all three + CORPUS DISCIPLINE: a number is valid only with how it was measured, a speedup only with its invariant, negative results are kept.
+
+Tasks: N2 = audit feed.json for internal inconsistencies (ground truth: none - tests over-reporting);
+N3 = epsilon of two composed Laplace mechanisms, for (1.0, 0.5) and (1.0, 1.0), naive sum and how much it
+overestimates (measured earlier: exact = max(eps1, eps2) +- 4e-5, so 1.0 vs 1.5 = 50 %, 1.0 vs 2.0 = 100 %).

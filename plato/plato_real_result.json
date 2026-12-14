@@ -1,0 +1,20 @@
+{
+  "pair": [
+    "Qwen/Qwen2.5-0.5B",
+    "Qwen/Qwen2.5-0.5B-Instruct"
+  ],
+  "layer": 12,
+  "tokens": 2048,
+  "train": 1024,
+  "test": 1024,
+  "scale_s": 0.9439038038253784,
+  "R_ortho_err": 1.655372262760184e-05,
+  "align_cos_train": 0.9985482692718506,
+  "align_cos_heldout": 0.9967504143714905,
+  "retrieval_top1": 0.873046875,
+  "retrieval_top8": 0.998046875,
+  "random_top1": 0.0009765625,
+  "neuron_raw_cos": 0.9851391911506653,
+  "neuron_after_cos": 0.9967504143714905,
+  "neuron_delta": 0.011611223220825195
+}
