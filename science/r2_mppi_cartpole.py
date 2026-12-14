@@ -5,6 +5,7 @@ MPPI: sample K control sequences over a horizon H, roll out the true dynamics, w
 by exp(-cost/lambda), average -> the control mean, applied receding-horizon.
 Baseline: random controls. Reward = mean cos(theta) (1 = upright). Fully measured.
 """
+import sys
 import numpy as np
 
 g, mc, mp, l, fm, tau = 9.8, 1.0, 0.1, 0.5, 10.0, 0.02
@@ -59,6 +60,16 @@ def run_random(steps=250*80, seed=0):
         rewards.append(np.cos(state[2]))
     return np.array(rewards)
 
+_seeds = next((int(a.split("=")[1]) for a in sys.argv[1:] if a.startswith("--seeds=")), 1)
+_ks = [int(k) for k in next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("--ks=")), "100,400,800").split(",")]
+
+if _seeds > 1:
+    print(f"=== K sweep x {_seeds} seeds (steady-state reward, last third) ===")
+    for K in _ks:
+        v = np.array([run_mppi(K=K, seed=sd)[200//3*2:].mean() for sd in range(_seeds)])
+        print(f"K={K:4d}: mean {v.mean():+.3f} +- {v.std():.3f}   min {v.min():+.3f}  max {v.max():+.3f}   ({_seeds} seeds)")
+    sys.exit(0)
+
 rm = run_mppi()
 rr = run_random()
 # steady-state reward (last third) = has it swung up and stayed?
@@ -70,7 +81,7 @@ print(f"\nVERDICT: MPPI {'swings up (steady reward > 0.8)' if ss.mean() > 0.8 el
 print(f"improvement: {ss.mean()-rr.mean():+.3f} reward over random")
 
 print("\n=== sweep: does more compute help? (K rollouts, steady-state reward) ===")
-for K in (100, 400, 800):
+for K in _ks:
     r = run_mppi(K=K)
     s_ = r[len(r)//3*2:]
     print(f"K={K:4d}: steady-state reward = {s_.mean():+.3f}   (whole-run mean {r.mean():+.3f})")
