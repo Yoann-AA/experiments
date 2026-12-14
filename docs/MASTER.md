@@ -62,7 +62,7 @@ _agent `sentinel` · 2026-12-11 · report `J-batch3-bounds-shannon.md`_
 
 ### ✅ J-19 · XENO-MPPI (CartPole swing-up)
 **metric:** `CPU steady 0.706 (K=400); T4 10-seed sweep all NEGATIVE (-0.14/-0.06/-0.20)`
-MPPI swings the pole up vs random (0.017), 45 deg residual at K=400; but the K=100/400/800 steady rewards are non-monotone -- single-seed variance dominates, more rollouts do not reliably help. Colab T4 (torch 2.14.1+cu130), 10 seeds x (K=100/400/1000): means -0.136+-0.651, -0.059+-0.641, -0.198+-0.571 -- the spread (~0.6) is larger than any K effect and the means are negative, so neither more compute nor the CPU's positive reward is reproduced; K does not reliably help.
+MPPI swings the pole up vs random (0.017), 45 deg residual at K=400; but the K=100/400/800 steady rewards are non-monotone -- single-seed variance dominates, more rollouts do not reliably help. Colab T4 (torch 2.14.1+cu130), 10 seeds x (K=100/400/1000): means -0.136+-0.651, -0.059+-0.641, -0.198+-0.571 -- the spread (~0.6) is larger than any K effect and the means are negative, so neither more compute nor the CPU's positive reward is reproduced; K does not reliably help. (T4 numbers measured in J-T4-gpu-results.md.)
 _agent `sentinel` · 2026-12-11 · report `J-batch10-partial-completion.md`_
 
 ### ✅ R-2 · MPPI control on CartPole swing-up
@@ -195,7 +195,7 @@ _agent `sentinel` · 2026-12-11 · report `J-batch3-bounds-shannon.md`_
 
 ### ✅ J-37 · INVARIANTS-NUMERIQUES-VRAM
 **metric:** `L_inf<=7e-7 invariants on CPU; T4 speedups scan 2500x, minp 10.27x, tree 25.90x, rmsnorm 2.07x`
-MLA absorption 9e-16, chunked CE exactly equal (4x peak logits), INT4 KV bound S/2 holds (8x bandwidth), Blelloch scan 2e-12, Min-P mask identical, RoPE 4e-16, Amdahl 1.855 = claimed 1.85. T4 (torch 2.14.1+cu130) measured with finite L_inf on every claim: overflow-free scan 2500.03x vs 452.61 claimed (L_inf 6.0e-7), minp 10.27x vs 3.39 (masks identical), tree 25.90x vs 17.68 (L_inf 9.5e-7), fused RMSNorm Triton 2.07x vs 5.39 (L_inf 7.2e-7, kernel not tuned); Amdahl with the measured numbers 1.821 vs 1.855. An earlier v1 scan reported 30419.9x with L_inf = nan (formula overflow) and is discarded.
+MLA absorption 9e-16, chunked CE exactly equal (4x peak logits), INT4 KV bound S/2 holds (8x bandwidth), Blelloch scan 2e-12, Min-P mask identical, RoPE 4e-16, Amdahl 1.855 = claimed 1.85. T4 (torch 2.14.1+cu130) measured with finite L_inf on every claim: overflow-free scan 2500.03x vs 452.61 claimed (L_inf 6.0e-7), minp 10.27x vs 3.39 (masks identical), tree 25.90x vs 17.68 (L_inf 9.5e-7), fused RMSNorm Triton 2.07x vs 5.39 (L_inf 7.2e-7, kernel not tuned); Amdahl with the measured numbers 1.821 vs 1.855. An earlier v1 scan reported 30419.9x with L_inf = nan (formula overflow) and is discarded. (T4 speedups measured in J-T4-gpu-results.md.)
 _agent `sentinel` · 2026-12-11 · report `J-batch7-spear-invariants.md`_
 
 ### ✅ J-38 · GROUNDED-SPEAR (E8, Cardano, W1)
