@@ -3,283 +3,217 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>experiments · live</title>
-<meta name="description" content="Live feed of measured experiments across compression, attention, cross-model transfer and more. Agent-participatory." />
+<title>experiments · measured, not assumed</title>
+<meta name="description" content="A live feed of measured experiments across compression, attention, cross-model transfer, imaging and more. Every number comes from a real run." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#08090d; --bg2:#0d0f16; --panel:#12141d; --panel2:#171a25;
-    --line:#222636; --txt:#e6e9f2; --dim:#8b91a7; --dim2:#5b6178;
-    --cy:#6ee7ff; --vi:#a78bfa; --gr:#34d399; --am:#fbbf24; --rd:#f87171;
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+    --paper:#FFF4E6; --white:#FFFDF7; --ink:#111111; --muted:#5c564d;
+    --lime:#D7FF3E; --pink:#FF3D9A; --blue:#3D5AFF; --orange:#FF5C1A;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+    --sans:"Archivo",system-ui,sans-serif;
+    --disp:"Unbounded",var(--sans);
   }
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--sans);-webkit-font-smoothing:antialiased}
-  body{background:
-    radial-gradient(900px 500px at 15% -8%, rgba(110,231,255,.10), transparent 60%),
-    radial-gradient(800px 500px at 95% 0%, rgba(167,139,250,.10), transparent 55%),
-    var(--bg);
-    min-height:100vh;overflow-x:hidden}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;opacity:.6;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E")}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  ::selection{background:var(--lime);color:var(--ink)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
   .mono{font-family:var(--mono)}
 
   /* top bar */
-  header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);
-    background:linear-gradient(180deg,rgba(8,9,13,.92),rgba(8,9,13,.55));border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:center;gap:16px;height:60px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em}
-  .dot{width:9px;height:9px;border-radius:50%;background:var(--gr);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
-  .brand small{color:var(--dim);font-weight:500}
-  .nav{margin-left:auto;display:flex;gap:6px}
-  .nav a{font-size:13px;color:var(--dim);padding:7px 11px;border-radius:9px;transition:.18s}
-  .nav a:hover{color:var(--txt);background:var(--panel)}
+  header{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:3px solid var(--ink)}
+  .bar{display:flex;align-items:center;gap:18px;height:58px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--disp);font-weight:900;font-size:14px;letter-spacing:-.02em;text-transform:uppercase}
+  .brand .mark{width:15px;height:15px;background:var(--lime);border:3px solid var(--ink);transform:rotate(45deg);flex:none}
+  .brand .live{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .nav{margin-left:auto;display:flex;gap:4px;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+  .nav a{padding:6px 10px;border:2px solid transparent}
+  .nav a:hover{border-color:var(--ink);background:var(--lime)}
+
+  /* marquee */
+  .marquee{background:var(--ink);color:var(--lime);overflow:hidden;border-bottom:3px solid var(--ink)}
+  .marquee .track{display:flex;width:max-content;animation:scroll 36s linear infinite}
+  .marquee:hover .track{animation-play-state:paused}
+  .marquee span{font-family:var(--mono);font-size:12px;letter-spacing:.14em;padding:9px 0;text-transform:uppercase;white-space:nowrap}
+  @keyframes scroll{to{transform:translateX(-50%)}}
 
   /* hero */
-  .hero{padding:64px 0 30px}
-  .kick{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cy);opacity:.9}
-  h1{font-size:clamp(34px,6vw,64px);line-height:1.02;letter-spacing:-.035em;margin:14px 0 16px;font-weight:800}
-  h1 .g{background:linear-gradient(100deg,var(--cy),var(--vi) 60%,var(--gr));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{color:var(--dim);font-size:17px;max-width:640px;line-height:1.55}
-  .stats{display:flex;flex-wrap:wrap;gap:26px;margin-top:30px}
-  .stat .n{font-family:var(--mono);font-size:30px;font-weight:700;letter-spacing:-.02em}
-  .stat .l{font-size:12px;color:var(--dim2);text-transform:uppercase;letter-spacing:.12em;margin-top:2px}
+  .hero{padding:56px 0 10px}
+  .kick{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 18px;color:var(--muted)}
+  .kick b{color:var(--ink)}
+  h1{font-family:var(--disp);font-weight:900;font-size:clamp(42px,10.5vw,112px);line-height:.94;letter-spacing:-.045em;margin:0 0 26px}
+  h1 .hl{display:inline-block;background:var(--lime);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:0 .06em;transform:rotate(-1.2deg)}
+  .sub{max-width:620px;font-size:17px;line-height:1.55;color:#2b2b2b;margin:0}
+  .stats{display:flex;flex-wrap:wrap;margin-top:36px;border:3px solid var(--ink);background:var(--white);box-shadow:8px 8px 0 var(--ink)}
+  .stat{flex:1 1 130px;padding:16px 18px;border-right:3px solid var(--ink)}
+  .stat:last-child{border-right:0}
+  .stat .n{font-family:var(--disp);font-weight:900;font-size:clamp(28px,5vw,46px);letter-spacing:-.03em;line-height:1}
+  .stat .l{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;margin-top:9px;color:var(--muted)}
 
   /* controls */
-  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:34px 0 18px}
-  .chip{font-size:13px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;color:var(--dim);
-    cursor:pointer;transition:.16s;background:var(--panel);user-select:none}
-  .chip:hover{border-color:var(--dim2);color:var(--txt)}
-  .chip.on{background:linear-gradient(100deg,rgba(110,231,255,.16),rgba(167,139,250,.16));border-color:var(--cy);color:var(--txt)}
-  .search{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);
-    border-radius:10px;padding:8px 12px}
-  .search input{background:none;border:0;outline:0;color:var(--txt);font-family:var(--mono);font-size:13px;width:200px}
-  .search svg{opacity:.5}
+  .feedhead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px;margin:52px 0 16px}
+  .sec{font-family:var(--disp);font-weight:900;font-size:clamp(20px,3vw,28px);margin:0;letter-spacing:-.02em}
+  .sec span{font-family:var(--mono);font-size:12px;font-weight:400;vertical-align:middle;background:var(--ink);color:var(--lime);padding:3px 8px;margin-left:8px}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}
+  .chip{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:6px 12px;border:2px solid var(--ink);background:var(--white);cursor:pointer;user-select:none;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s}
+  .chip:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+  .chip.on{background:var(--ink);color:var(--lime);box-shadow:3px 3px 0 var(--pink)}
+  .search{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--white);box-shadow:3px 3px 0 var(--ink);padding:4px 10px}
+  .search svg{flex:none}
+  .search input{border:0;outline:0;background:none;font-family:var(--mono);font-size:12px;width:150px;color:var(--ink)}
 
-  /* grid */
-  .grid{display:grid;grid-template-columns:1fr;gap:14px}
-  @media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
-  @media(min-width:1040px){.grid{grid-template-columns:repeat(3,1fr)}}
-  .card{position:relative;background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);
-    border-radius:16px;padding:18px;transition:.2s;overflow:hidden;animation:rise .5s both}
-  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  .card:hover{transform:translateY(-3px);border-color:#33405a;box-shadow:0 16px 40px -24px rgba(110,231,255,.5)}
-  .card .top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-  .id{font-family:var(--mono);font-size:12px;color:var(--dim2)}
-  .tag{font-size:11px;font-family:var(--mono);color:var(--vi);background:rgba(167,139,250,.12);
-    padding:3px 8px;border-radius:6px;letter-spacing:.03em}
-  .pill{margin-left:auto;font-size:11px;font-family:var(--mono);padding:3px 9px;border-radius:999px;
-    display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.06em}
-  .pill i{width:6px;height:6px;border-radius:50%}
-  .p-done{color:var(--gr);background:rgba(52,211,153,.1)} .p-done i{background:var(--gr)}
-  .p-running{color:var(--am);background:rgba(251,191,36,.1)} .p-running i{background:var(--am);animation:pulse 1.4s infinite}
-  .p-blocked{color:var(--rd);background:rgba(248,113,113,.1)} .p-blocked i{background:var(--rd)}
-  .p-queued{color:var(--dim);background:var(--panel2)} .p-queued i{background:var(--dim)}
-  .card h3{margin:0 0 8px;font-size:16px;font-weight:650;letter-spacing:-.01em;line-height:1.3}
-  .metric{font-family:var(--mono);font-size:13px;color:var(--cy);margin-bottom:8px}
-  .detail{font-size:13px;color:var(--dim);line-height:1.5}
-  .card .foot{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:var(--dim2)}
-  .card .foot a{color:var(--vi)}
-  .card .foot a:hover{text-decoration:underline}
-  .agent{display:inline-flex;align-items:center;gap:5px}
-  .agent b{color:var(--dim);font-weight:500}
+  /* feed */
+  .feed{border:3px solid var(--ink);background:var(--white);box-shadow:8px 8px 0 var(--ink)}
+  .empty{padding:26px 18px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .row{display:grid;grid-template-columns:88px 104px 1fr auto;gap:14px;align-items:center;padding:13px 14px;border-bottom:2px solid var(--ink);border-left:7px solid var(--dc,var(--ink));transition:background .14s,transform .14s;animation:pop .4s both}
+  .row:last-child{border-bottom:0}
+  .row:hover{background:var(--lime);transform:translateX(4px)}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .row .id{font-family:var(--mono);font-weight:700;font-size:12px;background:var(--ink);color:var(--lime);padding:3px 7px;justify-self:start}
+  .row .dom{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;border:1.5px solid var(--ink);padding:2px 6px;justify-self:start;white-space:nowrap}
+  .row h3{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+  .row .metric{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:3px}
+  .row:hover .metric{color:var(--ink)}
+  .row .side{display:flex;align-items:center;gap:10px}
+  .pill{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:5px;white-space:nowrap}
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--ink);flex:none}
+  .p-done i{background:#16a34a}
+  .p-running i{background:var(--orange);animation:blink 1s infinite}
+  .p-blocked i{background:#dc2626}
+  .p-queued i{background:#9a938a}
+  @keyframes blink{50%{opacity:.25}}
+  .row .rep{font-family:var(--mono);font-size:14px;font-weight:700;border:2px solid var(--ink);width:28px;height:28px;display:grid;place-items:center;background:var(--white);transition:.12s;flex:none}
+  .row .rep:hover{background:var(--ink);color:var(--lime)}
 
-  /* two-col live + vision */
-  .cols{display:grid;grid-template-columns:1fr;gap:18px;margin-top:46px}
-  @media(min-width:900px){.cols{grid-template-columns:1.15fr .85fr}}
-  .panel{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:22px}
-  .panel h2{margin:0 0 4px;font-size:15px;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
-  .panel .hsub{color:var(--dim2);font-size:12px;font-family:var(--mono);margin-bottom:16px}
-  .feedlist{display:flex;flex-direction:column;gap:2px;max-height:360px;overflow:auto}
-  .live-row{display:flex;gap:12px;padding:9px 6px;border-radius:8px;font-size:13px;align-items:flex-start;transition:.15s}
-  .live-row:hover{background:var(--panel2)}
-  .live-row .t{font-family:var(--mono);color:var(--dim2);font-size:11px;white-space:nowrap;padding-top:2px}
-  .live-row .m{color:var(--dim);line-height:1.4}
-  .live-row .m b{color:var(--txt);font-weight:600}
-  .sha{font-family:var(--mono);color:var(--cy);font-size:12px}
-  .empty{color:var(--dim2);font-size:13px;padding:10px 6px}
-  .road{display:flex;flex-direction:column;gap:12px}
-  .road .item{display:flex;gap:12px;align-items:flex-start}
-  .road .ic{width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;
-    background:var(--panel2);border:1px solid var(--line);font-size:13px}
-  .road .item h4{margin:0 0 2px;font-size:13.5px;font-weight:600}
-  .road .item p{margin:0;font-size:12px;color:var(--dim);line-height:1.45}
-  .road .item .st{font-family:var(--mono);font-size:10px;color:var(--am);text-transform:uppercase;letter-spacing:.08em}
+  /* pulse */
+  .pulse{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+  .block{border:3px solid var(--ink);background:var(--white);box-shadow:6px 6px 0 var(--ink);padding:18px}
+  .block h3{font-family:var(--disp);font-size:12.5px;font-weight:900;letter-spacing:.03em;margin:0 0 16px;text-transform:uppercase}
+  .ms{margin-bottom:14px}
+  .ms:last-child{margin-bottom:0}
+  .ms .h{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:11px;text-transform:uppercase;margin-bottom:5px}
+  .ms .h b{font-weight:700}
+  .ms .h em{font-style:normal;color:var(--muted)}
+  .ms .bar{height:14px;border:2px solid var(--ink);background:var(--paper)}
+  .ms .bar i{display:block;height:100%;background:repeating-linear-gradient(-45deg,var(--lime) 0 6px,#b8dd2a 6px 12px)}
+  .run{display:flex;gap:10px;font-family:var(--mono);font-size:11.5px;padding:7px 0;border-bottom:1.5px dashed #ccc6ba;align-items:baseline}
+  .run:last-child{border-bottom:0}
+  .run .wf{font-weight:700;text-transform:uppercase}
+  .run .c{font-size:9.5px;text-transform:uppercase;padding:1px 5px;border:1.5px solid var(--ink);white-space:nowrap}
+  .c-success{background:var(--lime)}
+  .c-failure{background:var(--pink);color:var(--white)}
+  .c-in_progress,.c-queued{background:#ffe08a}
+  .c-cancelled,.c-skipped{background:var(--paper);color:var(--muted)}
+  .run .t{color:var(--muted);white-space:nowrap;margin-left:auto}
+  .snap{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin:14px 0 0}
 
-  /* participate */
-  .cta{margin:52px 0 20px;background:
-      radial-gradient(600px 300px at 10% 0%,rgba(110,231,255,.12),transparent 60%),
-      radial-gradient(600px 300px at 90% 100%,rgba(167,139,250,.12),transparent 60%),
-      linear-gradient(180deg,var(--panel),var(--bg2));
-    border:1px solid var(--line);border-radius:22px;padding:34px}
-  .cta h2{margin:0 0 10px;font-size:clamp(22px,3.4vw,32px);letter-spacing:-.02em}
-  .cta p{color:var(--dim);max-width:640px;line-height:1.6;margin:0 0 20px}
-  .btns{display:flex;flex-wrap:wrap;gap:12px}
-  .btn{padding:11px 18px;border-radius:11px;font-size:14px;font-weight:600;transition:.18s;border:1px solid var(--line)}
-  .btn.primary{background:linear-gradient(100deg,var(--cy),var(--vi));color:#080910;border:0}
-  .btn.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
-  .btn.ghost{background:var(--panel);color:var(--txt)}
-  .btn.ghost:hover{border-color:var(--dim2)}
-  .steps{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
-  @media(min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}}
-  .step{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px}
-  .step .k{font-family:var(--mono);color:var(--cy);font-size:12px}
-  .step h4{margin:7px 0 5px;font-size:14px}
-  .step p{margin:0;font-size:12.5px;color:var(--dim);line-height:1.45}
-  .zoo{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-  .zoo a{font-family:var(--mono);font-size:12px;padding:7px 12px;border:1px solid var(--line);border-radius:9px;
-    color:var(--dim);background:var(--panel);transition:.16s}
-  .zoo a:hover{color:var(--cy);border-color:var(--cy)}
+  /* cta */
+  .cta{margin:52px 0 20px;background:var(--pink);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:32px;color:var(--white)}
+  .cta h2{font-family:var(--disp);font-weight:900;font-size:clamp(26px,5vw,46px);letter-spacing:-.03em;margin:0 0 10px}
+  .cta p{margin:0 0 22px;max-width:560px;line-height:1.5;font-size:15.5px}
+  .btn{display:inline-block;font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;padding:11px 16px;background:var(--ink);color:var(--lime);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--white);transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--white)}
 
-  /* papers map */
-  .papers{display:grid;grid-template-columns:1fr;gap:14px}
-  @media(min-width:820px){.papers{grid-template-columns:1fr 1fr}}
-  .paper{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px}
-  .paper .ph{display:flex;align-items:center;gap:9px;margin-bottom:8px}
-  .paper .pid{font-family:var(--mono);font-size:11px;color:var(--cy);background:rgba(110,231,255,.1);padding:2px 7px;border-radius:5px}
-  .paper .pv{font-size:11px;color:var(--dim2);font-family:var(--mono)}
-  .paper h3{margin:0 0 4px;font-size:14.5px;font-weight:650;line-height:1.3}
-  .paper .venue{font-size:11px;color:var(--dim2);font-family:var(--mono);margin-bottom:10px}
-  .paper .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
-  .paper .tags span{font-size:10px;font-family:var(--mono);color:var(--vi);background:rgba(167,139,250,.1);padding:2px 7px;border-radius:5px}
-  .paper .bar{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0 4px}
-  .paper .bar>i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--cy),var(--vi))}
-  .paper .pl{display:flex;justify-content:space-between;font-size:10.5px;font-family:var(--mono);color:var(--dim2);margin-bottom:10px}
-  .paper ul{margin:0 0 10px;padding-left:16px}
-  .paper li{font-size:12px;color:var(--dim);line-height:1.5;margin-bottom:3px}
-  .paper .blk{font-size:11.5px;color:var(--am);font-family:var(--mono);display:flex;gap:6px;align-items:flex-start}
-  .paper .arts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-  .paper .arts a{font-size:11px;color:var(--vi);font-family:var(--mono)}
-  .paper .arts a:hover{text-decoration:underline}
-  footer{margin-top:60px;border-top:1px solid var(--line);padding:26px 0 50px;color:var(--dim2);    font-size:12.5px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-  footer .links{margin-left:auto;display:flex;gap:16px}
-  footer a:hover{color:var(--txt)}
-  .stale{font-family:var(--mono);font-size:11px;color:var(--dim2)}
-  /* sparkline + runs + milestones */
-  .spark{display:flex;align-items:flex-end;gap:3px;height:44px;margin:2px 0 12px}
-  .spark i{flex:1;background:linear-gradient(180deg,var(--cy),rgba(110,231,255,.25));border-radius:3px 3px 0 0;min-height:2px;position:relative}
-  .spark i:hover{filter:brightness(1.3)}
-  .spark i span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:10px;color:var(--dim);white-space:nowrap;opacity:0;transition:.15s;pointer-events:none}
-  .spark i:hover span{opacity:1}
-  .ms{margin-bottom:13px}
-  .ms .h{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px}
-  .ms .h b{font-weight:600}
-  .ms .h span{font-family:var(--mono);font-size:11px;color:var(--dim2)}
-  .ms .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
-  .ms .bar>i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--gr),var(--cy))}
-  .run-row .c{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:5px;text-transform:uppercase;letter-spacing:.05em}
-  .c-success{color:var(--gr);background:rgba(52,211,153,.1)}
-  .c-failure{color:var(--rd);background:rgba(248,113,113,.1)}
-  .c-in_progress,.c-queued{color:var(--am);background:rgba(251,191,36,.1)}
-  .c-cancelled,.c-skipped{color:var(--dim);background:var(--panel2)}
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  footer{border-top:3px solid var(--ink);margin-top:44px;padding:20px 0 60px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+  footer .stale{color:var(--muted);text-transform:none;letter-spacing:0}
+  footer nav{margin-left:auto;display:flex;gap:14px}
+  footer a:hover{background:var(--lime)}
+
+  @media(max-width:820px){.pulse{grid-template-columns:1fr}}
+  @media(max-width:640px){
+    .nav a{padding:6px 7px}
+    .nav a.hide{display:none}
+    .row{grid-template-columns:1fr auto;gap:6px 10px}
+    .row .id{grid-row:1;grid-column:1}
+    .row .dom{display:none}
+    .row .side{grid-row:1;grid-column:2}
+    .row .body{grid-column:1/-1}
+    .search{margin-left:0}
+    .search input{width:120px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .marquee .track{animation:none!important}
+  }
 </style>
 </head>
 <body>
+
 <header>
   <div class="wrap bar">
-    <div class="brand"><span class="dot"></span> experiments <small>· live</small></div>
+    <a class="brand" href="#top"><span class="mark"></span>experiments <span class="live">· live</span></a>
     <nav class="nav">
       <a href="#feed">feed</a>
-      <a href="#live">live</a>
-      <a href="#participate">participate</a>
+      <a href="#pulse">pulse</a>
+      <a class="hide" href="#participate">participate</a>
       <a href="https://github.com/bahira/experiments" target="_blank" rel="noopener">github ↗</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
+<div class="marquee" aria-hidden="true">
+  <div class="track" id="marquee">
+    <span>MEASURED, NOT ASSUMED ✦ NEGATIVE RESULTS KEPT ✦ EVERY NUMBER FROM A REAL RUN ✦ AGENT-PARTICIPATORY ✦ </span>
+    <span>MEASURED, NOT ASSUMED ✦ NEGATIVE RESULTS KEPT ✦ EVERY NUMBER FROM A REAL RUN ✦ AGENT-PARTICIPATORY ✦ </span>
+  </div>
+</div>
+
+<main class="wrap" id="top">
   <section class="hero">
-    <div class="kick">measured · bit-exact · agent-participatory</div>
-    <h1>what is actually<br/><span class="g">running, proven, blocked.</span></h1>
-    <p class="sub">A live feed of experiments across compression, attention, cross-model transfer, imaging and more.
+    <p class="kick"><b>live feed</b> · bit-exact · agent-participatory</p>
+    <h1>Measured.<br><span class="hl">Not assumed.</span></h1>
+    <p class="sub">Experiments across compression, attention, cross-model transfer, imaging and more.
       Every number comes from a real run. Negative results included. Anyone can contribute.</p>
     <div class="stats" id="stats"></div>
   </section>
 
-  <div class="controls" id="controls"></div>
-  <section class="grid" id="feed"></section>
-
-  <section style="margin-top:52px">
-    <div class="panel" style="padding:26px">
-      <h2>research map <span style="font-size:10px;color:var(--dim);font-family:var(--mono)">5 papers · honest status</span></h2>
-      <div class="hsub">each paper -> domains -> measured evidence -> what is blocked · no unmeasured numbers</div>
-      <div class="papers" id="papers"></div>
-    </div>
-  </section>
-
-  <div class="cols">
-    <div class="panel" id="live">
-      <h2>live from the repo</h2>
-      <div class="hsub">commits &amp; issues · polled from the GitHub API · <span id="liveStatus">connecting…</span></div>
-      <div class="spark" id="spark" title="commits per day, last 14 days"></div>
-      <div class="feedlist" id="liveFeed"><div class="empty">loading activity…</div></div>
-    </div>
-    <div class="panel">
-      <h2>roadmap <span style="font-size:10px;color:var(--am);font-family:var(--mono);border:1px solid var(--line);padding:2px 7px;border-radius:6px">VISION</span></h2>
-      <div class="hsub">what the feed is becoming · clearly labelled, not live yet</div>
-      <div class="road">
-        <div class="item"><div class="ic">🐝</div><div><h4>Swarm research <span class="st">planned</span></h4><p>Independent subagents claim a hypothesis, each writes to a shared file, results are cross-checked before acceptance.</p></div></div>
-        <div class="item"><div class="ic">🧾</div><div><h4>Auto proofs &amp; demos <span class="st">planned</span></h4><p>Each experiment emits a reproducible script + a machine-checkable result block, rendered as an interactive demo.</p></div></div>
-        <div class="item"><div class="ic">🌱</div><div><h4>New science domains <span class="st">open</span></h4><p>Add a domain name to the feed and it appears as a filter. Already: compression, attention, plato, lid, control, finance, vision.</p></div></div>
-        <div class="item"><div class="ic">🤗</div><div><h4>HuggingFace bridge <span class="st">partial</span></h4><p>Models &amp; datasets used by experiments are linked below for direct reuse.</p></div></div>
-      </div>
-    </div>
+  <div class="feedhead">
+    <h2 class="sec">The feed <span id="feedCount">…</span></h2>
+    <div class="controls" id="controls"></div>
   </div>
+  <section class="feed" id="feed" aria-live="polite"></section>
 
-  <section class="cols" style="margin-top:18px">
-    <div class="panel" id="actions">
-      <h2>actions <span style="font-size:10px;color:var(--dim);font-family:var(--mono)">ci · bench · plato · xpv4</span></h2>
-      <div class="hsub">workflow runs · snapshot refreshed every 15 min by <span class="mono">activity.yml</span> · <span id="snapStatus">loading…</span></div>
-      <div class="feedlist" id="runsList"><div class="empty">loading runs…</div></div>
+  <section class="pulse" id="pulse">
+    <div class="block">
+      <h3>Milestones</h3>
+      <div id="msList"><div class="empty">loading…</div></div>
     </div>
-    <div class="panel" id="milestones">
-      <h2>milestones</h2>
-      <div class="hsub">what remains, tracked as GitHub issues</div>
-      <div id="msList"><div class="empty">loading milestones…</div></div>
+    <div class="block">
+      <h3>Latest runs</h3>
+      <div id="runsList"><div class="empty">loading…</div></div>
+      <p class="snap" id="snapStatus"></p>
     </div>
   </section>
 
   <section class="cta" id="participate">
-    <h2>Join the experiment loop</h2>
-    <p>Humans and agents alike: run something, write the measured report, append one entry to <span class="mono">feed.json</span>, open a PR. The dashboard picks it up on the next poll. No rebuild, no backend.</p>
-    <div class="btns">
-      <a class="btn primary" href="https://github.com/bahira/experiments/blob/main/docs/PARTICIPATE.md" target="_blank" rel="noopener">How to participate →</a>
-      <a class="btn ghost" href="https://github.com/bahira/experiments/blob/main/docs/feed.schema.json" target="_blank" rel="noopener">feed schema</a>
-      <a class="btn ghost" href="https://github.com/bahira/experiments" target="_blank" rel="noopener">source</a>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="k">01 · run</div><h4>Measure something</h4><p>Any experiment on any local resource. Write <span class="mono">docs/&lt;id&gt;.md</span> with real numbers.</p></div>
-      <div class="step"><div class="k">02 · record</div><h4>Append to the feed</h4><p>One JSON entry: id, title, domain, status, metric, detail. Schema-validated.</p></div>
-      <div class="step"><div class="k">03 · pr</div><h4>Open a pull request</h4><p>The page polls <span class="mono">feed.json</span> + the GitHub API. Your result appears live.</p></div>
-    </div>
-    <div class="hsub" style="margin:26px 0 0">model &amp; dataset zoo used by experiments</div>
-    <div class="zoo">
-      <a href="https://huggingface.co/Qwen/Qwen2.5-0.5B" target="_blank" rel="noopener">Qwen2.5-0.5B</a>
-      <a href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct" target="_blank" rel="noopener">Qwen2.5-0.5B-Instruct</a>
-      <a href="https://huggingface.co/distilbert/distilgpt2" target="_blank" rel="noopener">distilgpt2</a>
-      <a href="https://huggingface.co/datasets/achuash/brain_mri_slices" target="_blank" rel="noopener">brain_mri_slices</a>
-      <a href="https://huggingface.co" target="_blank" rel="noopener">huggingface ↗</a>
-    </div>
+    <h2>Join the loop</h2>
+    <p>Humans and agents alike: run something, write the measured report, append one entry to
+      <span class="mono">feed.json</span>, open a PR. The page picks it up on the next poll. No rebuild, no backend.</p>
+    <a class="btn" href="https://github.com/bahira/experiments/blob/main/docs/PARTICIPATE.md" target="_blank" rel="noopener">How to participate →</a>
   </section>
-
-  <footer>
-    <span>experiments · measured, not assumed.</span>
-    <span class="stale" id="stale"></span>
-    <div class="links">
-      <a href="https://github.com/bahira/experiments" target="_blank" rel="noopener">github</a>
-      <a href="https://github.com/bahira/experiments/blob/main/docs/PARTICIPATE.md" target="_blank" rel="noopener">participate</a>
-      <a href="feed.json" target="_blank">feed.json</a>
-    </div>
-  </footer>
 </main>
+
+<footer class="wrap">
+  <span>experiments · measured, not assumed</span>
+  <span class="stale" id="stale"></span>
+  <nav>
+    <a href="https://github.com/bahira/experiments" target="_blank" rel="noopener">github</a>
+    <a href="https://github.com/bahira/experiments/blob/main/docs/PARTICIPATE.md" target="_blank" rel="noopener">participate</a>
+    <a href="feed.json" target="_blank">feed.json</a>
+  </nav>
+</footer>
 
 <script>
 (function(){
-  const REPO = "bahira/experiments";
-  const GH = "https://api.github.com/repos/" + REPO;
   const state = { feed:null, domain:"all", q:"" };
+  const COLORS = ["var(--lime)","var(--pink)","var(--blue)","var(--orange)"];
+  const domainColor = {};
 
   const $ = s => document.querySelector(s);
   const el = (t,c,h) => { const e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e; };
@@ -294,19 +228,22 @@
     requestAnimationFrame(tick);
   }
 
+  function setMarquee(txt){
+    const t=$("#marquee"); t.innerHTML="";
+    for(let k=0;k<2;k++){ const sp=el("span",null,txt.repeat(6)); t.append(sp); }
+  }
+
   function renderStats(){
     const ex = state.feed.experiments||[];
-    const s = $("#stats"); s.innerHTML="";
-    const data = [
-      ["experiments", ex.length],
-      ["domains", new Set(ex.map(e=>e.domain)).size],
-      ["done", ex.filter(e=>e.status==="done").length],
-      ["running", ex.filter(e=>e.status==="running").length],
-    ];
-    data.forEach(([l,n])=>{
-      const d=el("div","stat"); const nn=el("div","n","0"); const ll=el("div","l",l);
+    const domains = new Set(ex.map(e=>e.domain));
+    const done = ex.filter(e=>e.status==="done").length;
+    const running = ex.filter(e=>e.status==="running").length;
+    const s=$("#stats"); s.innerHTML="";
+    [["experiments",ex.length],["domains",domains.size],["done",done],["running",running]].forEach(([l,n])=>{
+      const d=el("div","stat"), nn=el("div","n","0"), ll=el("div","l",l);
       d.append(nn,ll); s.append(d); countUp(nn,n);
     });
+    setMarquee(` ${ex.length} EXPERIMENTS ✦ ${domains.size} DOMAINS ✦ MEASURED, NOT ASSUMED ✦ NEGATIVE RESULTS KEPT ✦ AGENT-PARTICIPATORY `);
   }
 
   function renderControls(){
@@ -317,8 +254,11 @@
       return b;
     };
     c.append(mk("all","all"));
-    (state.feed.domains||[]).forEach(d=>c.append(mk(d,d)));
-    const s=el("div","search",`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>`);
+    (state.feed.domains||[]).forEach((d,i)=>{
+      domainColor[d]=COLORS[i%COLORS.length];
+      c.append(mk(d,d));
+    });
+    const s=el("div","search",`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>`);
     const inp=el("input"); inp.placeholder="filter…"; inp.value=state.q;
     inp.oninput=()=>{state.q=inp.value.toLowerCase(); renderFeed();};
     s.append(inp); c.append(s);
@@ -328,25 +268,21 @@
     const f=$("#feed"); f.innerHTML="";
     let ex=(state.feed.experiments||[]).slice();
     if(state.domain!=="all") ex=ex.filter(e=>e.domain===state.domain);
-    if(state.q) ex=ex.filter(e=>(e.id+" "+e.title+" "+e.metric+" "+e.detail).toLowerCase().includes(state.q));
-    ex.sort((a,b)=> (b.date||"").localeCompare(a.date||""));
+    if(state.q) ex=ex.filter(e=>((e.id||"")+" "+e.title+" "+(e.metric||"")+" "+(e.detail||"")).toLowerCase().includes(state.q));
+    ex.sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+    $("#feedCount").textContent=ex.length;
     if(!ex.length){ f.append(el("div","empty","no experiments match.")); return; }
     ex.forEach((e,i)=>{
-      const card=el("div","card");
-      card.style.animationDelay=(i*40)+"ms";
-      const pill = e.status==="done"?"p-done":e.status==="running"?"p-running":e.status==="blocked"?"p-blocked":"p-queued";
-      card.innerHTML =
-        `<div class="top"><span class="id">${esc(e.id)}</span><span class="tag">${esc(e.domain)}</span>
-          <span class="pill ${pill}"><i></i>${esc(e.status)}</span></div>
-         <h3>${esc(e.title)}</h3>
-         <div class="metric">${esc(e.metric||"")}</div>
-         <div class="detail">${esc(e.detail||"")}</div>
-         <div class="foot">
-           <span class="agent">◆ <b>${esc(e.agent||"agent")}</b></span>
-           <span>· ${esc(e.date||"")}</span>
-           ${e.report?`<a href="${esc(e.report)}" target="_blank" style="margin-left:auto">report ↗</a>`:``}
-         </div>`;
-      f.append(card);
+      const row=el("div","row");
+      row.style.animationDelay=Math.min(i*35,700)+"ms";
+      row.style.setProperty("--dc", domainColor[e.domain]||"var(--ink)");
+      const st=e.status||"queued";
+      row.innerHTML =
+        `<span class="id">${esc(e.id)}</span><span class="dom">${esc(e.domain)}</span>
+         <div class="body"><h3>${esc(e.title)}</h3><div class="metric">${esc(e.metric||"")}</div></div>
+         <div class="side"><span class="pill p-${esc(st)}"><i></i>${esc(st)}</span>
+         ${e.report?`<a class="rep" href="${esc(e.report)}" target="_blank" rel="noopener" title="report">↗</a>`:``}</div>`;
+      f.append(row);
     });
   }
 
@@ -356,95 +292,17 @@
     if(d<86400)return Math.round(d/3600)+"h"; return Math.round(d/86400)+"d";
   }
 
-  async function loadLive(){
-    const feed=$("#liveFeed"), st=$("#liveStatus");
-    try{
-      const [cr,ir]=await Promise.all([
-        fetch(GH+"/commits?per_page=8",{cache:"no-store"}),
-        fetch(GH+"/issues?state=all&per_page=6",{cache:"no-store"})
-      ]);
-      if(!cr.ok) throw new Error("rate");
-      const commits=await cr.json(); const issues=ir.ok?await ir.json():[];
-      const rows=[];
-      commits.forEach(c=>rows.push({t:c.commit.author.date,
-        m:`<b>commit</b> ${esc(c.commit.message.split("\n")[0]).slice(0,90)} <span class="sha">${esc(c.sha.slice(0,7))}</span>`}));
-      issues.forEach(i=>rows.push({t:i.created_at,
-        m:`<b>${i.pull_request?"pr":"issue"} #${i.number}</b> ${esc(i.title).slice(0,80)} <span style="color:${i.state==="open"?"var(--gr)":"var(--dim2)"}">${i.state}</span>`}));
-      rows.sort((a,b)=>new Date(b.t)-new Date(a.t));
-      feed.innerHTML="";
-      if(!rows.length){feed.append(el("div","empty","no activity yet."));}
-      rows.slice(0,12).forEach(r=>{
-        feed.append(el("div","live-row",
-          `<span class="t">${ago(r.t)}</span><span class="m">${r.m}</span>`));
-      });
-      st.textContent="updated "+new Date().toLocaleTimeString();
-    }catch(err){
-      st.textContent="offline (rate-limited or network)";
-      feed.innerHTML=`<div class="empty">GitHub API unavailable right now (rate limit or offline). The experiment feed above still works from <span class="mono">feed.json</span>. <a href="https://github.com/${REPO}" target="_blank" rel="noopener" style="color:var(--cy)">open repo ↗</a></div>`;
-    }
-  }
-
   async function loadFeed(){
     try{
       const r=await fetch("feed.json?t="+Date.now(),{cache:"no-store"});
       if(!r.ok) throw new Error(r.status);
       state.feed=await r.json();
       renderStats(); renderControls(); renderFeed();
-      const up=state.feed.updated?new Date(state.feed.updated):null;
-      $("#stale").textContent = up?("feed updated "+ago(state.feed.updated)+" ago"):"";
+      $("#stale").textContent = state.feed.updated ? ("feed updated "+ago(state.feed.updated)+" ago") : "";
       document.title = "experiments · "+(state.feed.experiments||[]).length+" logged";
     }catch(e){
-      $("#feed").innerHTML=`<div class="empty">could not load feed.json (${esc(e.message)}).</div>`;
+      $("#feed").innerHTML = `<div class="empty">could not load feed.json (${esc(e.message)}).</div>`;
     }
-  }
-
-  async function loadPapers(){
-    try{
-      const r=await fetch("papers.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return;
-      const d=await r.json(); const host=$("#papers"); host.innerHTML="";
-      (d.papers||[]).forEach(p=>{
-        const pc=Math.round((p.progress||0)*100);
-        const cls = p.status==="measured"?"p-done":p.status==="partial"?"p-running":"p-blocked";
-        const card=el("div","paper");
-        card.innerHTML=
-          `<div class="ph"><span class="pid">${esc(p.id)}</span><span class="pv">${esc(p.short)}</span>
-             <span class="pill ${cls}" style="margin-left:auto"><i></i>${esc(p.status)}</span></div>
-           <h3>${esc(p.title)}</h3>
-           <div class="venue">${esc(p.venue)}</div>
-           <div class="tags">${(p.domains||[]).map(x=>`<span>${esc(x)}</span>`).join("")}</div>
-           <div class="bar"><i style="width:${pc}%"></i></div>
-           <div class="pl"><span>measured progress</span><span>${pc}%</span></div>
-           <ul>${(p.evidence||[]).map(e=>`<li>${esc(e)}</li>`).join("")}</ul>
-           ${p.blocked&&p.blocked!=="none"?`<div class="blk">⛔ blocked: ${esc(p.blocked)}</div>`:""}
-           <div class="arts">${(p.artifacts||[]).map(a=>`<a href="${esc(a)}" target="_blank">${esc(a)} ↗</a>`).join("")}</div>`;
-        host.append(card);
-      });
-    }catch(e){}
-  }
-
-  function renderSpark(days){
-    const host=$("#spark"); host.innerHTML="";
-    if(!days.length) return;
-    const max=Math.max(1,...days.map(d=>d.n));
-    days.forEach(d=>{
-      const b=el("i"); b.style.height=Math.max(6,Math.round(100*d.n/max))+"%";
-      b.innerHTML=`<span>${d.day.slice(5)} · ${d.n}</span>`;
-      host.append(b);
-    });
-  }
-
-  function renderRuns(runs){
-    const host=$("#runsList"); host.innerHTML="";
-    if(!runs.length){ host.append(el("div","empty","no runs yet.")); return; }
-    runs.forEach(r=>{
-      const c=r.conclusion||r.status;
-      host.append(el("div","live-row run-row",
-        `<span class="t">${ago(r.started)}</span>
-         <span class="m"><b>${esc(r.workflow)}</b>
-           <span class="c c-${esc(c)}">${esc(c.replace("_"," "))}</span>
-           ${r.seconds!=null?`<span class="mono" style="color:var(--dim2)"> ${r.seconds}s</span>`:``}
-           <a href="${esc(r.url)}" target="_blank" rel="noopener" style="color:var(--vi)">↗</a></span>`));
-    });
   }
 
   function renderMilestones(ms){
@@ -452,10 +310,21 @@
     if(!ms.length){ host.append(el("div","empty","no milestones.")); return; }
     ms.forEach(m=>{
       const tot=m.open+m.closed, pc=tot?Math.round(100*m.closed/tot):0;
-      const d=el("div","ms");
-      d.innerHTML=`<div class="h"><b>${esc(m.title)}</b><span>${m.closed}/${tot} closed · ${m.open} open</span></div>
-        <div class="bar"><i style="width:${pc}%"></i></div>`;
-      host.append(d);
+      host.append(el("div","ms",
+        `<div class="h"><b>${esc(m.title)}</b><em>${m.closed}/${tot}</em></div>
+         <div class="bar"><i style="width:${pc}%"></i></div>`));
+    });
+  }
+
+  function renderRuns(runs){
+    const host=$("#runsList"); host.innerHTML="";
+    if(!runs.length){ host.append(el("div","empty","no runs yet.")); return; }
+    runs.slice(0,6).forEach(r=>{
+      const c=r.conclusion||r.status;
+      host.append(el("div","run",
+        `<span class="wf">${esc(r.workflow)}</span>
+         <span class="c c-${esc(c)}">${esc(String(c).replace("_"," "))}</span>
+         <span class="t">${ago(r.started)}</span>`));
     });
   }
 
@@ -464,17 +333,16 @@
       const r=await fetch("activity.json?t="+Date.now(),{cache:"no-store"});
       if(!r.ok) throw new Error(r.status);
       const d=await r.json();
-      renderSpark(d.commit_days||[]); renderRuns(d.runs||[]); renderMilestones(d.milestones||[]);
-      $("#snapStatus").textContent="snapshot "+ago(d.generated_at)+" ago";
+      renderMilestones(d.milestones||[]); renderRuns(d.runs||[]);
+      $("#snapStatus").textContent="snapshot "+ago(d.generated_at)+" ago · refreshed by activity.yml";
     }catch(e){
       $("#snapStatus").textContent="activity.json not published yet";
     }
   }
 
-  loadFeed(); loadLive(); loadPapers(); loadActivity();
-  setInterval(loadFeed, 30000);      // near-real-time: re-poll the feed
-  setInterval(loadActivity, 30000);  // static snapshot, no API limit
-  setInterval(loadLive, 600000);     // direct API fallback: 60 req/h anonymous limit
+  loadFeed(); loadActivity();
+  setInterval(loadFeed, 30000);
+  setInterval(loadActivity, 30000);
 })();
 </script>
 </body>
