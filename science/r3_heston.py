@@ -8,10 +8,16 @@ Self-validations that make the numbers trustworthy:
   - MC must agree with the closed form within MC standard error
 Every number is computed, none assumed.
 """
+import os
 import numpy as np
 
 S0, K, r, T = 100.0, 100.0, 0.02, 1.0
 v0, kappa, theta, xi, rho = 0.04, 1.5, 0.04, 0.3, -0.6   # sqrt(theta)=0.2 -> ~20% vol
+
+# Defaults below are the original constants (output unchanged without env vars).
+N_PATHS = int(os.environ.get("R3_N", 400000))
+STEPS = int(os.environ.get("R3_STEPS", 400))
+SEED = int(os.environ.get("R3_SEED", 1))
 
 def bs_call(S0, K, r, T, sigma):
     from math import log, sqrt, exp
@@ -60,7 +66,7 @@ print(f"heston(xi~0)={c_lim:.6f}  BS(sigma=sqrt(theta))={bs:.6f}  |diff|={abs(c_
 
 print("\n=== Heston réel : forme fermée vs Monte Carlo ===")
 cf = heston_closed(S0, K, r, T, v0, kappa, theta, xi, rho)
-mc, se = heston_mc(S0, K, r, T, v0, kappa, theta, xi, rho)
+mc, se = heston_mc(S0, K, r, T, v0, kappa, theta, xi, rho, n=N_PATHS, steps=STEPS, seed=SEED)
 print(f"closed form = {cf:.6f}")
 print(f"Monte Carlo = {mc:.6f} +/- {se:.6f} (1 SE)  |  {(mc-cf)/se:+.2f} SE d'écart")
 print(f"BS(sigma=sqrt(theta)) = {bs:.6f}  (pour situer, pas le même modèle)")
@@ -71,3 +77,22 @@ print("\n=== audit : biais de discrétisation vs bruit Monte Carlo ===")
 for steps in (50, 100, 400, 1600):
     mc_s, se_s = heston_mc(S0, K, r, T, v0, kappa, theta, xi, rho, n=400000, steps=steps, seed=7)
     print(f"steps={steps:5d}: MC={mc_s:.6f} +/- {se_s:.6f}  ({(mc_s-cf)/se_s:+.2f} SE vs forme fermée)")
+
+# Optional extension, skipped by default: multi-seed bias study.
+#   R3_SWEEP=1,2,3,4 [R3_N=...] [R3_STEPS=...]  -> several seeds at (n, steps)
+#   the reference is re-checked with a refined quadrature at the same time.
+sweep = os.environ.get("R3_SWEEP")
+if sweep:
+    print(f"\n=== sweep : biais vs bruit (n={N_PATHS}, steps={STEPS}) ===")
+    cf_hi = heston_closed(S0, K, r, T, v0, kappa, theta, xi, rho, U=2000.0, n=4000000)
+    print(f"référence raffinée (U=2000, n=4e6) = {cf_hi:.9f}  (cf par défaut = {cf:.9f})")
+    prices = []
+    for seed in map(int, sweep.split(",")):
+        mc_s, se_s = heston_mc(S0, K, r, T, v0, kappa, theta, xi, rho, n=N_PATHS, steps=STEPS, seed=seed)
+        prices.append(mc_s)
+        print(f"seed={seed:2d}: MC={mc_s:.6f} +/- {se_s:.6f}  ({(mc_s-cf_hi)/se_s:+.2f} SE vs référence)")
+    p = np.array(prices)
+    if len(p) > 1:
+        se_b = p.std(ddof=1)/np.sqrt(len(p))
+        print(f"moyenne {len(p)} graines = {p.mean():.6f}  biais = {p.mean()-cf_hi:+.6f}  "
+              f"SE(biais) = {se_b:.6f}  ({(p.mean()-cf_hi)/se_b:+.2f} SE)")
