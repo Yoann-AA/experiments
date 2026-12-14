@@ -1,4 +1,9 @@
-# plato D=1024 on ubuntu-latest, 2026-12-14T11:11:24Z
-/usr/bin/x86_64-linux-gnu-ld.bfd: cannot open output file plato: Is a directory
-collect2: error: ld returned 1 exit status
-FAILED with exit 1
+# plato D=1024 on ubuntu-latest, 2026-12-14T11:57:50Z
+D=1024 N=262144 anchors=4096 sigma=0.030 anoise=0.020
+Build+index: 73772.2 ms
+Procrustes fit: s=1.85001 (true 1.85000) | orth_err=2.344e-10 | adjoint_id_err=3.126e-13
+Query alignment cos(s R^T qB, s R_true^T qB)=0.999992 | control (no adjoint) cos=0.00951
+Retrieval: top-1 fit=81318 true=81318 agree=1 | value transfer cos=0.999992
+XPv4 nearest arg=81318 ... bounds 0 viol
+RESULT: PASS
+wall 74.84 s, max RSS 2439852 KB
