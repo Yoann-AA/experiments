@@ -1,0 +1,363 @@
+{
+ "generated_at": "2026-12-14T11:50:11Z",
+ "repo": {
+  "stars": 0,
+  "forks": 0,
+  "open_issues": 35,
+  "pushed_at": "2026-12-14T11:42:20Z",
+  "url": "https://github.com/bahira/experiments"
+ },
+ "commits": [
+  {
+   "sha": "48dcc67",
+   "msg": "M-35 J-18 D sweep (MLP wins everywhere, 3.2-9.8x), M-22 exoplanet H2O, XPv4 CI job",
+   "date": "2026-12-14T11:34:54Z",
+   "author": "bahira"
+  },
+  {
+   "sha": "9a92582",
+   "msg": "plato: Actions result for D=1024",
+   "date": "2026-12-14T11:11:25Z",
+   "author": "github-actions[bot]"
+  },
+  {
+   "sha": "a57d881",
+   "msg": "M-46 J-36 gauges: canonical gauge incomplete (2-fold only); canon2 cuts E 0.8545->0.6947, O(2) averaging worst",
+   "date": "2026-12-14T10:56:01Z",
+   "author": "bahira"
+  },
+  {
+   "sha": "b85123a",
+   "msg": "M-40 J-23 orbit sweep: scale-invariant in a, closure breaks at high e (2e-13 -> 1.4e-1 at e=0.99)",
+   "date": "2026-12-14T10:04:11Z",
+   "author": "bahira"
+  },
+  {
+   "sha": "edd6e8b",
+   "msg": "M-47 J-39 rank frontier: continuous decay (230x at 2D, 1.6x at 32D, none at 48D); quality gain, not time",
+   "date": "2026-12-14T09:54:36Z",
+   "author": "bahira"
+  },
+  {
+   "sha": "1913ae2",
+   "msg": "M-38 J-21: R3=R2 is a theorem (law of total expectation); conditional counterfactual R3c separates (+0.394 vs 0.4)",
+   "date": "2026-12-14T09:49:37Z",
+   "author": "bahira"
+  },
+  {
+   "sha": "9d07095",
+   "msg": "M-48 J-04 adversarial bounds: 0 false negatives only in relative tolerance (float ulp at 1e9)",
+   "date": "2026-12-14T09:46:47Z",
+   "author": "bahira"
+  },
+  {
+   "sha": "e9ae848",
+   "msg": "M-06 Plato real D=64/128/256 (cos > 0.997), M-14 XPv4 atlas (92.97% mean, worst L0-L2)",
+   "date": "2026-12-13T23:30:06Z",
+   "author": "bahira"
+  },
+  {
+   "sha": "753ae6a",
+   "msg": "M-02 int8 exact without rerank: FALSE (winner's-curse bias +0.5..+2.0, no int8 rule recovers 16/16)",
+   "date": "2026-12-13T22:43:17Z",
+   "author": "bahira"
+  },
+  {
+   "sha": "a079064",
+   "msg": "M-32 J-15 noise sweep: R recovery degrades linearly (cos 0.999997 at sigma=1e-3, 0.375 at sigma=1)",
+   "date": "2026-12-13T22:28:42Z",
+   "author": "bahira"
+  }
+ ],
+ "commit_days": [
+  {
+   "day": "2026-12-01",
+   "n": 0
+  },
+  {
+   "day": "2026-12-02",
+   "n": 0
+  },
+  {
+   "day": "2026-12-03",
+   "n": 0
+  },
+  {
+   "day": "2026-12-04",
+   "n": 0
+  },
+  {
+   "day": "2026-12-05",
+   "n": 0
+  },
+  {
+   "day": "2026-12-06",
+   "n": 0
+  },
+  {
+   "day": "2026-12-07",
+   "n": 0
+  },
+  {
+   "day": "2026-12-08",
+   "n": 0
+  },
+  {
+   "day": "2026-12-09",
+   "n": 0
+  },
+  {
+   "day": "2026-12-10",
+   "n": 0
+  },
+  {
+   "day": "2026-12-11",
+   "n": 4
+  },
+  {
+   "day": "2026-12-12",
+   "n": 4
+  },
+  {
+   "day": "2026-12-13",
+   "n": 35
+  },
+  {
+   "day": "2026-12-14",
+   "n": 7
+  }
+ ],
+ "runs": [
+  {
+   "workflow": "ci",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-14T11:42:23Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49278206026",
+   "seconds": 14
+  },
+  {
+   "workflow": "tools",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-14T11:42:23Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49278206019",
+   "seconds": 8
+  },
+  {
+   "workflow": "pages build and deployment",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-14T11:42:22Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49278202673",
+   "seconds": 41
+  },
+  {
+   "workflow": "pages build and deployment",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-14T11:11:27Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49272822806",
+   "seconds": 40
+  },
+  {
+   "workflow": "plato",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-14T11:11:13Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49272781950",
+   "seconds": 16
+  },
+  {
+   "workflow": "tools",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-14T11:00:15Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49270828898",
+   "seconds": 8
+  },
+  {
+   "workflow": "ci",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-14T11:00:15Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49270828754",
+   "seconds": 15
+  },
+  {
+   "workflow": "pages build and deployment",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-14T11:00:14Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49270826392",
+   "seconds": 34
+  }
+ ],
+ "issues": [
+  {
+   "number": 35,
+   "title": "M-50 - XENO sur un 3e modele (opt-125m)",
+   "state": "open",
+   "kind": "issue",
+   "updated": "2026-12-13T17:04:08Z",
+   "milestone": "TOP 50 - couverture",
+   "url": "https://github.com/bahira/experiments/issues/35"
+  },
+  {
+   "number": 34,
+   "title": "M-48 - J-04 dual bounds: adversarial plus dur",
+   "state": "open",
+   "kind": "issue",
+   "updated": "2026-12-13T17:04:06Z",
+   "milestone": "TOP 50 - couverture",
+   "url": "https://github.com/bahira/experiments/issues/34"
+  },
+  {
+   "number": 33,
+   "title": "M-47 - J-39 LoRA: rangs plus eleves",
+   "state": "open",
+   "kind": "issue",
+   "updated": "2026-12-13T17:04:03Z",
+   "milestone": "TOP 50 - couverture",
+   "url": "https://github.com/bahira/experiments/issues/33"
+  },
+  {
+   "number": 32,
+   "title": "M-46 - J-36 audio: jauges multiples",
+   "state": "open",
+   "kind": "issue",
+   "updated": "2026-12-13T17:04:01Z",
+   "milestone": "TOP 50 - couverture",
+   "url": "https://github.com/bahira/experiments/issues/32"
+  },
+  {
+   "number": 31,
+   "title": "M-45 - J-34 forensics: autres graphes",
+   "state": "open",
+   "kind": "issue",
+   "updated": "2026-12-13T17:03:59Z",
+   "milestone": "TOP 50 - couverture",
+   "url": "https://github.com/bahira/experiments/issues/31"
+  },
+  {
+   "number": 30,
+   "title": "M-44 - J-32 proteine: PDB reel",
+   "state": "open",
+   "kind": "issue",
+   "updated": "2026-12-13T17:03:55Z",
+   "milestone": "TOP 50 - couverture",
+   "url": "https://github.com/bahira/experiments/issues/30"
+  },
+  {
+   "number": 29,
+   "title": "M-43 - J-29 hypocenter: stations reelles",
+   "state": "open",
+   "kind": "issue",
+   "updated": "2026-12-13T17:03:51Z",
+   "milestone": "TOP 50 - couverture",
+   "url": "https://github.com/bahira/experiments/issues/29"
+  },
+  {
+   "number": 28,
+   "title": "M-42 - J-28 acoustique: heterogeneite",
+   "state": "open",
+   "kind": "issue",
+   "updated": "2026-12-13T17:03:49Z",
+   "milestone": "TOP 50 - couverture",
+   "url": "https://github.com/bahira/experiments/issues/28"
+  },
+  {
+   "number": 27,
+   "title": "M-41 - J-27 CRISPR: guides reels",
+   "state": "open",
+   "kind": "issue",
+   "updated": "2026-12-13T17:03:47Z",
+   "milestone": "TOP 50 - couverture",
+   "url": "https://github.com/bahira/experiments/issues/27"
+  },
+  {
+   "number": 26,
+   "title": "M-40 - J-23 Kessler: orbites hautes",
+   "state": "open",
+   "kind": "issue",
+   "updated": "2026-12-13T17:03:45Z",
+   "milestone": "TOP 50 - couverture",
+   "url": "https://github.com/bahira/experiments/issues/26"
+  },
+  {
+   "number": 25,
+   "title": "M-38 - J-21 causal: rung 4",
+   "state": "open",
+   "kind": "issue",
+   "updated": "2026-12-13T17:03:41Z",
+   "milestone": "TOP 50 - couverture",
+   "url": "https://github.com/bahira/experiments/issues/25"
+  },
+  {
+   "number": 24,
+   "title": "M-37 - J-20 synth: grammaire plus difficile",
+   "state": "open",
+   "kind": "issue",
+   "updated": "2026-12-13T17:03:37Z",
+   "milestone": "TOP 50 - couverture",
+   "url": "https://github.com/bahira/experiments/issues/24"
+  },
+  {
+   "number": 23,
+   "title": "M-36 - J-19 MPPI: seeds sur la CI",
+   "state": "open",
+   "kind": "issue",
+   "updated": "2026-12-13T17:03:32Z",
+   "milestone": "TOP 50 - couverture",
+   "url": "https://github.com/bahira/experiments/issues/23"
+  },
+  {
+   "number": 22,
+   "title": "M-35 - J-18 KRR: D plus grand",
+   "state": "open",
+   "kind": "issue",
+   "updated": "2026-12-13T17:03:27Z",
+   "milestone": "TOP 50 - couverture",
+   "url": "https://github.com/bahira/experiments/issues/22"
+  },
+  {
+   "number": 21,
+   "title": "M-33 - J-16 radiance: scene plus grande",
+   "state": "open",
+   "kind": "issue",
+   "updated": "2026-12-13T17:03:24Z",
+   "milestone": "TOP 50 - couverture",
+   "url": "https://github.com/bahira/experiments/issues/21"
+  }
+ ],
+ "milestones": [
+  {
+   "title": "TOP 10 - socle",
+   "open": 4,
+   "closed": 0,
+   "state": "open",
+   "url": "https://github.com/bahira/experiments/milestone/1"
+  },
+  {
+   "title": "TOP 25 - approfondissements",
+   "open": 11,
+   "closed": 0,
+   "state": "open",
+   "url": "https://github.com/bahira/experiments/milestone/2"
+  },
+  {
+   "title": "TOP 50 - couverture",
+   "open": 18,
+   "closed": 0,
+   "state": "open",
+   "url": "https://github.com/bahira/experiments/milestone/3"
+  },
+  {
+   "title": "Paper 1 - soumission XENO",
+   "open": 1,
+   "closed": 0,
+   "state": "open",
+   "url": "https://github.com/bahira/experiments/milestone/4"
+  }
+ ]
+}

@@ -26,13 +26,15 @@ jobs:
         run: |
           mkdir -p docs/bench/actions
           out="docs/bench/actions/plato_D${{ inputs.D }}.txt"
+          fail=0
           {
             echo "# plato D=${{ inputs.D }} on ubuntu-latest, $(date -u +%FT%TZ)"
-            gcc -O2 -Wall -DD=${{ inputs.D }} -o plato plato/c/xp_plato_d128.c -lm \
-              && /usr/bin/time -f "wall %e s, max RSS %M KB" ./plato \
-              || echo "FAILED with exit $?"
+            gcc -O2 -Wall -DD=${{ inputs.D }} -o plato_bin plato/c/xp_plato_d128.c -lm \
+              && /usr/bin/time -f "wall %e s, max RSS %M KB" ./plato_bin \
+              || { echo "FAILED with exit $?"; fail=1; }
           } > "$out" 2>&1
           cat "$out"
+          exit $fail
       - name: Commit the results
         if: always()                                   # a killed run still publishes what it wrote
         run: |
