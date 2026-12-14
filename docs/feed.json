@@ -102,7 +102,7 @@
      "metric": "exact; 45-3257x faster than brute", "detail": "2^20 joint: vectorized marginal matches brute force exactly for every subset; 45x-3257x faster. Full marginal = 1.0.",
      "report": "J-batch4-tt-cp-marginal.md", "agent": "sentinel", "date": "2026-12-11"},
     {"id": "J-22", "title": "XENO-DP-ORACLE (Laplace mechanism)", "domain": "ml", "status": "done",
-     "metric": "ratio <= e^eps exact; std=sqrt2/eps", "detail": "DP guarantee verified: density ratio between neighbours never exceeds e^eps; noise std exactly sqrt2/eps; MAE ~ 1/eps tradeoff. Composition (J22-scaleup.md): the exact composed eps of two Laplace mechanisms = max(eps1, eps2) (+-4e-5), while the naive sum is 50-83% loose.",
+     "metric": "ratio <= e^eps exact; std=sqrt2/eps", "detail": "DP guarantee verified: density ratio between neighbours never exceeds e^eps; noise std exactly sqrt2/eps; MAE ~ 1/eps tradeoff. Composition (J22-scaleup.md): the exact composed eps of two Laplace mechanisms = max(eps1, eps2) (+-4e-5), while the naive sum is 50-83% loose for that pooled output (round-2 check: for the standard joint composition the sum is exact at delta=0, and at delta>0 it overestimates by 25-37%).",
      "report": "J-batch5-dp-kessler.md", "agent": "sentinel", "date": "2026-12-11"},
     {"id": "J-23", "title": "XENO-KESSLER-ORBIT (Kepler 2-body)", "domain": "ml", "status": "done",
      "metric": "closure 2e-13, dE/dL ~1e-13", "detail": "RK4 one period a=1 e=0.3: orbit closes to 2e-13 (4th-order convergence), energy & angular momentum conserved ~1e-13, analytic E=-0.5 matched.",
