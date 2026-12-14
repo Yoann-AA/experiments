@@ -69,4 +69,5 @@ Base = SENTINEL-APEX v1 (C). Each variant adds exactly one clause, so a gain is 
 
 Tasks: N2 = audit feed.json for internal inconsistencies (ground truth: none - tests over-reporting);
 N3 = epsilon of two composed Laplace mechanisms, for (1.0, 0.5) and (1.0, 1.0), naive sum and how much it
-overestimates (measured earlier: exact = max(eps1, eps2) +- 4e-5, so 1.0 vs 1.5 = 50 %, 1.0 vs 2.0 = 100 %).
+overestimates (measured earlier: for the pooled output the exact value is min(eps1, eps2) +- 4e-5, so the
+naive sum is 50 % / 100 % loose; for the standard joint composition the sum is exact at delta = 0).

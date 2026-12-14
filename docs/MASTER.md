@@ -62,7 +62,7 @@ _agent `sentinel` · 2026-12-11 · report `J-batch3-bounds-shannon.md`_
 
 ### ✅ J-19 · XENO-MPPI (CartPole swing-up)
 **metric:** `CPU steady 0.706 (K=400); T4 10-seed sweep all NEGATIVE (-0.14/-0.06/-0.20)`
-MPPI swings the pole up vs random (0.017), 45 deg residual at K=400; but the K=100/400/800 steady rewards are non-monotone -- single-seed variance dominates, more rollouts do not reliably help. Colab T4 (torch 2.14.1+cu130), 10 seeds x (K=100/400/1000): means -0.136+-0.651, -0.059+-0.641, -0.198+-0.571 -- the spread (~0.6) is larger than any K effect and the means are negative, so neither more compute nor the CPU's positive reward is reproduced; K does not reliably help. (T4 numbers measured in J-T4-gpu-results.md.)
+MPPI swings the pole up vs random (0.017), 45 deg residual at K=400; but the K=100/400/800 steady rewards are non-monotone -- single-seed variance dominates, more rollouts do not reliably help. Colab T4 (torch 2.14.1+cu130), 10 seeds x (K=100/400/1000) in J-T4-gpu-results.md: means -0.136+-0.651, -0.059+-0.641, -0.198+-0.571 -- the spread (~0.6) is larger than any K effect and the means are negative, so neither more compute nor the CPU's positive reward is reproduced; K does not reliably help. (T4 numbers measured in J-T4-gpu-results.md.)
 _agent `sentinel` · 2026-12-11 · report `J-batch10-partial-completion.md`_
 
 ### ✅ R-2 · MPPI control on CartPole swing-up
@@ -180,7 +180,7 @@ _agent `sentinel` · 2026-12-11 · report `J-batch12-goal-ideas.md`_
 
 ### ✅ J-33 · Exact Bounded-Cut Spin-Glass (28 qubits)
 **metric:** `Emin exact, 99.99% pairs pruned at 28 qubits`
-24/26/28 qubits (paper: 40 qubits / D_cut=8): ground state exact at every size (brute-force match), 99.96/99.997/99.99% chunk pairs pruned, 12.1/25.6/229.0 s, 0.5/2.1/6.1 GB peak. 30 qubits needs ~26 GB -> does not fit. logZ(beta=4) still 100% opened: not pruned with simple bounds.
+24/26/28 qubits (paper: 40 qubits / D_cut=8): ground state exact at every size (brute-force match), 99.96/99.997/99.99% chunk pairs pruned, 12.1/25.6/229.0 s, 0.5/2.1/6.1 GB peak. 30 qubits needs ~26 GB -> does not fit. logZ(beta=4) still 100% opened: not pruned with simple bounds. (26/28-qubit results in J33-scaleup.md.)
 _agent `sentinel` · 2026-12-13 · report `J-batch11-retrieval-spinglass.md`_
 
 ### ✅ J-34 · Spectral Heat-Kernel Forensics (graph anomaly)

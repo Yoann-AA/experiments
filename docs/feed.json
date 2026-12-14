@@ -1,7 +1,7 @@
 {
   "schema": "feed.schema.json",
   "repo": "bahira/experiments",
-  "updated": "2026-12-14T17:00:00Z",
+  "updated": "2026-12-14T19:30:00Z",
   "agents": [
     {"id": "sentinel", "label": "The Sentinel", "role": "orchestrator + auditor", "status": "active"}
   ],
@@ -133,7 +133,7 @@
      "metric": "argmax exact; 21.7% blocks opened (4M)", "detail": "At N=4M (paper: 100M): exact argmax recovered, 21.7% of blocks opened clustered / 27.6% uniform, Gibbs 32% / 62%, logZ error 0. Sorting into coherent chunks is essential -- unsorted, nothing prunes.",
      "report": "J-batch11-retrieval-spinglass.md", "agent": "sentinel", "date": "2026-12-11"},
     {"id": "J-33", "title": "Exact Bounded-Cut Spin-Glass (28 qubits)", "domain": "ml", "status": "done",
-     "metric": "Emin exact, 99.99% pairs pruned at 28 qubits", "detail": "24/26/28 qubits (paper: 40 qubits / D_cut=8): ground state exact at every size (brute-force match), 99.96/99.997/99.99% chunk pairs pruned, 12.1/25.6/229.0 s, 0.5/2.1/6.1 GB peak. 30 qubits needs ~26 GB -> does not fit. logZ(beta=4) still 100% opened: not pruned with simple bounds.",
+     "metric": "Emin exact, 99.99% pairs pruned at 28 qubits", "detail": "24/26/28 qubits (paper: 40 qubits / D_cut=8): ground state exact at every size (brute-force match), 99.96/99.997/99.99% chunk pairs pruned, 12.1/25.6/229.0 s, 0.5/2.1/6.1 GB peak. 30 qubits needs ~26 GB -> does not fit. logZ(beta=4) still 100% opened: not pruned with simple bounds. (26/28-qubit results in J33-scaleup.md.)",
      "report": "J-batch11-retrieval-spinglass.md", "agent": "sentinel", "date": "2026-12-13"},
     {"id": "J-34", "title": "Spectral Heat-Kernel Forensics (graph anomaly)", "domain": "ml", "status": "done",
      "metric": "ring-bg dist 22.44 vs 0.27; top-8 prec 0.52; N_eff ratio 98.7",
