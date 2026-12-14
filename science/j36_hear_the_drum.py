@@ -10,6 +10,9 @@ Gauge   canonical: b2 = 0, a2 >= 0; (a2,b2) rotate by 2phi, (a3,b3) by 3phi.
 Metric  relative audio error E = ||x_true - x_recon|| / ||x_true||.
 """
 
+import sys
+import time
+
 import numpy as np
 
 # ---------------------------------------------------------------- parameters
@@ -231,5 +234,107 @@ def main():
           f"/{N_SEEDS}")
 
 
+# ---------------------------------------------------------------- extension
+# Optional, default path unchanged:  python j36_hear_the_drum.py --gauges
+# Same experiment, three gauges, several shape families.
+FAMILIES = (
+    # name, query, zeroed components, coefficient range
+    ("spec", QUERY, (), COEF_RANGE),
+    ("2fold", (QUERY[0], QUERY[1], 0.0, 0.0), (2, 3), COEF_RANGE),
+    ("3fold", (0.0, 0.0, QUERY[2], QUERY[3]), (0, 1), COEF_RANGE),
+    ("wide", QUERY, (), 0.09),            # 1 + 4*0.09 < HALF: no grid clipping
+)
+N_SEEDS_EXT = 20
+
+
+def gauge_orbit(c, phis):
+    """Gauge (b): coefficients averaged over the whole 16-rotation orbit."""
+    return tuple(np.mean([rotate_coeffs(c, phi) for phi in phis], axis=0))
+
+
+def gauge_canonical2(c):
+    """Gauge (c): canonical, then the residual pi ambiguity fixed by a3 >= 0.
+
+    The spectrum is invariant under theta -> theta + pi, which keeps (a2,b2)
+    and flips (a3,b3); the canonical gauge (b2=0, a2>=0) does not fix that
+    sign, so it maps one orbit to two points.
+    """
+    a2, b2, a3, b3 = canonical(c)
+    if a3 < -1e-12 or (abs(a3) <= 1e-12 and b3 < 0):
+        a3, b3 = -a3, -b3
+    return (a2, b2, a3, b3)
+
+
+def extension():
+    phis = 2 * np.pi * np.arange(N_ROT) / N_ROT
+    gauges = (("canon", canonical),
+              ("orbit", lambda c: gauge_orbit(c, phis)),
+              ("canon2", gauge_canonical2))
+    th = np.linspace(0, 2 * np.pi, 720, endpoint=False)
+    print("=== J-36 extension: gauges x familles de formes ===")
+    print(f"library {N_SHAPES} shapes x {N_ROT} rotations = {N_SHAPES * N_ROT} entries; "
+          f"{N_SEEDS_EXT} bruit seeds; E = ||x_true-x_recon|| / ||x_true||")
+    summary = []
+    for fi, (fam, query, zero, crange) in enumerate(FAMILIES):
+        rng = np.random.default_rng(SEED + 100 + fi)
+        shapes = [query]
+        for _ in range(N_SHAPES - 1):
+            c = rng.uniform(-crange, crange, 4)
+            for i in zero:
+                c[i] = 0.0
+            shapes.append(tuple(c))
+        for s in shapes:
+            assert radial(th, s).max() < HALF, "shape clipped by the grid box"
+        t0 = time.perf_counter()
+        coeffs, spectra = [], []
+        for s in shapes:
+            for phi in phis:
+                c = rotate_coeffs(s, phi)
+                coeffs.append(c)
+                spectra.append(spectrum(c))
+        t_lib = time.perf_counter() - t0
+        coeffs = np.array(coeffs)
+        spectra = np.array(spectra)
+        lam_true = spectra[0]
+        x_true = synth(lam_true)
+        print(f"--- famille {fam}: query {query}, {N_SHAPES} formes x {N_ROT} rotations, "
+              f"bibliotheque {t_lib:.1f} s")
+        print(f"    {'jauge':7s} {'E moy':>8s} {'E med':>8s} {'E max':>8s} {'temps s':>8s} "
+              f"{'etalement':>10s} {'amp moy':>8s} {'masse':>7s}")
+        for gname, g in gauges:
+            t0 = time.perf_counter()
+            G = np.array([g(tuple(c)) for c in coeffs])
+            reps = np.array([g(tuple(rotate_coeffs(query, phi))) for phi in phis])
+            spread = max(float(np.linalg.norm(reps[i] - reps[j]))
+                         for i in range(N_ROT) for j in range(i))
+            amp = float(np.hypot(*np.mean(reps, axis=0)[:2]))
+            Es, masses = [], []
+            for s in range(N_SEEDS_EXT):
+                nr = np.random.default_rng(SEED + 1 + s)
+                lq = lam_true * (1.0 + NOISE_FRAC * nr.standard_normal(K_KEEP))
+                w, _, _ = posterior(lq, spectra)
+                Es.append(audio_error(x_true, synth(spectrum(tuple(w @ G)))))
+                masses.append(float(w[:N_ROT].sum()))
+            dt = time.perf_counter() - t0
+            Es = np.array(Es)
+            print(f"    {gname:7s} {Es.mean():8.4f} {np.median(Es):8.4f} {Es.max():8.4f} "
+                  f"{dt:8.1f} {spread:10.4f} {amp:8.5f} {np.mean(masses):7.4f}")
+            summary.append((fam, gname, Es.mean(), Es.max(), dt))
+        nr = np.random.default_rng(SEED + 1)          # same noise as main()
+        lq = lam_true * (1.0 + NOISE_FRAC * nr.standard_normal(K_KEEP))
+        E_noise = audio_error(x_true, synth(lq))
+        E_best = audio_error(x_true, synth(spectrum(canonical(query))))
+        E_oracle = audio_error(x_true, synth(lam_true))
+        print(f"    refs    plancher bruit {E_noise:.4f} | jauge parfaite (delta sur "
+              f"la forme vraie) {E_best:.4f} | oracle entree 0 {E_oracle:.1e}")
+    print("--- resume E moyen ---")
+    for fam in [f[0] for f in FAMILIES]:
+        row = {g: e for f, g, e, _, _ in summary if f == fam}
+        print(f"    {fam:6s} " + "  ".join(f"{g} {row[g]:.4f}" for g in row))
+
+
 if __name__ == "__main__":
-    main()
+    if "--gauges" in sys.argv[1:]:
+        extension()
+    else:
+        main()
