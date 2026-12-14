@@ -5,10 +5,13 @@ and fit a tiny local RBF kernel ridge on the fly (no global gradient descent). C
 test MSE against (a) O2 Nadaraya-Watson averaging and (b) an Adam-trained ReLU MLP.
 Every number measured.
 """
+import os
 import numpy as np
 import torch, torch.nn as nn
 
 np.random.seed(0); torch.manual_seed(0)
+D_DIM = int(os.environ.get("J18_D", "4"))         # input dimension (4 = default)
+STEPS = int(os.environ.get("J18_STEPS", "1200"))  # MLP Adam steps (1200 = default)
 
 def make_data(n, D=4):
     X = np.random.randn(n, D)
@@ -17,8 +20,8 @@ def make_data(n, D=4):
     y = y + 0.05 * np.random.randn(n)
     return X.astype(np.float64), y.astype(np.float64)
 
-Xtr, ytr = make_data(1500)
-Xte, yte = make_data(400)
+Xtr, ytr = make_data(1500, D_DIM)
+Xte, yte = make_data(400, D_DIM)
 D = Xtr.shape[1]
 print(f"train {Xtr.shape} test {Xte.shape} D={D}")
 
@@ -58,7 +61,7 @@ def nadaraya(Xtr, ytr, Xte, k=64, gamma=None):
     return np.array(preds)
 
 # ---- (c) Adam ReLU MLP ----
-def mlp(Xtr, ytr, Xte, steps=1200):
+def mlp(Xtr, ytr, Xte, steps=STEPS):
     net = nn.Sequential(nn.Linear(D, 64), nn.ReLU(), nn.Linear(64, 64), nn.ReLU(), nn.Linear(64, 1))
     opt = torch.optim.Adam(net.parameters(), lr=1e-2)
     Xt = torch.tensor(Xtr, dtype=torch.float32); yt = torch.tensor(ytr, dtype=torch.float32).view(-1, 1)

@@ -11,6 +11,8 @@ All numbers below are measured from an actual run.
 Notation: theta = (logCH4, Teq). logH2O is a fixed nuisance parameter (the spec's
 grid is only logCH4 x Teq), set to -3.0 everywhere.
 """
+import sys
+
 import numpy as np
 
 # ----------------------------------------------------------------- setup
@@ -188,3 +190,73 @@ print("PASS CRITERION (mechanism, not paper numbers):")
 print(f"  A strongly biased (>=0.5 dex or >=200 K): {'YES' if crit_A else 'NO'}")
 print(f"  B within 1 sigma for both params:         {'YES' if crit_B else 'NO'}")
 print(f"  B opens fewer tiles than A:               {'YES' if crit_P else 'NO'}")
+
+# ----------------------------------------------------------------- M22: 2nd species
+# Optional (CLI --m22): same retrieval with H2O as the retrieved molecule
+# instead of CH4 (logCH4 then held fixed), to test whether the "active mask
+# within 1 sigma on the molecule but not on Teq" behaviour is general or
+# CH4-specific. Default run is untouched when --m22 is absent.
+
+
+def m22_run(retrieved, mask_wl, fixed_log=-3.0, seed=12345):
+    """Full grid-posterior + Metropolis pipeline for `retrieved` in {CH4, H2O}."""
+    rng2 = np.random.default_rng(seed)          # same seed -> same noise draw as y
+    LC, TQ = np.meshgrid(g_ab, g_teq, indexing="ij")
+    grid2 = np.stack([LC.ravel(), TQ.ravel()], axis=1)      # (logX, Teq)
+
+    def spec(a, b):
+        return spectrum(fixed_log, b, a) if retrieved == "H2O" else spectrum(a, b, fixed_log)
+
+    S2 = np.array([spec(a, b) for a, b in grid2])
+    y2 = spec(TRUTH[0], TRUTH[1]) + rng2.normal(0.0, sigma, d)
+    mask2 = np.array(sorted({int(np.argmin(np.abs(lam - w))) for w in mask_wl}))
+    act2 = np.setdiff1d(np.arange(d), mask2)
+    dB2 = np.sum((S2[:, act2] - y2[act2]) ** 2, axis=1)
+
+    lw = -dB2 / (2 * sigma ** 2)
+    lw -= lw.max()
+    w2 = np.exp(lw)
+    w2 /= w2.sum()
+    pm = w2 @ grid2
+    ps = np.sqrt(w2 @ (grid2 - pm) ** 2)
+    est = grid2[np.argmin(dB2)]
+
+    def logpost2(theta):
+        a, b = theta
+        if not (-4.0 <= a <= 0.0 and 500.0 <= b <= 2000.0):
+            return -np.inf
+        r = spec(a, b)[act2] - y2[act2]
+        return -np.sum(r ** 2) / (2 * sigma ** 2)
+
+    cur, lp = np.array([-2.0, 1000.0]), None
+    lp = logpost2(cur)
+    samples, acc = [], 0
+    for _ in range(NSTEP):
+        cand = cur + rng2.normal(0.0, prop_sd)
+        lpc = logpost2(cand)
+        if np.log(rng2.uniform()) < lpc - lp:
+            cur, lp = cand, lpc
+            acc += 1
+        samples.append(cur.copy())
+    samples = np.array(samples[10_000:])
+    return dict(est=est, post_mean=pm, post_std=ps, mcmc_mean=samples.mean(0),
+                mcmc_std=samples.std(0), acc=acc, mask=mask2)
+
+
+if "--m22" in sys.argv:
+    h2o_mask_wl = [1.1, 1.25, 1.4, 1.55]        # 4 channels around the 1.4 um H2O band
+    r = m22_run("H2O", h2o_mask_wl)
+    print()
+    print(f"M22 2nd species: H2O retrieved (logCH4 fixed at -3.0); masked indices "
+          f"{r['mask'].tolist()} (lam = {np.round(lam[r['mask']], 3).tolist()} um)")
+    print("  param    mask posterior        MCMC reference        delta")
+    for k, nm, u in [(0, "logH2O", ""), (1, "Teq", " K")]:
+        dlt = (r["post_mean"][k] - r["mcmc_mean"][k]) / r["mcmc_std"][k]
+        print(f"  {nm:7s} {r['post_mean'][k]:+8.3f} +/- {r['post_std'][k]:6.3f}{u:2s}"
+              f" {r['mcmc_mean'][k]:+8.3f} +/- {r['mcmc_std'][k]:6.3f}{u:2s}"
+              f" {dlt:+8.2f} sigma")
+    cov1 = [bool(abs(r["est"][k] - r["post_mean"][k]) <= r["post_std"][k]) for k in range(2)]
+    d1 = [(r["est"][k] - r["mcmc_mean"][k]) / r["mcmc_std"][k] for k in range(2)]
+    print(f"  B argmin logH2O = {r['est'][0]:+.3f}   Teq = {r['est'][1]:.1f} K"
+          f"   ({d1[0]:+.2f}, {d1[1]:+.2f} sigma vs MCMC), 1sigma coverage {cov1}"
+          f"   (MCMC accept {100*r['acc']/NSTEP:.0f}%)")
