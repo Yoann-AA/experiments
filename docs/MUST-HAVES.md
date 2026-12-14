@@ -107,3 +107,5 @@ Fait, avec le chiffre mesuré (détails dans `docs/` du dépôt) :
 - **M-16** : Plato D=1024 - PASS local en 811.7 s (s=1.85001 vs 1.85, orth_err 2.6e-10, 0 violation de bornes) ; workflow `plato.yml` pret, le temps sur runner reste a mesurer.
 - **M-25** : `tools/repro_check.py` - compare le stdout local et CI (retrait en-tete/timings, tolerance) ; j22 IDENTIQUE, j07 differe de 1e-14 puis IDENTIQUE avec --atol 1e-12.
 - **M-30** : J-12 (r4) sur Actions avec la courbe - minimum ~0.005 a 110-120 pas (0.0068 a 50), 0.0057 final vs 0.2360 pour le bruit (97.6 % plus pres) en 18 s.
+
+- **M-10** : abandonne sur demande (2026-12-14) - la soumission Paper 1 (XENO) est retiree du focus ; le brouillon docs/PAPER1-DRAFT.md reste dans le repo.

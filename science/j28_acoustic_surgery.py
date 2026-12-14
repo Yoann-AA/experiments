@@ -8,12 +8,18 @@ chunk UB = max_t <Q_A,K_t> - lambda*(L_B(q_re)^2 + L_B(q_im)^2 + c0). Best-first
 UB <= incumbent. 20 random draws; oracle = exhaustive FP64. Every number measured.
 Scope: N=8192, 512 chunks of 16 (paper: 1M vectors, 65 536 chunks).
 """
+import sys
 import numpy as np
 
 rng = np.random.default_rng(0)
 d, N, C = 64, 8192, 16
 nch = N // C
 c0 = 0.01
+# Medium knobs (M-42): more clusters / more noise = a harder medium.
+_opts = dict(a.split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
+NCLUSTERS = int(_opts.get("--clusters", 8))
+NOISE = float(_opts.get("--noise", 0.02))
+DRAWS = int(_opts.get("--draws", 20))
 
 
 def unit_orth(v, rng):
@@ -23,9 +29,9 @@ def unit_orth(v, rng):
 
 
 def draw():
-    centers = rng.standard_normal((8, d))
+    centers = rng.standard_normal((NCLUSTERS, d))
     centers /= np.linalg.norm(centers, axis=1, keepdims=True)
-    K = centers[rng.integers(0, 8, N)] + 0.02 * rng.standard_normal((N, d))
+    K = centers[rng.integers(0, NCLUSTERS, N)] + NOISE * rng.standard_normal((N, d))
     K /= np.linalg.norm(K, axis=1, keepdims=True)
     QA = rng.standard_normal(d); QA /= np.linalg.norm(QA)
     qre = 0.6 * QA + np.sqrt(1 - 0.36) * unit_orth(QA, rng)
@@ -75,7 +81,7 @@ def certified(K, QA, qre, qim):
 
 
 opened, mism, supp, ret, iters = [], 0, [], [], []
-for _ in range(20):
+for _ in range(DRAWS):
     K, QA, qre, qim = draw()
     to, lo = oracle(K, QA, qre, qim)
     tc, lc, op, it = certified(K, QA, qre, qim)
@@ -89,7 +95,7 @@ for _ in range(20):
     supp.append(IB(tf) / IB(tc))
     ret.append(num[tc] / num[tf])
 
-print(f"20 draws, N={N}, {nch} chunks of {C}, c0={c0}")
+print(f"{DRAWS} draws, N={N}, {nch} chunks of {C}, c0={c0}, clusters={NCLUSTERS}, noise={NOISE}")
 print(f"argmax mismatches vs oracle: {mism}/20   (0 = zero false negatives)")
 print(f"Dinkelbach iterations: mean {np.mean(iters):.1f}")
 print(f"chunks opened per iteration: mean {np.mean(opened)/np.mean(iters):.1f} / {nch}  "

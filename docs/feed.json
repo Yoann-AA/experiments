@@ -1,7 +1,7 @@
 {
   "schema": "feed.schema.json",
   "repo": "bahira/experiments",
-  "updated": "2026-12-14T12:00:00Z",
+  "updated": "2026-12-14T16:00:00Z",
   "agents": [
     {"id": "sentinel", "label": "The Sentinel", "role": "orchestrator + auditor", "status": "active"}
   ],
@@ -145,7 +145,7 @@
      "report": "J-batch12-goal-ideas.md", "agent": "sentinel", "date": "2026-12-11"},
     {"id": "J-28", "title": "XENO-ACOUSTIC-SURGERY (certified Dinkelbach)", "domain": "ml", "status": "done",
      "metric": "0/20 oracle mismatch; 3.6 iters; 51.8% chunks/iter",
-     "detail": "N=8192 unit-norm 64-D wavefronts, 512 chunks (paper 1M, 65536), c0=0.01. Argmax matches the exhaustive FP64 oracle on all 20 draws; Dinkelbach iterations 3.6 vs the paper's 3. Organ-intensity suppression is 4.9x median (paper 1e6x) -- with c0 flooring I_B, confirming the paper's 1e6x excludes c0. Target retention 0.647 vs 0.793.",
+     "detail": "N=8192 unit-norm 64-D wavefronts, 512 chunks (paper 1M, 65536), c0=0.01. Argmax matches the exhaustive FP64 oracle on all 20 draws; Dinkelbach iterations 3.6 vs the paper's 3. Organ-intensity suppression is 4.9x median (paper 1e6x) -- with c0 flooring I_B, confirming the paper's 1e6x excludes c0. Target retention 0.647 vs 0.793. Harder medium (M-42, J28-hetero.md): noise is the driver -- 8 clusters at noise 0.02->0.10 opens 51.8%->26.1% of chunks and suppression rises 4.9x->9.5x; 64 clusters at noise 0.02 opens 53.7%; 64 clusters at noise 0.10 gives 23.8% and 14.9x. 0/20 oracle mismatch in every cell.",
      "report": "J-batch12-goal-ideas.md", "agent": "sentinel", "date": "2026-12-11"},
     {"id": "J-29", "title": "Sub-Millisecond Bayesian Hypocenter Inversion", "domain": "ml", "status": "done",
      "metric": "posterior exact 6.4e-14 km; dropout trap 31.36 km vs 0.00",

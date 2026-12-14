@@ -170,7 +170,7 @@ _agent `sentinel` · 2026-12-11 · report `J-batch5-dp-kessler.md`_
 
 ### ✅ J-28 · XENO-ACOUSTIC-SURGERY (certified Dinkelbach)
 **metric:** `0/20 oracle mismatch; 3.6 iters; 51.8% chunks/iter`
-N=8192 unit-norm 64-D wavefronts, 512 chunks (paper 1M, 65536), c0=0.01. Argmax matches the exhaustive FP64 oracle on all 20 draws; Dinkelbach iterations 3.6 vs the paper's 3. Organ-intensity suppression is 4.9x median (paper 1e6x) -- with c0 flooring I_B, confirming the paper's 1e6x excludes c0. Target retention 0.647 vs 0.793.
+N=8192 unit-norm 64-D wavefronts, 512 chunks (paper 1M, 65536), c0=0.01. Argmax matches the exhaustive FP64 oracle on all 20 draws; Dinkelbach iterations 3.6 vs the paper's 3. Organ-intensity suppression is 4.9x median (paper 1e6x) -- with c0 flooring I_B, confirming the paper's 1e6x excludes c0. Target retention 0.647 vs 0.793. Harder medium (M-42, J28-hetero.md): noise is the driver -- 8 clusters at noise 0.02->0.10 opens 51.8%->26.1% of chunks and suppression rises 4.9x->9.5x; 64 clusters at noise 0.02 opens 53.7%; 64 clusters at noise 0.10 gives 23.8% and 14.9x. 0/20 oracle mismatch in every cell.
 _agent `sentinel` · 2026-12-11 · report `J-batch12-goal-ideas.md`_
 
 ### ✅ J-29 · Sub-Millisecond Bayesian Hypocenter Inversion
