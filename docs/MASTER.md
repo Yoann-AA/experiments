@@ -175,7 +175,7 @@ _agent `sentinel` · 2026-12-11 · report `J-batch12-goal-ideas.md`_
 
 ### ✅ J-29 · Sub-Millisecond Bayesian Hypocenter Inversion
 **metric:** `posterior exact 6.4e-14 km; dropout trap 31.36 km vs 0.00`
-32^3 grid, 8 stations, 3 offline (paper 2^20, 16). Posterior mean/std match brute force to 6.4e-14/5.1e-13 km; the naive Q_offline=0 trap is 31.36 km off while the active-mask residual is 0.00. 25.78% blocks opened vs 0.708%. Demix lambda 3.60 vs true 3.5 but the mean stays 12.19 km off (restored is not located).
+32^3 grid, 8 stations, 3 offline (paper 2^20, 16). Posterior mean/std match brute force to 6.4e-14/5.1e-13 km; the naive Q_offline=0 trap is 31.36 km off while the active-mask residual is 0.00. 25.78% blocks opened vs 0.708%. Demix lambda 3.60 vs true 3.5 but the mean stays 12.19 km off (restored is not located). Real Parkfield station geometry (M-43, J29-real-stations.md): inference stays exact (3.6e-14 km) and the active-mask residual is still 0.00, demix gap halves (6.28 km), but pruning degrades to 41.41% blocks opened (vs 25.78%) and the depth posterior std triples (9.8 vs 3.7 km) - a near-linear real network is the worst case for pruning.
 _agent `sentinel` · 2026-12-11 · report `J-batch12-goal-ideas.md`_
 
 ### ✅ J-33 · Exact Bounded-Cut Spin-Glass (28 qubits)

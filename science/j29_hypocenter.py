@@ -9,6 +9,7 @@ and Dinkelbach demixing of an overlapping source.
 Scope: 32^3 grid, 8 stations (paper: 2^20 hypocenters, 16 stations).
 """
 import heapq
+import sys
 import numpy as np
 
 rng = np.random.default_rng(0)
@@ -20,6 +21,16 @@ X, Y, Z = np.meshgrid(xs, ys, zs, indexing="ij")
 P = np.stack([X.ravel(), Y.ravel(), Z.ravel()], 1)          # (32768, 3)
 N = len(P)
 st = np.stack([rng.uniform(-50, 50, 8), rng.uniform(-50, 50, 8), np.zeros(8)], 1)
+if "--stations=parkfield" in sys.argv:
+    # M-43: 8 real NC stations around Parkfield, CA (FDSN station service, 2026-12-15),
+    # farthest-point sampled among the 26 in the box, so the choice is not hand-picked.
+    ll = np.array([[36.02486, -120.889267], [35.654152, -120.213318], [36.095879, -120.37162],
+                   [35.814495, -120.511948], [35.856228, -120.280357], [36.068806, -120.596184],
+                   [35.725224, -120.370621], [35.956329, -120.498489]])
+    x = (ll[:, 1] - ll[:, 1].mean()) * 111.32 * np.cos(np.radians(ll[:, 0].mean()))
+    y = (ll[:, 0] - ll[:, 0].mean()) * 110.57
+    sc = 45.0 / max(np.abs(x).max(), np.abs(y).max())
+    st = np.stack([x * sc, y * sc, np.zeros(8)], 1)       # same domain, real geometry
 a, b, beta = 6.0, 0.05, 4.0
 
 
