@@ -9,8 +9,12 @@ w_p = 1 + 0.5*p/15 is INVENTED (the paper gives no w_p).  Every reported number
 is measured by this script; nothing is assumed.
 """
 import math
+import os
+import sys
 import time
 import numpy as np
+
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
 L, NB, D = 16, 4, 64
 BETA = 18.0
@@ -161,8 +165,53 @@ def timed_partition(bvh, q, reps):
     return z, leaves, nodes, float(np.median(ts))
 
 
+# ---------------------------------------------------------------- real data
+def real_seqs(path):
+    """All overlapping L-mers of a FASTA record, as base indices (ACGT windows only)."""
+    txt = "".join(l.strip() for l in open(path) if not l.startswith(">")).upper()
+    mp = {"A": 0, "C": 1, "G": 2, "T": 3}
+    return np.array([[mp[c] for c in txt[i:i + L]]
+                     for i in range(len(txt) - L + 1) if all(c in mp for c in txt[i:i + L])])
+
+
+def run_real():
+    seqs = real_seqs(os.path.join(DATA, "tp53_NM_000546.fasta"))
+    M = len(seqs)
+    K = encode(seqs)
+    bvh = BVH(K)
+    t0 = M // 2
+    g = make_guide(seqs, t0, 3, np.random.default_rng(1))
+    Q = encode(g)
+    print(f"[real] TP53 mRNA NM_000546: M={M} overlapping 16-mers, guide = window #{t0} + 3 substitutions")
+    slack = check_bound(bvh, Q, np.random.default_rng(7))
+    print(f"[bound self-check] min (bound - max leaf) over 200 nodes: {slack:.3e}"
+          f"  -> {'VALID' if slack >= -1e-9 else 'BROKEN'}")
+    Z_bvh, leaves, _ = bvh.partition(Q)
+    Z_br, _ = brute_partition(K, Q)
+    print(f"  Z_bvh = {Z_bvh:.6e}   Z_brute = {Z_br:.6e}   rel_err = {abs(Z_bvh - Z_br) / Z_br:.3e}")
+    print(f"  leaves evaluated = {leaves}/{M} = {leaves / M:.4f}")
+    errs = []
+    for i in range(5):
+        q = encode(seqs[int(np.random.default_rng(100 + i).integers(0, M))])
+        zb, _, _ = bvh.partition(q)
+        zr, _ = brute_partition(K, q)
+        errs.append(abs(zb - zr) / zr)
+    print(f"  max rel Z error over 5 real-guide queries = {max(errs):.3e}")
+    reps = 50
+    _, lv, nd, ms = timed_partition(bvh, Q, reps)
+    bt = []
+    for _ in range(reps):
+        t = time.perf_counter()
+        brute_partition(K, Q)
+        bt.append((time.perf_counter() - t) * 1e3)
+    print(f"  M={M}: leaves={lv}/{M} ({lv / M:.4f}) nodes={nd}  BVH {ms:.3f} ms/query"
+          f" | brute {np.median(bt):.3f} ms  -> speedup {np.median(bt) / ms:.2f}x")
+
+
 # ---------------------------------------------------------------- main
 def main():
+    if "--real" in sys.argv:
+        return run_real()
     print("J-27 reduced-scale experiment -- synthetic, numpy only")
     print(f"beta={BETA}  L={L}  D={D}  w_p=1+0.5*p/{L-1} (invented)  prune<{PRUNE:g}")
     print()
