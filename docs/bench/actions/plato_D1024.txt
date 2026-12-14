@@ -1,0 +1,4 @@
+# plato D=1024 on ubuntu-latest, 2026-12-14T11:11:24Z
+/usr/bin/x86_64-linux-gnu-ld.bfd: cannot open output file plato: Is a directory
+collect2: error: ld returned 1 exit status
+FAILED with exit 1
