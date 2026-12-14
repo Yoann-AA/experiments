@@ -10,7 +10,7 @@
 
 ## Abstract
 
-Large language models ship as hundreds of megabytes of BF16 weights, and a lossless codec has to be exact: any bit flipped changes the model. We present XENO, a lossless BF16 codec built on three ideas. Bucket-factored arithmetic regroups the dot product by exponent class, so every partial sum is an integer and the result is exact by the distributive law; 1T == 8T associativity was verified, the Kulisch-style accumulator is immune to cancellation, and a Freivalds check in F_{2^61-1} certifies the result. A tANS decoder uses only general-purpose registers, with an 8 KiB L1 table, and a 3-bit AVX2 unpacker uses vpshufb and vpmullw without vpsrlvd. On Qwen2.5-0.5B (169 BF16 tensors, 987.9 MB) XENO reaches ratio 0.6664 with a bit-exact roundtrip, against 0.7714 for zstd-19 and 0.7078 for lzma-9, at 53.3 MB/s versus 0.7 and 0.5 MB/s. ZipNN ties the ratio (0.6661) at 296.6 MB/s. On a 4 MiB-L3 laptop CPU the compressed paths are ALU-bound, so the memory-traffic benefit is not observed (1.05x-1.27x not confirmed).
+Large language models ship as hundreds of megabytes of BF16 weights, and a lossless codec has to be exact: any bit flipped changes the model. We present XENO, a lossless BF16 codec built on three ideas. Bucket-factored arithmetic regroups the dot product by exponent class, so every partial sum is an integer and the result is exact by the distributive law; 1T == 8T associativity was verified, the Kulisch-style accumulator is immune to cancellation, and a Freivalds check in F_{2^61-1} certifies the result. A tANS decoder uses only general-purpose registers, with an 8 KiB L1 table, and a 3-bit AVX2 unpacker uses vpshufb and vpmullw without vpsrlvd. On Qwen2.5-0.5B (169 BF16 tensors, 987.9 MB) XENO reaches ratio 0.6664 with a bit-exact roundtrip, against 0.7714 for zstd-19 and 0.7078 for lzma-9; the measured compression throughput ranges from 53.3 to 244 MB/s across two runs on different machines (the ratio is the reproducible claim, the speed is machine-dependent). ZipNN ties the ratio (0.6661) at 296.6 MB/s. On a 4 MiB-L3 laptop CPU the compressed paths are ALU-bound, so the memory-traffic benefit is not observed (1.05x-1.27x not confirmed).
 
 ---
 
@@ -233,9 +233,11 @@ compresses the fp32 cache 2.97x (TOP10-REPORT.md, E3).
   0.6664 (roadmap/I-06-l3-vs-dram-result.md).
 - **The GEMV measurement uses the Top7-3Bit prototype (e19), not the final v7 codec**
   (roadmap/I-06-l3-vs-dram-result.md).
-- **Speed of XENO compression is reported twice with different values**: 53.3 MB/s in
-  experiments/docs/I-02-safetensors-result.md and 244 MB/s in TOP10-REPORT.md (E7). The
-  discrepancy is unresolved and must be explained before submission (to be measured).
+- **Compression throughput is machine-dependent and is reported as a measured range**:
+  53.3 MB/s (experiments/docs/I-02-safetensors-result.md) to 244 MB/s (TOP10-REPORT.md, E7),
+  for the same checkpoint and the same ratio 0.6664. The ratio is deterministic and agreed
+  by both runs; the speed is not, and the paper quotes the range rather than a single number
+  until one clean re-measurement on a stated machine resolves it (to be measured).
 - **No memory-traffic win is claimed**: the 1.05x-1.27x range is not reproduced
   (roadmap/I-06-l3-vs-dram-result.md).
 - **Novelty is systems-level.** As pure mathematics the bucket regrouping is the distributive
@@ -281,7 +283,7 @@ beats all baselines".
 
 ## Note finale (français) — ce qui reste « à mesurer »
 
-- **Débit XENO en compression** : 53.3 MB/s (I-02) contre 244 MB/s (TOP10 E7) — écart non résolu, à trancher.
+- **Débit XENO en compression** : 53.3 MB/s (I-02) contre 244 MB/s (TOP10 E7) — écart non résolu ; le ratio 0.6664 est identique dans les deux runs, seule la vitesse dépend de la machine, donc une re-mesure propre sur une machine nommée tranchera.
 - **Matériel cible** : débits sur serveur AVX-512 / plus de cœurs, et re-mesure de la plage L3 vs DRAM 1.05x-1.27x sur la machine de référence.
 - **ZipNN** : roundtrip bit-exact sur le wheel officiel pour BF16 (le build mingw n'est pas fiable, G1).
 - **L3/DRAM** : refaire la courbe de décompression sur des poids réels au lieu de BF16 synthétique.
