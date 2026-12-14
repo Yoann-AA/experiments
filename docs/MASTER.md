@@ -185,7 +185,7 @@ _agent `sentinel` · 2026-12-13 · report `J-batch11-retrieval-spinglass.md`_
 
 ### ✅ J-34 · Spectral Heat-Kernel Forensics (graph anomaly)
 **metric:** `ring-bg dist 22.44 vs 0.27; top-8 prec 0.52; N_eff ratio 98.7`
-M=4000 graphs, 8 injected rings, NetLSD signature (tau range inferred). Rings are far from the background (22.44 vs 0.27) but top-8 precision is 0.52, not the paper's 1.0, and the N_eff ratio peaks at 98.7 vs ~6e4 claimed. The paper's N_eff != e^{lnZ} inconsistency is confirmed.
+M=4000 graphs, 8 injected rings, NetLSD signature (tau range inferred). Rings are far from the background (22.44 vs 0.27) but top-8 precision is 0.52, not the paper's 1.0, and the N_eff ratio peaks at 98.7 vs ~6e4 claimed. The paper's N_eff != e^{lnZ} inconsistency is confirmed. Real graphs (M-45, J34-real-graphs.md): top-8 precision drops to 0.00 (variable size) or 0.16 (fixed 30 nodes) vs 0.52 synthetic -- the detector does not generalize to real graphs, while the N_eff ratio stays high (367 / 19), which confirms it is a poor separation statistic.
 _agent `sentinel` · 2026-12-11 · report `J-batch12-goal-ideas.md`_
 
 ### ✅ J-35 · XENO-KNOT-B3 (Fibonacci braiding)

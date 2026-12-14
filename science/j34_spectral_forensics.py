@@ -7,6 +7,7 @@ Injected cyclic rings must stand out from hub-like background graphs. Every numb
 measured. Scope: M=4000 graphs of 40 nodes (paper: 2^20 signatures of 64-D).
 tau range [1e-2, 1e2] and per-dim z-scoring are INFERRED (the paper does not state them).
 """
+import sys
 import numpy as np
 
 rng = np.random.default_rng(0)
@@ -15,6 +16,7 @@ taus = np.logspace(-2, 2, 64)
 
 
 def heat_sig(A):
+    n = A.shape[0]
     d = A.sum(1)
     d = np.where(d == 0, 1, d)
     L = np.eye(n) - (A / np.sqrt(d[:, None])) / np.sqrt(d[None, :])
@@ -49,12 +51,41 @@ def ring_graph():
 
 
 graphs = [hub_graph() for _ in range(M - N_RING)] + [ring_graph() for _ in range(N_RING)]
+if "--real" in sys.argv:
+    # M-45: real graphs instead of the synthetic hub model. Background = connected
+    # subgraphs (15..40 nodes) of classic datasets shipped with networkx; a "ring"
+    # graph is a real subgraph with a planted cycle + camouflage edges.
+    import networkx as nx
+    _pool = [nx.to_numpy_array(g) for g in (
+        nx.karate_club_graph(), nx.davis_southern_women_graph(), nx.florentine_families_graph(),
+        nx.les_miserables_graph(), nx.krackhardt_kite_graph())]
+    def real_sub():
+        G = nx.from_numpy_array(_pool[rng.integers(0, len(_pool))])
+        N = G.number_of_nodes()
+        _FIX = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--nodes=")), None)
+        k = min(_FIX, N) if _FIX else int(rng.integers(min(10, N), min(40, N) + 1))
+        nodes = list(nx.bfs_tree(G, int(rng.integers(0, G.number_of_nodes()))).nodes)[:k]
+        return nx.to_numpy_array(G.subgraph(nodes))
+    def real_ring():
+        A = real_sub().copy()
+        nn = A.shape[0]
+        L = rng.integers(5, 9)
+        cyc = rng.choice(nn, L, replace=False)
+        for i in range(L):
+            a, b = cyc[i], cyc[(i + 1) % L]
+            A[a, b] = A[b, a] = 1
+        for _ in range(20):
+            a, b = rng.choice(nn, 2, replace=False)
+            A[a, b] = A[b, a] = 1
+        return A
+    graphs = [real_sub() for _ in range(M - N_RING)] + [real_ring() for _ in range(N_RING)]
 X = np.array([heat_sig(A) for A in graphs])
 bg = X[:M - N_RING]
 X = (X - bg.mean(0)) / bg.std(0)               # z-score against the background
 labels = np.array([0] * (M - N_RING) + [1] * N_RING)
 
-print(f"M={M} graphs, {n} nodes, {N_RING} injected rings, signature dim {X.shape[1]}")
+desc = "real subgraphs (15-40 nodes)" if "--real" in sys.argv else f"{n} nodes"
+print(f"M={M} graphs, {desc}, {N_RING} injected rings, signature dim {X.shape[1]}")
 print(f"{'sigma':>6s} {'Neff hub':>10s} {'Neff ring':>11s} {'ratio':>8s} {'top8 prec':>10s} {'top8 rec':>9s} {'ring-bg':>8s} {'bg-bg':>7s}")
 
 def kde_query(q, X, sigma, exclude=None):

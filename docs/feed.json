@@ -1,7 +1,7 @@
 {
   "schema": "feed.schema.json",
   "repo": "bahira/experiments",
-  "updated": "2026-12-14T19:45:00Z",
+  "updated": "2026-12-14T20:30:00Z",
   "agents": [
     {"id": "sentinel", "label": "The Sentinel", "role": "orchestrator + auditor", "status": "active"}
   ],
@@ -137,7 +137,7 @@
      "report": "J-batch11-retrieval-spinglass.md", "agent": "sentinel", "date": "2026-12-13"},
     {"id": "J-34", "title": "Spectral Heat-Kernel Forensics (graph anomaly)", "domain": "ml", "status": "done",
      "metric": "ring-bg dist 22.44 vs 0.27; top-8 prec 0.52; N_eff ratio 98.7",
-     "detail": "M=4000 graphs, 8 injected rings, NetLSD signature (tau range inferred). Rings are far from the background (22.44 vs 0.27) but top-8 precision is 0.52, not the paper's 1.0, and the N_eff ratio peaks at 98.7 vs ~6e4 claimed. The paper's N_eff != e^{lnZ} inconsistency is confirmed.",
+     "detail": "M=4000 graphs, 8 injected rings, NetLSD signature (tau range inferred). Rings are far from the background (22.44 vs 0.27) but top-8 precision is 0.52, not the paper's 1.0, and the N_eff ratio peaks at 98.7 vs ~6e4 claimed. The paper's N_eff != e^{lnZ} inconsistency is confirmed. Real graphs (M-45, J34-real-graphs.md): top-8 precision drops to 0.00 (variable size) or 0.16 (fixed 30 nodes) vs 0.52 synthetic -- the detector does not generalize to real graphs, while the N_eff ratio stays high (367 / 19), which confirms it is a poor separation statistic.",
      "report": "J-batch12-goal-ideas.md", "agent": "sentinel", "date": "2026-12-11"},
     {"id": "J-16", "title": "RADIANCE (certified caustic tail pruning)", "domain": "vision", "status": "done",
      "metric": "RGB err 2.2e-16; certification gap -47 (rule needs -28)",
