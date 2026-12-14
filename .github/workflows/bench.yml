@@ -21,6 +21,10 @@ on:
         description: "env assignments prefixed to the command (e.g. J10_LOGN=23 J09_N=16000000)"
         required: false
         default: ""
+      cli:
+        description: "extra CLI arguments appended to every script (e.g. --grid-study --grids 32,64,128)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -46,7 +50,7 @@ jobs:
               echo "=== $s run $r ==="
               {
                 echo "# $s on ubuntu-latest, $(date -u +%FT%TZ), run $r"
-                /usr/bin/time -f "wall %e s, max RSS %M KB" env ${{ inputs.args }} python "science/$s.py" || echo "FAILED with exit $?"
+                /usr/bin/time -f "wall %e s, max RSS %M KB" env ${{ inputs.args }} python "science/$s.py" ${{ inputs.cli }} || echo "FAILED with exit $?"
               } > "$out" 2>&1
               tail -n 3 "$out"
             done
