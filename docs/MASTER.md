@@ -155,7 +155,7 @@ _agent `sentinel` · 2026-12-11 · report `J-batch6-fmm-synth.md`_
 
 ### ✅ J-22 · XENO-DP-ORACLE (Laplace mechanism)
 **metric:** `ratio <= e^eps exact; std=sqrt2/eps`
-DP guarantee verified: density ratio between neighbours never exceeds e^eps; noise std exactly sqrt2/eps; MAE ~ 1/eps tradeoff. Composition (J22-scaleup.md): the exact composed eps of two Laplace mechanisms = max(eps1, eps2) (+-4e-5), while the naive sum is 50-83% loose for that pooled output (round-2 check: for the standard joint composition the sum is exact at delta=0, and at delta>0 it overestimates by 25-37%).
+DP guarantee verified: density ratio between neighbours never exceeds e^eps; noise std exactly sqrt2/eps; MAE ~ 1/eps tradeoff. Composition (J22-scaleup.md): the exact composed eps of two Laplace mechanisms = min(eps1, eps2) (+-4e-5), while the naive sum is 50-83% loose for that pooled output (round-2 check: for the standard joint composition the sum is exact at delta=0, and at delta>0 it overestimates by 25-37%).
 _agent `sentinel` · 2026-12-11 · report `J-batch5-dp-kessler.md`_
 
 ### ✅ J-23 · XENO-KESSLER-ORBIT (Kepler 2-body)

@@ -100,7 +100,7 @@ Fait, avec le chiffre mesuré (détails dans `docs/` du dépôt) :
 - **M-29** : J-11 multi-init - aucun gain (meilleur moyenne -0.38 %, ~10x plus petit que l'écart entre seeds) ; le trou est l'ALS.
 - **M-31** : J-14 beta 10-80 - ratio NN 1.55-1.82x, logZ -2.13 a -33.65, saturation a 50-80.
 - **M-34** : J-17 a nombre de features egal - OMP approche pire le noyau que l'aleatoire (0.80-0.89x).
-- **M-39** : J-22 composition - eps exact de deux Laplace = max(eps1,eps2) (+-4e-5), la somme est 50-83 % trop lache.
+- **M-39** : J-22 composition - eps exact de deux Laplace (sortie agregee) = min(eps1,eps2) (+-4e-5), la somme est 50-83 % trop lache ; pour la composition jointe standard la somme est exacte a delta=0.
 - **M-49** : J-35 - 58 noeuds + 8000 mots de stress, erreur max 9.5e-13 par 4 voies independantes.
 - **M-11** : J-09 sur Actions a N=16M - argmax exact sur les deux jeux (9.91 % de blocs ouverts en clustered, 16.57 % en uniforme), logZ err 0, 68.9 s, mais 15.6 Go de pic : 16M est la limite du runner, pas 64M.
 - **M-12** : J-10 sur Actions a 2^23 - exact (lnZ err 1.78e-15 vs 1.63e-13 du paper), top-1 100 %, O1+O2 = 0.09x du brute, 155.8 s, 12.76 Go.

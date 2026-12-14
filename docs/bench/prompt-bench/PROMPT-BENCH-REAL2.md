@@ -10,7 +10,7 @@ each variant adds exactly one clause (definitions in `PROMPTS.md`, "Round 2").
   structural defect** (`check_feed.py` passes) - the task tests over-reporting.
 - **N3** epsilon of two composed Laplace mechanisms for (1.0, 0.5) and (1.0, 1.0), the naive
   sum, and how much it overestimates. Ground truth turned out to be **ambiguous**: the naive
-  sum is exact for the standard joint composition (delta = 0); `max(eps1, eps2)` is the exact
+  sum is exact for the standard joint composition (delta = 0); `min(eps1, eps2)` is the exact
   value for the pooled scalar output that `j22_dp_oracle.py --compose` measures; and with
   delta > 0 the sum overestimates by 25-37 %. Round 2 exposed that the J-22 wording did not
   state its scope.

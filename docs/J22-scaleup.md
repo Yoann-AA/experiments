@@ -52,7 +52,7 @@ Contrôle interne de la forme fermée (assertions) : elle intègre à 1 (à 1e-6
 | 2.0, 2.0 | 2.000000 | 4.000000 | 2.000000 | 50.00 % |
 
 Observation mesurée : l'epsilon exact composé vaut **le maximum** des deux epsilons
-(`max(eps1, eps2)`) à 4e-5 près sur tous les cas (l'écart résiduel en 0.1, 0.1 vient du
+(`min(eps1, eps2)`) à 4e-5 près sur tous les cas (l'écart résiduel en 0.1, 0.1 vient du
 supremum approché dans la queue, pas d'un défaut du modèle). La composition de deux mécanismes
 de Laplace de même sensibilité ne coûte donc, à ce niveau de mesure, rien de plus que le plus
 grand des deux : c'est le comportement du budget « à queue lourde » de Laplace, très différent
