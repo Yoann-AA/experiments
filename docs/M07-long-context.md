@@ -9,12 +9,13 @@
 | hits (argmax XPv4 == brute-force FP32), B=1/8/16 | **1/1, 2/8, 4/16 à TOUS les T** (2048, 4096, 8192, 8960) |
 | min_cos, B=16 | **0.994773 à tous les T** (identique octet pour octet) |
 | max_dlogZ, B=16 | **1.70679 à tous les T** |
-| chunks ouverts (ck), B=16 | **2907 à tous les T** |
-| speedup vs FP32, B=16 | médiane **10.9x** (T=2048) → **19.4x** (T=8960), très dispersé |
+| chunks ouverts (ck), B=16 | **1695 à T=2048, 2907 à T>=4096** |
+| speedup vs FP32, B=16 | médiane **10.9x** (T=2048), **6.2x** (T=4096), **25.2x** (T=8192), **19.4x** (T=8960) — non monotone, très dispersé |
 | RSS pic (processus entier) | **6.7 Mo** (T=2048) → **16.9 Mo** (T=8960) |
 
 **Verdict :** la qualité (hits, cos, dlogZ) est **invariante en T** ; seul le coût change, et le speedup
-augmente avec T mais avec une dispersion qui dépasse le facteur 2 sur cette machine 2 cœurs.
+n'est **pas monotone** (6.2x à T=4096, sous les 10.9x de T=2048) et n'est pas fiable au-delà du facteur 2
+sur cette machine 2 cœurs.
 
 ## Données
 
