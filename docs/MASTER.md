@@ -67,7 +67,7 @@ _agent `sentinel` · 2026-12-11 · report `J-batch10-partial-completion.md`_
 
 ### ✅ R-2 · MPPI control on CartPole swing-up
 **metric:** `steady reward 0.706 vs random 0.017`
-Energy-shaped MPPI (K=400,H=100) swings the pole up to ~45deg from upright. -cos cost failed (worse than random); energy shaping is the lever. Not fully stabilized upright.
+Energy-shaped MPPI (K=400,H=100) swings the pole up to ~45deg from upright. -cos cost failed (worse than random); energy shaping is the lever. Not fully stabilized upright. Same measurement as J-19 (kept as a separate reproduction entry).
 _agent `sentinel` · 2026-12-11 · report `R2-mppi.md`_
 
 ## finance  (2)
@@ -79,7 +79,7 @@ _agent `sentinel` · 2026-12-11 · report `J-batch9-xpv4-heston.md`_
 
 ### ✅ R-3 · Heston pricing vs closed form
 **metric:** `8.6378 vs MC 8.6698+/-0.018 (1.77 SE)`
-Closed form validated against Black-Scholes in the xi->0 limit (diff 7e-6). Stochastic vol changes price -0.278 vs flat-vol BS.
+Closed form validated against Black-Scholes in the xi->0 limit (diff 7e-6). Stochastic vol changes price -0.278 vs flat-vol BS. Same measurement as J-25 (kept as a separate reproduction entry); the 1.77 SE was later shown to be one-seed noise (M20-heston-bias.md).
 _agent `sentinel` · 2026-12-11 · report `R3-heston.md`_
 
 ## generative  (3)
@@ -96,7 +96,7 @@ _agent `sentinel` · 2026-12-11 · report `J-batch-blind-krr-repulsive.md`_
 
 ### ✅ R-4 · Flow matching 2D (Schrodinger-Flow seed)
 **metric:** `energy dist 0.0063 vs 0.2360 (97.3% closer)`
-Velocity field transports N(0,I) to two-moons; generated moments match target. 2D toy, 2000 steps.
+Velocity field transports N(0,I) to two-moons; generated moments match target. 2D toy, 2000 steps. Same experiment as J-12 (0.0058 here-range, 97.5%): the two runs differ only by noise (kept as a separate reproduction entry).
 _agent `sentinel` · 2026-12-11 · report `R4-flow-matching.md`_
 
 ## lid  (2)
