@@ -11,6 +11,8 @@ Two indexed families, because the paper's claim depends on the manifold prior:
 Scope: N = 2^16 here (the paper indexes 2^20) and wall-clock ms are CPU numpy, not
 comparable to the paper's C build -- the MSE comparison is what is tested.
 """
+import os
+import sys
 import time
 import numpy as np
 
@@ -49,12 +51,14 @@ def run(intrinsic, seed=0):
         return W
 
     best = None
+    t0 = time.perf_counter()
     for lr in (1e-3, 1e-2, 5e-2, 1e-1, 2e-1):
         W = sgd(lr)
         e = np.mean((P @ W - k_obs) ** 2)
         if best is None or e < best[0]:
             best = (e, lr, W)
     _, lr_best, V_sgd = best
+    t_sgd = time.perf_counter() - t0
 
     lam = 1e-2
     V_ridge = P.T @ np.linalg.solve(P @ P.T + lam * np.eye(P.shape[0]), k_obs)
@@ -70,11 +74,20 @@ def run(intrinsic, seed=0):
           f"ridge: {test_mse(V_ridge):.4f}   isometric retrieval: {test_mse(V_ret):.4f}   "
           f"-> retrieval {'BEATS' if test_mse(V_ret) < test_mse(V_sgd) else 'LOSES TO'} SGD "
           f"({test_mse(V_sgd)/test_mse(V_ret):.1f}x)")
-    return test_mse(V_sgd), test_mse(V_ret)
+    return test_mse(V_sgd), test_mse(V_ret), t_ret, t_sgd
 
 
-for intrinsic in (64, 8):
-    sg, rt = zip(*[run(intrinsic, seed) for seed in range(5)])
-    print(f"  MEAN over 5 seeds, intrinsic {intrinsic:2d}: SGD {np.mean(sg):.4f} +- {np.std(sg):.4f}   "
+def _dims():
+    spec = os.environ.get("J39_INTRINSIC") or (sys.argv[1] if len(sys.argv) > 1 else "")
+    return [int(x) for x in spec.split(",")] if spec else [64, 8]
+
+
+NSEEDS = int(os.environ.get("J39_SEEDS", 5))
+SHOW_TIME = bool(os.environ.get("J39_TIME"))
+
+for intrinsic in _dims():
+    sg, rt, tr, ts = zip(*[run(intrinsic, seed) for seed in range(NSEEDS)])
+    print(f"  MEAN over {NSEEDS} seeds, intrinsic {intrinsic:2d}: SGD {np.mean(sg):.4f} +- {np.std(sg):.4f}   "
           f"retrieval {np.mean(rt):.4f} +- {np.std(rt):.4f}   "
-          f"-> {np.mean(sg)/np.mean(rt):.1f}x")
+          f"-> {np.mean(sg)/np.mean(rt):.1f}x"
+          + (f"   [t_ret {np.mean(tr)*1e3:.1f} ms, t_sgd {np.mean(ts)*1e3:.1f} ms]" if SHOW_TIME else ""))
