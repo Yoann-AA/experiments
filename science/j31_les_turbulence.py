@@ -145,10 +145,10 @@ def energy_spectrum(ns, w):
 
 
 def run_dns(n, T, amp, nu=1e-4, dt=None, seed=0, save_frac=0.25, verbose=True,
-            alpha_fric=0.0, k_fric=2, refresh_T=1.0):
+            alpha_fric=0.0, k_fric=2, refresh_T=1.0, w0=None):
     ns = NS2D(n, nu, shell_forcing(n, amp, seed), alpha_fric=alpha_fric, k_fric=k_fric)
     dt = dt if dt is not None else ns.dx / 8.0
-    w = initial_vorticity(ns, seed)
+    w = initial_vorticity(ns, seed) if w0 is None else w0
     steps = int(round(T / dt))
     hist = []
     spec = np.zeros(n // 2 + 1)
@@ -229,6 +229,75 @@ def compare_grids(T, amp, seed=0, frac=0.25, alpha_fric=0.2):
         h = runs[n]["hist"]
         print(f"   n={n:3d}: E={h[-1,1]:.4e}  Z={h[-1,2]:.4e}  "
               f"umax={runs[n]['umax']:.3f}  wall={runs[n]['wall']:.1f}s")
+    return runs
+
+
+def truncate_spectral(w_fine, nref, n):
+    """Restrict a rfft2 field of size nref to grid n, same continuous field.
+
+    numpy rfft2 sums over the grid, so the coarse coefficients are (n/nref)^2
+    times the retained fine ones.
+    """
+    kx = np.rint(np.fft.fftfreq(n) * n).astype(int)
+    ky = np.rint(np.fft.rfftfreq(n) * n).astype(int)
+    iix = np.where(kx >= 0, kx, nref + kx)
+    out = w_fine[np.ix_(iix, ky)] * (n / nref) ** 2
+    return out
+
+
+def grid_study(grids, T, amp, seed=0, frac=0.25, alpha_fric=0.2, nu=1e-4, kmax=8,
+               shared_ic=False):
+    """Same physical time, forcing and friction; error of each grid vs the finest.
+
+    Unlike compare_grids (final-time snapshot at a short T), this averages E and Z
+    over the last `frac` of each run and reports the observed order of convergence.
+    In 2D periodic NS the viscous energy dissipation is exactly epsilon = 2*nu*Z.
+    shared_ic: one initial condition on the finest grid, truncated to each grid,
+    so the differences reflect resolution and not a different random IC.
+    """
+    print(f"\n[grid study] T={T:g}, nu={nu:g}, alpha_fric={alpha_fric} (k<=2), "
+          f"frac={frac:g}, grids={grids}, shared_ic={shared_ic}")
+    w_ref = None
+    if shared_ic:
+        ns_ref = NS2D(grids[-1], nu, shell_forcing(grids[-1], amp, seed),
+                      alpha_fric=alpha_fric)
+        w_ref = initial_vorticity(ns_ref, seed)
+    runs = {}
+    for n in grids:
+        w0 = None if not shared_ic else truncate_spectral(w_ref, grids[-1], n)
+        r = run_dns(n, T, amp, seed=seed, save_frac=frac, alpha_fric=alpha_fric, nu=nu,
+                    w0=w0)
+        h = r["hist"]
+        q = max(1, int(round(frac * len(h))))
+        E = float(h[-q:, 1].mean())
+        Z = float(h[-q:, 2].mean())
+        runs[n] = dict(E=E, Z=Z, eps=2.0 * nu * Z, wall=r["wall"],
+                       spec=r["spec"], umax=r["umax"])
+    ref_n = grids[-1]
+    ref = runs[ref_n]
+    print(f"  time-averaged over the last {frac:g} of each run; "
+          f"dissipation epsilon = 2*nu*Z ; reference = n={ref_n}")
+    print(f"  {'n':>4}  {'energy E':>12}  {'dissip eps':>12}  "
+          f"{'err E vs ref':>12}  {'err eps vs ref':>14}  {'err E(k)':>10}  {'wall s':>7}")
+    for n in grids:
+        d = runs[n]
+        eE = abs(d["E"] - ref["E"]) / max(abs(ref["E"]), 1e-30)
+        eP = abs(d["eps"] - ref["eps"]) / max(abs(ref["eps"]), 1e-30)
+        kk = min(kmax, len(d["spec"]) - 1, len(ref["spec"]) - 1)
+        eK = (float(np.abs(d["spec"][1:kk + 1] - ref["spec"][1:kk + 1]).sum())
+              / max(float(ref["spec"][1:kk + 1].sum()), 1e-30))
+        print(f"  {n:4d}  {d['E']:12.4e}  {d['eps']:12.4e}  {eE:12.3f}  "
+              f"{eP:14.3f}  {eK:10.3f}  {d['wall']:7.1f}")
+    print("  observed order p (Richardson): p = log(|f_n-f_2n| / |f_2n-f_4n|) / log(r)")
+    for name, key in (("energy", "E"), ("dissipation", "eps")):
+        parts = []
+        for i in range(len(grids) - 2):
+            d1 = abs(runs[grids[i]][key] - runs[grids[i + 1]][key])
+            d2 = abs(runs[grids[i + 1]][key] - runs[grids[i + 2]][key])
+            p = (math.log(d1 / d2) / math.log(grids[i + 1] / grids[i])
+                 if d2 > 0 and d1 > 0 else float("nan"))
+            parts.append(f"{grids[i]}/{grids[i + 1]}/{grids[i + 2]}: p={p:.2f}")
+        print(f"    {name:12s} " + "  ".join(parts))
     return runs
 
 
@@ -375,11 +444,23 @@ def main():
     ap.add_argument("--no-gcm", action="store_true")
     ap.add_argument("--gcm-T", type=float, default=5.0)
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--grid-study", action="store_true",
+                    help="only run the multi-resolution convergence study and exit")
+    ap.add_argument("--grids", type=str, default="32,64,128")
+    ap.add_argument("--grid-T", type=float, default=20.0)
+    ap.add_argument("--grid-frac", type=float, default=0.25)
+    ap.add_argument("--grid-shared-ic", action="store_true")
     args = ap.parse_args()
     if args.quick:
         args.T = min(args.T, 5.0)
         args.no_gcm = True
     n = args.n
+
+    if args.grid_study:
+        grids = tuple(int(x) for x in args.grids.split(","))
+        grid_study(grids, args.grid_T, args.amp, seed=args.seed, frac=args.grid_frac,
+                   alpha_fric=args.alpha_fric, shared_ic=args.grid_shared_ic)
+        return
 
     print("=" * 76)
     print("J-31 reduced-scale SGS LES closure experiment")
