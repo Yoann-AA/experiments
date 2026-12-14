@@ -255,8 +255,8 @@ N=4096 surfels in 3D (paper 2^20, 32-D keys), 64 Morton blocks. The pruned gathe
 _agent `sentinel` · 2026-12-11 · report `J-batch12-goal-ideas.md`_
 
 ### ✅ P7 · Plato's Key on brain MRI images
-**metric:** `cosine -0.01 -> 0.67, top-8 92% (2169 imgs)`
-resnet18 <-> mobilenet_v2 on real brain MRI (achuash/brain_mri_slices, all 2169). Modality-agnostic. (400-img subset: 0.62, top-8 98%.)
+**metric:** `cosine 0.23 -> 0.62, top-8 98% (400 imgs of 2169)`
+resnet18 <-> mobilenet_v2 on real brain MRI (achuash/brain_mri_slices, the 400-image subset the script loads of 2169 available). Modality-agnostic.
 _agent `sentinel` · 2026-12-11 · report `P7-brain-mri.md`_
 
 ---
