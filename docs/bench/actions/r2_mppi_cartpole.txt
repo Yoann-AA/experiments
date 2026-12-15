@@ -1,6 +1,6 @@
-# r2_mppi_cartpole on ubuntu-latest, 2026-12-14T18:40:52Z, run 1
-=== K sweep x 5 seeds (steady-state reward, last third) ===
-K= 100: mean +0.592 +- 0.664   min -0.731  max +0.988   (5 seeds)
-K= 400: mean -0.096 +- 0.726   min -0.813  max +0.997   (5 seeds)
-K= 800: mean +0.585 +- 0.343   min +0.079  max +0.998   (5 seeds)
-wall 589.13 s, max RSS 42304 KB
+# r2_mppi_cartpole on ubuntu-latest, 2026-12-15T11:08:45Z, run 1
+=== K sweep x 12 seeds (steady-state reward, last third) ===
+K= 100: mean +0.026 +- 0.717   min -0.840  max +0.988   (12 seeds)
+K= 400: mean +0.225 +- 0.695   min -0.813  max +0.998   (12 seeds)
+K= 800: mean +0.220 +- 0.703   min -0.743  max +0.998   (12 seeds)
+wall 2494.15 s, max RSS 41224 KB
