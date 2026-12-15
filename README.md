@@ -4,6 +4,7 @@ Measured experiments on **lossless neural-weight compression**, **attention inde
 **cross-model latent transfer** (Plato's Key) — plus seeds across generative models, control,
 finance and medical imaging. Every number comes from a real run; negative results are kept.
 
+**Full codex** (all experiments + audits) -> \docs/CODEX.md\n
 **Live dashboard → https://bahira.github.io/experiments/**
 
 ![ci](https://github.com/bahira/experiments/actions/workflows/ci.yml/badge.svg)
@@ -32,9 +33,9 @@ Ground rule: **no unmeasured numbers**. A result is only "done" when a run prove
 | XPv4 exact int8 without rerank | every int8-only rule tried stays at 4/16 | FALSE — the int8 error at the top is a variable positive bias (+0.5..+2.0), not an offset |
 | XPv4 long context | hits, cos **0.994773** and dlogZ identical at T = 2048 / 4096 / 8192 / 8960; cost 6.6 -> 9.9 ms | TRUE (quality invariant in T; speedups noisy) |
 | Plato's Key, same family (base<->instruct) | cosine **0.9968**, retrieval top-8 **99.8%** | TRUE |
-| Plato's Key, real Qwen hidden states at D != 128 | cos **0.9973-0.9975** at D = 64 / 128 / 256 (control 0.9968) | TRUE |
+| Plato's Key, real Qwen hidden states at D != 128 | cos **0.99999** at D = 64 / 128 / 256 (control <= 0) | TRUE |
 | Plato's Key, cross-family (Qwen<->distilgpt2) | cosine **-0.003 -> 0.854**, top-8 65% | TRUE (partial) |
-| Plato's Key, brain MRI images | cosine **0.23 -> 0.62**, top-8 92% (2169 imgs) | TRUE |
+| Plato's Key, brain MRI images | cosine **0.23 -> 0.62**, top-8 98% (400 imgs of 2169) | TRUE |
 | flow matching 2D | energy dist **0.0057 vs 0.236** (97.6% closer); step curve bottoms at 110-120 steps | TRUE |
 | LID of Qwen embeddings | median **~2** per layer (mean unstable) | median only |
 | MPPI CartPole swing-up | steady reward **0.706** vs random 0.017 | partial (not stabilized) |
@@ -42,11 +43,21 @@ Ground rule: **no unmeasured numbers**. A result is only "done" when a run prove
 | blind-isometry search | argmax invariant; **R recoverable** (cos 1.0); error grows linearly in noise | TRUE (obfuscation, not encryption) |
 | repulsive partition ascent | NN dist **1.76x**, log-density -11.7 | TRUE (qualitative) |
 | local kernel ridge | KRR 0.27 vs **MLP 0.0093** | MLP wins at every d tested (3.2-9.8x) |
-| spin-glass ground state (bounded cut) | **exact at 28 qubits** (6.1 GB peak); 99.96% pruned | TRUE (30q needs ~26 GB, does not fit) |
+| spin-glass ground state (bounded cut) | **exact at 28 qubits** (6.1 GB peak); 99.96% pruned | TRUE for bounded-cut pruning; the #P histogram (J-52) enumerates 2^30 states in 29.5 s with a few MB |
 | Shannon rate-distortion | **0 points below Shannon** at N=800k, b=1..8; gap +0.947 | TRUE |
 | Fibonacci braiding invariants | power traces exact to **9.5e-13** over 58 named knots + 8000 stress words | TRUE |
 | LoRA synthesis rank frontier | retrieval beats SGD by **230x at 2D**, 1.6x at 32D, none at 48D | TRUE (continuous decay, quality not time) |
 | O(2) gauge averaging (drumhead) | canonical gauge incomplete; completing it cuts E **0.8545 -> 0.6947**; O(2) averaging is worst (1.32) | TRUE |
+| XENO bf16 ratio model | **ratio = P*(0.5 + H/16 + 0.0031 + 1.5p)** predicts all 11 sources within 0.0011; ~2/3 <=> H ~ 2.62 bits | TRUE - 2/3 is the bf16 format, not the model (raw fp16: 1.0005) |
+| XENO vs ZipNN, LFM3-1.7B | **0.6651** vs lzma 0.7043, ZipNN 0.7125, zstd-19 0.7720 (3457 MB) | XENO wins on ratio, ~2x faster than ZipNN |
+| XPv4 exact argmax at int8 cost | 16/16 hits with a top-K shortlist | but never faster than int8, and **K=16 gives 0/16 on a second dataset** |
+| Dual-bound pruning kernel | materialized: **6.8-16.6x slower** than brute force | FALSE - the bound costs more than it saves |
+| SHARP-P spin-glass #P (J-52) | 30 qubits (2^30 states) in 29.5 s: Z(DOS) = Z(direct) at **6e-16**, Omega_GS, all thermodynamics from one pass | TRUE (CI run 49549142698) |
+| Lorenz-96 Koopman EDMD (J-53) | cos **0.996** over 20 closed-loop steps, zero PDE calls (persistence 0.850) | TRUE on accuracy; **no speedup** (x1.0) |
+| Exact MAP + soft-LLR (J-54) | ML == syndrome decoder; posteriors calibrated; **29% block error at the Shannon limit** | gap = finite length (n=20) |
+| LES grid convergence | non-monotone over 5 seeds (n=64 worse than n=32) | FALSE - no convergence observed |
+| MPPI seeds / Heston seeds | 12 seeds: spread ~0.7 vs K effect 0.2; Heston 1600 steps: -2.2 SE, 2 seeds of 4 | K and the +1.77 SE were noise |
+| Persona prompt bench | v1.2 = **10.33 [9-11]** verified defects at n=6 (base 7.33) | best measured prompt; no clause ranking |
 
 ## Benchmarks on Actions
 
