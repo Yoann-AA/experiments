@@ -22,10 +22,9 @@ pas des mesures inventees.
 
 ## Residus documentes (non corriges, avec preuve)
 
-- **R1 - conflit inter-rapports J-02** : le rerank a D=128 donne 16/16 dans
-  `J02-int4-vs-int8.md:66` mais 4/16 dans `J02-root-cause.md:51` - meme flag, meme fichier de
-  donnees, meme ck=2907. Seul un rerun trancherait ; les deux builds int8 sans rerank
-  concordent (4/16).
+- **R1 - conflit inter-rapports J-02 : RESOLU par la CI** (run `49544958838`, 2026-12-15) : le
+  rerank FP32 a T=4096, D=128 redonne 16/16 a B=16 (`docs/bench/actions/xpv4_rerank_T4096.txt`,
+  cos 1.000000) - `J02-int4-vs-int8.md:66` a raison, le 4/16 de `J02-root-cause.md:51` est perime.
 - **J-18 « best KRR »** : 0.0910 (controle gamma) vs 2.2452 (meilleur du sweep k x lambda)
   selon le rapport lu - les deux rapports se contredisent.
 - **Arrondis non verbatim** (non bloquants, listes par part) : ex. 1.8e-15 pour 1.78e-15.
