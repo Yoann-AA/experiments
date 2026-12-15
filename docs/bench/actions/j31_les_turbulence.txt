@@ -1,15 +1,10 @@
-# j31_les_turbulence on ubuntu-latest, 2026-12-14T15:51:23Z, run 1
-
-[grid study] T=10, nu=0.0001, alpha_fric=0.2 (k<=2), frac=0.25, grids=(32, 64, 128), shared_ic=True
-  DNS n= 32  T=10  dt=0.02454  steps=  407  wall=  0.07s  umax=0.231
-  DNS n= 64  T=10  dt=0.01227  steps=  815  wall=  0.21s  umax=0.218
-  DNS n=128  T=10  dt=0.00614  steps= 1630  wall=  1.34s  umax=0.290
-  time-averaged over the last 0.25 of each run; dissipation epsilon = 2*nu*Z ; reference = n=128
-     n      energy E    dissip eps  err E vs ref  err eps vs ref    err E(k)   wall s
-    32    3.5952e-03    6.9601e-06         0.298           0.181       0.313      0.1
-    64    3.6216e-03    7.0931e-06         0.293           0.166       0.308      0.2
-   128    5.1238e-03    8.5003e-06         0.000           0.000       0.000      1.3
-  observed order p (Richardson): p = log(|f_n-f_2n| / |f_2n-f_4n|) / log(r)
-    energy       32/64/128: p=-5.83
-    dissipation  32/64/128: p=-3.40
-wall 1.74 s, max RSS 47340 KB
+# j31_les_turbulence on ubuntu-latest, 2026-12-15T11:27:57Z, run 1
+usage: j31_les_turbulence.py [-h] [--n N] [--T T] [--amp AMP]
+                             [--alpha-fric ALPHA_FRIC] [--dt DT] [--seed SEED]
+                             [--dns-only] [--no-gcm] [--gcm-T GCM_T] [--quick]
+                             [--grid-study] [--grids GRIDS] [--grid-T GRID_T]
+                             [--grid-frac GRID_FRAC] [--grid-shared-ic]
+j31_les_turbulence.py: error: unrecognized arguments: --grid-seeds 0,1,2,3,4
+Command exited with non-zero status 2
+wall 0.07 s, max RSS 33868 KB
+FAILED with exit 2
