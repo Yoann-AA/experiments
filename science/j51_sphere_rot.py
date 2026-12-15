@@ -22,13 +22,14 @@ Reported: alignment cosine on held-out panoramas (key quality), cosine between t
 estimated rotation operator and the true generator (rotation consistency), for the raw
 embeddings and after the key; and the drift as a function of the yaw angle.
 """
+import os
 import numpy as np
 
 rng = np.random.default_rng(0)
 W, H = 64, 32                 # ERP resolution (pixels)
 KMAX = 6                     # band-limit of the field on S^2
 NPAN = 512                   # panoramas
-HIDDEN = 128                 # embedding width of each family
+HIDDEN = int(os.environ.get("J51_D", "128"))  # embedding width of each family
 NTRAIN = 384
 SHIFTS = [1, 4, 8, 16]        # column shifts (1 column = 360/64 = 5.625 degrees)
 

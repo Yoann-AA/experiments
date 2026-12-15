@@ -55,3 +55,48 @@ Clé : cosinus held-out **0.9282** (384 entraînement / 128 test).
 Sur de vraies images panoramiques et un vrai encodeur (non linéaire, local), la
 cohérence pourrait être plus faible que sur des projections linéaires ; le fait que
 la clé transporte la rotation est mesuré ici dans le cas linéaire le plus favorable.
+
+## Extension : dimension D = 256 (2026-12-15)
+
+Question : la dérive avec l'angle était attribuée à la limite de projection en
+dimension 128 ; la cohérence augmente-t-elle à D = 256 ? Le script lit maintenant
+`J51_D` (défaut 128, sortie par défaut inchangée) :
+
+```powershell
+C:\Python310\python.exe science\j51_sphere_rot.py                      # D = 128
+$env:J51_D="256"; C:\Python310\python.exe science\j51_sphere_rot.py    # D = 256
+```
+
+Même graine (`default_rng(0)`), mêmes 512 panoramas ; seul D change. Chaque run dure
+plusieurs minutes sur cette machine (le run CI documenté ci-dessus : 5.65 s).
+
+| yaw | cos brut D=128 | cos brut D=256 | cos après clé D=128 | cos après clé D=256 | dérive D=128 | dérive D=256 |
+|---|---|---|---|---|---|---|
+| 5.62° | 0.3365 | 0.1719 | 0.9692 | **0.9887** | 0.2483 | 0.1504 |
+| 22.50° | 0.0643 | 0.0422 | 0.7857 | **0.9040** | 0.6539 | 0.4378 |
+| 45.00° | -0.0080 | 0.0003 | 0.7288 | **0.8820** | 0.7308 | 0.4861 |
+| 90.00° | 0.0060 | 0.0073 | 0.7536 | **0.8747** | 0.7016 | 0.5002 |
+
+Clé held-out : 0.9282 (D=128) -> 0.9647 (D=256).
+
+Affirmations :
+
+- **VRAI** : le cosinus après clé augmente aux quatre angles (0.9692 -> 0.9887,
+  0.7857 -> 0.9040, 0.7288 -> 0.8820, 0.7536 -> 0.8747) et la dérive diminue aux
+  quatre angles (0.2483 -> 0.1504, 0.6539 -> 0.4378, 0.7308 -> 0.4861,
+  0.7016 -> 0.5002).
+- **VRAI** : le gain est le plus fort aux grands angles (+0.020 à 5.62°, +0.118 à
+  22.5°, +0.153 à 45°, +0.121 à 90°) - c'est là que la limite de rang mordait.
+- **VRAI** : la clé held-out s'améliore aussi (0.9282 -> 0.9647).
+- **VRAI** : la dépendance à l'angle ne disparaît pas (0.9887 -> 0.8747 à D=256).
+- **NON ÉTABLI** : que la limite de rang 128 soit la cause du gain. Un seul seed,
+  et les projections elles-mêmes diffèrent entre les deux runs (la forme des
+  projections change la consommation du générateur : le cos brut change aussi,
+  ex. 0.3365 -> 0.1719 à 5.62°) : une part du delta peut être de la variance de
+  tirage, pas l'effet de D.
+
+## Risque résiduel (extension)
+
+Un seul seed par dimension, pas d'estimation de variance inter-seeds ; D n'est pas
+isolé de la variance de tirage des projections. L'amélioration est cohérente avec
+l'hypothèse de la limite de rang, sans la prouver.

@@ -90,3 +90,21 @@ Limites : la SE inter-graines est elle-même estimée sur 4 prix (queue lourde d
 les `biais/SE` des moyennes sont eux-mêmes incertains d'un facteur ~2 ; la SE robuste d'un run
 reste `0.018`. Les runs d'un même jeu de graines à des pas différents partagent le flux
 aléatoire : les comparer entre pas est indicatif, pas indépendant.
+
+## Extension (N-04, 2026-12-15) : 4 graines à 1600 pas, sur Actions
+
+Commande : `gh workflow run bench.yml -f scripts="r3_heston" -f args="R3_SWEEP=2,3,4,5 R3_STEPS=1600"` (run Actions, stdout réel dans `docs/bench/actions/r3_heston.txt`).
+
+| pas | graines | moyenne | biais moyen | SE du biais | biais/SE |
+|---:|---|---:|---:|---:|---:|
+| 1600 | 2,3,4,5 | 8.620968 | **-0.016805** | 0.007656 | **-2.20** |
+
+Graines individuelles : -1.65, -0.17, -1.68, -0.22 SE. 
+
+Lecture honnête : à 1600 pas le biais n'est **ni nul ni positif** au sens strict - il est négatif
+à -2.2 SE, porté par 2 graines sur 4, avec une SE inter-graines estimée sur 4 points (facteur
+d'incertitude ~2). Le biais de discrétisation positif mesuré à 100 pas (+4.0 SE) ne se retrouve
+donc pas à 1600 pas ; mais ce résultat ne prouve pas un biais négatif : il montre que la
+dispersion inter-graines (0.0077 sur la moyenne) est du même ordre que le biais lui-même. La
+question « biais < 1 SE » reste tranchée seulement à 400 pas (+0.06 SE), là où 4 graines
+convergent.
