@@ -25,3 +25,5 @@ Un retriever gele A est piege par un cluster de leurres (10 000 cles dominees pa
 ## Comparaison au monographe
 
 Le monographe (XENO-PLATO-DREAM) revendique 8/8 pieges -> 8/8 succes, cos 0.0459 -> 0.999613, en 3.59 ms, 0 rebuild KV. Ici : meme forme de resultat (8/8 -> 8/8, 0 rebuild), cos plus modeste (0.31 -> 0.54) car la cible est une cle parmi 10 400 en D=128 sans modele entraine - l'exclusion est prouvee, pas l'ampleur.
+
+**Preuve CI** (run 49630568295, docs/bench/actions/j56_plato_dream.txt) : chiffres identiques au local (8/8 -> 8/8, cos 0.3096 -> 0.5377, |u_hat.u| = 0.999343, PASS) en 0.11 s de wall.

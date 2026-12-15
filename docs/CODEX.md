@@ -1,6 +1,6 @@
 # CODEX - bahira/experiments
 
-> Genere le 2026-12-15 19:38 UTC par `tools/build_codex.py` (sources : `docs/feed.json`,
+> Genere le 2026-12-15 19:43 UTC par `tools/build_codex.py` (sources : `docs/feed.json`,
 > `docs/CONSOLIDATION-39-PAPERS.md`, `docs/bench/prompt-bench/PROMPT-BENCH-REAL2.md`,
 > `docs/MUST-HAVES.md`). Pret a coller : chaque section est autonome.
 
@@ -35,7 +35,7 @@ vient d'un run, d'un fichier lu ou d'une derivation exacte, et pointe vers son r
 
 ## 3. Etat
 
-- 92 experiences au feed, 10 domaines, check_feed vert.
+- 93 experiences au feed, 10 domaines, check_feed vert.
 - Roadmap MUST-HAVES TOP 10 / TOP 25 / TOP 50 : clos (2026-12-15), plus une vague 2 de 10 suites.
 - Issues GitHub : aucune ouverte. Consolidation des 39 papers : faite.
 - Seul item de suivi local restant : `I-01` (compte OpenReview) - action humaine.
@@ -210,7 +210,7 @@ vient d'un run, d'un fichier lu ou d'une derivation exacte, et pointe vers son r
   Conditional flow matching on two-moons: energy distance 97.5% closer than untransported noise, mean/std match the target; converged by ~50 Euler steps (0.0069), plateau after. Flow-matching seed, not the full Schrodinger bridge.
   Preuve : `docs/J-batch10-partial-completion.md`.
 
-### retrieval (10)
+### retrieval (11)
 
 - **J-15** - XENO-BLIND-ISOMETRY (isometry-preserving search) - *argmax invariant; R recoverable cos=1.0*
   Secret rotation on real Qwen 64D embeddings: argmax identical, ball bound invariant to 2.9e-8 rel (fp64), AABB NOT invariant (12.32 shift), R recovered by Procrustes (5e-14). Obfuscation, not encryption.
@@ -236,6 +236,9 @@ vient d'un run, d'un fichier lu ou d'une derivation exacte, et pointe vers son r
 - **J-32-pdb** - Protein loop kernel on real PDB conformations (1D3Z) - *kernel 0.077 A beats R1 0.089; 66.08% chunks open*
   495 real ubiquitin NMR conformations (11 models x 45 windows, 372/123 split): kernel RMSD 0.077 A beats R0 6.312 and R1 0.089 (14%); AABB pruning is weaker on real data (66.08% chunks open vs 99.9% synthetic). Single protein, correlated windows.
   Preuve : `docs/J32-real-pdb.md`.
+- **J-56** - PLATO-DREAM: counterfactual exclusion A - B on the query, 0 KV rebuild - *trapped 8/8 -> recovered 8/8; cos to target 0.31 -> 0.54; trap direction estimated at 0.9993*
+  A retriever trapped by a distractor cluster (10000 keys along u vs 400 normal) is corrected by estimating the trap direction from the 8 already-retrieved keys (normalized mean - the trap lives in the mean, a centered SVD gives 0.0115) and projecting the query: q - (q.u)u. Keys untouched, no rebuild. Honest cost, measured: with no trap the same projection degrades the true cosine (0.31 -> 0.07), so it must only be applied when a trap is detected (detection itself not modelled here). One instance, D=128, constructed queries.
+  Preuve : `docs/J56-plato-dream.md`.
 - **M-32** - Blind isometry under increasing noise (J-15) - *cos 0.999997 at sigma<=1e-3; 0.966 at 1e-1; 0.375 at sigma=1*
   N=1024, D=64 real Qwen embeddings, 20 seeds: Procrustes recovery error grows linearly with sigma (slope ~20.8), near-exact (cos >= 0.999997) up to 1e-3, 0.21 error at 1e-2, 2.10 at 1e-1, collapse at 1 (8.94, cos 0.375). Obfuscation, not encryption.
   Preuve : `docs/M32-j15-noise.md`.
@@ -531,6 +534,7 @@ gh workflow run plato.yml -f D=256
 - `docs/J53-koopman.md`
 - `docs/J54-ml-decoding.md`
 - `docs/J55-twin-selectivity.md`
+- `docs/J56-plato-dream.md`
 - `docs/LFM3-xeno-vs-zipnn.md`
 - `docs/M02-int8-exact.md`
 - `docs/M02-int8-probe.md`
