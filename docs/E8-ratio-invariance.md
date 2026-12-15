@@ -46,6 +46,104 @@ Agregat : 11 sources, XENO min 0.5031 max 1.2991 mean 0.6922 ; wall 10.67 s.
 activations varient a la 4e decimale entre local et CI (image aleatoire non seedee) ; les
 ratios synthetiques et le poids conv1 sont identiques au bit.
 
+## Modele analytique
+
+**Codec lu :** `xeno_cross.h` (xeno-repos/xenocodec/xeno_py), appele par
+`xeno_py.compress_bf16` -> `xeno_compress_bf16_best` -> `xeno_v6_enc_blk`.
+**Validation :** `bench/n09_ratio_model.py` rejoue les generateurs de e08 (meme flux
+`default_rng(0)`), parse les en-tetes de blocs du payload et compare le modele a la
+taille reelle bloc par bloc (roundtrip bit-exact verifie).
+
+### Modele de champs (lu dans le code)
+
+Un bf16 = [signe 1][exposant 8][mantisse 7]. Le codec ne code pas les 16 bits ensemble :
+
+| champ | traitement | cout |
+|---|---|---|
+| signe + mantisse | plan `sm` stocke brut, 16384 octets/bloc (`xeno_v7_enc_blk`) | 8 bits/element |
+| exposant | code 4 bits = rang dans une LUT de 15 exposants par tenseur, code 15 = echappement ; flux entropique par bloc (rANS M=2048, 4 voies) | H bits/element |
+| exposant hors LUT | `XenoV7Exc` = (idx u16, exp u8) | 3 octets/exception |
+| en-tete | 8 (mode+taille) + 70 (v6) ou 28 (v7) + 16 (flush rANS) + 8 (offset) par bloc de 16384 | 102 octets/bloc (v6) |
+
+Chaque bloc choisit le plus petit de {v6 entropique, v7 a 4 bits fixes, brut 32768 o}.
+`H` = entropie du code d'exposant, `p` = fraction d'exceptions, `N = nblk*16384`
+elements codes, `P = N/n` facteur de padding :
+
+    ratio = P/16 * [8 + H + 24p + 102*8/16384] = P * [0.5 + H/16 + 0.0031 + 1.5p]
+
+pour un bloc v6 (tous les blocs E8 sauf 12 blocs bruts dans act conv1 de la run
+locale). `P = 1` quand n est multiple de 16384.
+
+### Derivation gaussienne
+
+Pour X ~ N(0,1), l'exposant bf16 vaut e = 127 + floor(log2|x|), donc
+
+    P(e = k+127) = 2 (Phi(2^(k+1)) - Phi(2^k)),  Phi = CDF gaussienne.
+
+Evaluation numerique (integration, sans echantillonnage) : H16 = 2.5443 bits,
+P_exc = 2.58e-4, d'ou
+
+    ratio = (8 + 2.5443 + 24*2.58e-4 + 0.0498)/16 = 0.6625
+
+contre 0.6622 mesure. Le modele exact par bloc (LUT et comptes reels) redonne 0.6622.
+Uniforme [-1,1] : P(e) = 2^(e-128), H = 2 bits exactement ; H16 = 1.9999,
+P_exc = 3.05e-5 -> 0.6282 predit contre 0.6291 mesure. L'ecart (0.0009) est la
+quantification rANS : M=2048 force f >= 1 pour les symboles rares, H quantifie = 2.013
+bits, ce qui redonne 0.6291.
+
+### Predit vs mesure
+
+| source | mesure | modele | delta | H bits | P_exc | padding |
+|---|---:|---:|---:|---:|---:|---:|
+| gaussien N(0,1) | 0.6622 | 0.6622 | 0.0000 | 2.541 | 1.7e-4 | x1 |
+| uniforme [-1,1] | 0.6291 | 0.6291 | +0.0001 | 2.014 | 8.8e-5 | x1 |
+| lowrank r=8 + bruit | 0.6670 | 0.6669 | -0.0001 | 2.616 | 1.8e-4 | x1 |
+| int8-quantifie | 0.6560 | 0.6558 | -0.0001 | 2.444 | 0 | x1 |
+| one-hot | 0.5103 | 0.5104 | +0.0001 | 0.116 | 0 | x1 |
+| constant 0.5 | 0.5031 | 0.5031 | 0.0000 | 0 | 0 | x1 |
+| bruit fin 1e-3 | 0.6625 | 0.6625 | 0.0000 | 2.545 | 2.0e-4 | x1 |
+| resnet18 act conv1 (†) | 0.6858 | 0.6857 | -0.0001 | 2.173 | 1.75e-2 | x1 |
+| resnet18 act layer1 (†) | 0.6577 | 0.6576 | -0.0001 | 2.468 | 1.2e-4 | x1 |
+| resnet18 act layer3 (†) | 0.6820 | 0.6815 | -0.0004 | 2.220 | 2.4e-4 | x1.061 |
+| resnet18 w conv1 | 1.2991 | 1.2980 | -0.0011 | 2.894 | 4.1e-2 | x1.741 |
+
+(†) image aleatoire non seedee : la mesure locale et le modele sont sur la meme image
+(E8 CI : 0.6856 / 0.6581 / 0.6818). H et P_exc comptes sur les elements codes, padding
+inclus ; act conv1 = 184 blocs v6 + 12 blocs bruts (arbitrage min()).
+
+### Lecture
+
+- **TRUE (derive) :** `ratio = P * (0.5 + H/16 + 0.0031 + 1.5p)`, verifie sur les
+  11 sources E8 avec |delta| <= 0.0011 (le pire cas est un tenseur d'un seul bloc).
+- **TRUE :** le plancher 0.5031 est le meme modele avec H=0, p=0, P=1 :
+  (8 + 0.0498)/16 = 0.50311. Rien d'autre que le plan `sm` de 8 bits + l'en-tete.
+- **TRUE :** le 1.2991 est le meme modele multiplie par le padding :
+  P = 16384/9408 = 1.7415 (16384 elements codes pour 9408 valeurs reelles) ;
+  (8 + 2.894 + 0.981 + 0.0498)/16 * 1.7415 ~ 1.298.
+- **TRUE :** « ~2/3 » <=> H ~ 2.62 bits. Gaussien 2.54 -> 0.662 ; lowrank 2.62 ->
+  0.667 ; uniforme 2.01 -> 0.629. Les 3 LLM (0.6651-0.6673) impliquent H = 2.59-2.63,
+  la meme plage que lowrank.
+- **TRUE :** pour un tenseur multiple de 16384 sans exception, le format borne le
+  ratio : min(v6, v7) <= 0.7513 (v7 = 24612 o + 8 offset par bloc) ; avec exceptions
+  le mode brut plafonne a 1.0.
+- **FALSE :** « le ratio ~2/3 est une constante du format ». Le format fixe le
+  plancher 0.5 et le plafond ~0.751 ; la valeur 0.66 est l'entropie du code
+  d'exposant de la source (0 a 4 bits). Une distribution d'exposants uniforme sur
+  16 codes donnerait 0.751, pas 0.66.
+- **FALSE :** « XENO domine zstd sur tout bf16 » (inchange : one-hot 0.5103 contre
+  0.0138).
+
+### Ce qui reste inexplique
+
+- Le residu rANS : 0.0001 sur les gros tenseurs, 0.0011 sur conv1.weight (19 octets
+  sur 24436) - arrondi du rANS et normalisation M=2048, pas un terme manquant.
+- L'adaptation par bloc : H mesure par bloc est legerement inferieur a H global
+  (le modele analytique donne 0.6625, le modele exact par bloc 0.6622).
+- La LUT est echantillonnee sur les 262144 premiers elements **padding inclus** :
+  pour conv1.weight les 6976 zeros de padding font entrer l'exposant 0 dans la LUT.
+  Le modele le reproduit, mais c'est un detail d'implementation du codec.
+- Un dtype (bf16), un modele vision, 0.02-6.4 MB par source : inchange.
+
 ## N-01 - extension : fp16 natif, fp32->bf16 explicite, tous les poids resnet18
 
 Le script garde les 11 sources ci-dessus et ajoute, pour les memes tableaux :
