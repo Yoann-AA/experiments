@@ -109,3 +109,12 @@ Fait, avec le chiffre mesuré (détails dans `docs/` du dépôt) :
 - **M-30** : J-12 (r4) sur Actions avec la courbe - minimum ~0.005 a 110-120 pas (0.0068 a 50), 0.0057 final vs 0.2360 pour le bruit (97.6 % plus pres) en 18 s.
 
 - **M-10** : abandonne sur demande (2026-12-14) - la soumission Paper 1 (XENO) est retiree du focus ; le brouillon docs/PAPER1-DRAFT.md reste dans le repo.
+
+## TOP 10 clos le 2026-12-15
+
+- **M-02** : probe int8 exacte - shortlist int8 top-K=16 + rescore exact FP32 des <=64 candidats : 16/16 hits a B=16 (contre 4/16 pur), mais le critere de vitesse n'est pas rempli (jamais plus rapide que l'int8, +0-12 % median) ; exactitude empirique (rang pire 10-11), pas une preuve pire-cas (`M02-int8-probe.md`).
+- **M-06** : Plato sur vrais hidden states Qwen - PASS a D=64/128/256 (cos 0.99999, s a 2e-4 de 1.85, 0 borne violee ; `M06-plato-real-dims.md`).
+- **M-07** : courbe XPv4 vs T sur Actions (2048/4096/8192/8960) - hits et cos invariants, speedup 1.0x -> 3.0x quand les checks plafonnent a 2907 (`M07-long-context-actions.md`).
+- **M-08** : borne duale J-03 - 0 faux negatif sur 108 runs, 82.6 % de blocs ouverts vs 93.7 % (balle) a delta=1e-2, pas uniformement plus serree, pas de gain de vitesse (`J03-dual-bound.md`).
+- **M-09** : dashboard complet - 34 entrees feed ajoutees (48 -> 84 experiences), check_feed vert, aucun rapport de mesure orphelin (`M09-feed-completeness.md`).
+- **M-23** : XENO vs ZipNN sur LFM3-1.7B (Llama-3 substitue, licence HF) - XENO 0.6651 meilleur des 4 codecs (lzma 0.7043, ZipNN 0.7125, zstd 0.7720), bit-exact, 2x plus rapide que ZipNN (`LFM3-xeno-vs-zipnn.md`).
