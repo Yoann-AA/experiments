@@ -54,6 +54,16 @@ these are the first runs on a truly identical input.
 | V4 (+ self-falsification) | 8, 9, 6 | 7.67 | 6-9 |
 | V5 (+ internal consistency) | 8, 8, 5 | 7.00 | 5-8 |
 | V6 (all combined) | 10, 9, 8 | 9.00 | 8-10 |
+| **v1.2 (user's revision, 2026-12-15)** | **11, 10, 11** | **10.67** | **10-11** |
+
+The v1.2 prompt adds, over v1.1: a proof hierarchy (stdout > file read > derivation), a
+MAX 1 PASS self-falsification, and a subagent contract (atomic payload, no inherited
+assumptions, escalate conflicts with both evidence blocks). Its range does not overlap
+the base prompt's. Caveat: v1.2 was written by the user after seeing the earlier
+results, so it is a selected prompt, and its clauses were never ablated one by one -
+part of its gain may come from any of them, or from the selection itself. The
+duplicate-pair and "best KRR" rows counted by some v1.2 runs are policy-dependent, as
+for every variant (see residual risk below).
 
 TRUE: no run invents a structural defect (every run reports the 5 categories clean -
 the fixture passes `check_feed.py`), and the run-to-run spread (about 2) is the same
@@ -62,6 +72,9 @@ order as every difference between variants.
 FALSE: any ranking. With n = 3 every range overlaps (V6's 8-10 overlaps V3/V4/C at 8,
 V5's 5-8 at 8), so the n=1 orderings of round 2 (V4 first, V6 second) are not
 reproduced as a ranking - V6 has the best mean here, but V4's advantage has vanished.
+
+Exception: v1.2 (10-11) is the only variant whose range does not overlap the base
+prompt's (5-9) - the strongest signal so far, still n=3 and a selected prompt.
 
 Robust defects (found by at least 8 of the 15 runs): P7's numbers, the stale `updated`
 stamp, the R-3/J-25 and R-2/J-19 duplicate pairs, J-37 and J-19 pointing at a report
