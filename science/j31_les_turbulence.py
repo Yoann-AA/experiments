@@ -450,6 +450,8 @@ def main():
     ap.add_argument("--grid-T", type=float, default=20.0)
     ap.add_argument("--grid-frac", type=float, default=0.25)
     ap.add_argument("--grid-shared-ic", action="store_true")
+    ap.add_argument("--grid-seeds", type=str, default="",
+                    help="comma-separated seeds: run the grid study once per seed (ensemble)")
     args = ap.parse_args()
     if args.quick:
         args.T = min(args.T, 5.0)
@@ -458,8 +460,11 @@ def main():
 
     if args.grid_study:
         grids = tuple(int(x) for x in args.grids.split(","))
-        grid_study(grids, args.grid_T, args.amp, seed=args.seed, frac=args.grid_frac,
-                   alpha_fric=args.alpha_fric, shared_ic=args.grid_shared_ic)
+        seeds = [int(x) for x in args.grid_seeds.split(",")] if args.grid_seeds else [args.seed]
+        for sd in seeds:
+            print(f"\n##### ensemble realization seed={sd} #####")
+            grid_study(grids, args.grid_T, args.amp, seed=sd, frac=args.grid_frac,
+                       alpha_fric=args.alpha_fric, shared_ic=args.grid_shared_ic)
         return
 
     print("=" * 76)
