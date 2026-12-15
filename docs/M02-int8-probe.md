@@ -132,3 +132,107 @@ borne de page n'est pas mise en cause par ces mesures, mais reste non prouvée s
 - K=16 par thread fixe une mémoire négligeable (16x16x4 o par thread) et un coût borné : pas de
   dépassement possible, contrairement à une collecte par seuil.
 - Le logZ reste celui de l'int8 (dlogZ 1.71) : M-02 ne concerne que l'argmax.
+
+## N-06 : second jeu de données (colonnes 128:256) - K=16 ne tient pas
+
+**Date :** 2026-12-15 · Test du rang 10-11 et de la marge de K=16 sur un second jeu indépendant,
+construit sur les deux autres têtes du même npz (colonnes 128:256 au lieu de 0:128). Résultat :
+**0/16 hits à K=16** (contre 16/16 sur le premier jeu) : le rang int8 du vrai max y est ~860, ~80x
+le rang 10-11 du premier jeu.
+
+### Jeu de données
+
+`xpv4/make_bin.py` accepte maintenant `--cols START:END` (défaut 0:128 ; la sortie par défaut est
+inchangée et toujours vérifiée par hash) :
+
+```
+python xpv4/make_bin.py               # défaut : OK, sha256 e473c674...b58cf (vérifié)
+python xpv4/make_bin.py --cols 128:256
+```
+
+Nouveau fichier : `xpv4/i08_qkv_D128_T4096_c128_256.bin`, 6 291 456 octets,
+**sha256 5ab555291622d92a43e1c502494670235c440f7a8fb8cd9c0fcc678cc5c08c6b**.
+
+### Commandes
+
+Mêmes sources, flags CI exacts (`-mavx2 -mfma`), MinGW gcc 15.2.0, 2 cœurs :
+
+```
+gcc -O3 -mavx512f -mavx512bw -mavx512vnni -c xpv4/xp512_d128.c -o xp512.o
+gcc -O3 -mavx2 -mfma -fopenmp -DN_TOK=4096 xpv4/xp_d128_gqa.c xp512.o -lm -o xp_i8.exe
+gcc -O3 -mavx2 -mfma -fopenmp -DN_TOK=4096 -DM02_TOPK=16 xpv4/xp_d128_gqa.c xp512.o -lm -o xp_m02k16.exe
+gcc -O3 -mavx2 -mfma -fopenmp -DN_TOK=4096 -DXP_FP32_RERANK xpv4/xp_d128_gqa.c xp512.o -lm -o xp_rr.exe
+# contrôles de K :
+gcc -O3 -mavx2 -mfma -fopenmp -DN_TOK=4096 -DM02_TOPK=1024 xpv4/xp_d128_gqa.c xp512.o -lm -o xp_m02k1024.exe
+gcc -O3 -mavx2 -mfma -fopenmp -DN_TOK=4096 -DM02_TOPK=2048 xpv4/xp_d128_gqa.c xp512.o -lm -o xp_m02k2048.exe
+gcc -O3 -mavx2 -mfma -fopenmp -DN_TOK=4096 -DM02_TOPK=4096 xpv4/xp_d128_gqa.c xp512.o -lm -o xp_m02k4096.exe
+```
+
+Exécution : `$env:XP_BIN = "...\i08_qkv_D128_T4096_c128_256.bin"; .\xp_i8.exe` (puis les autres).
+Les timings ne sont pas rapportés : machine chargée, seuls les hits sont déterministes ici.
+
+### Hits (stdout, 2 runs identiques par build sur le nouveau jeu)
+
+| build | B=1 | B=8 | B=16 |
+|---|---|---|---|
+| **ancien jeu (0:128)** | | | |
+| int8 pur | 1/1 | 2/8 | 4/16 |
+| M02_TOPK=16 | 1/1 | 8/8 | 16/16 |
+| **nouveau jeu (128:256)** | | | |
+| int8 pur | 0/1 | 0/8 | 0/16 |
+| M02_TOPK=16 | 0/1 | 0/8 | 0/16 |
+
+Le premier jeu reproduit exactement le tableau précédent (mêmes cos 0.994773 et dlogZ 1.70679) ; le
+nouveau jeu échoue à tous les B, y compris B=1, et K=16 ne fait pas mieux que l'int8 pur (0/16).
+Comme sur le premier jeu, seul l'argmax change : cos 0.999890 et dlogZ 0.63925 sont identiques entre
+int8 et K=16.
+
+### Pourquoi 0/16 : le rang, pas la marge
+
+- **Rang int8 du vrai max** (même recette de quantification que le C, numpy) : 0-5 sur l'ancien jeu,
+  **750 à 896 sur les 16 queries du nouveau** (identique en float64 et en chaîne float32 du C).
+  Contrôle dans le binaire C (instrumentation ponctuelle d'une copie temporaire) : q0, rang 860.
+- **Le bruit de quantification est le même** : std(e) = 1.809 (nouveau) contre 1.548 (ancien) - la
+  recette numpy reproduit le 1.548 du rapport. Ce n'est pas l'erreur qui change, c'est le paysage.
+- **Le sommet est plat** : nombre de tokens à moins d'un std(e) du max, médiane sur 16 queries =
+  **561** (nouveau) contre **10** (ancien). Avec ~560 tokens quasi ex æquo, un bruit de 1.8 suffit à
+  reléguer le vrai max au rang ~860.
+
+### Contrôles (nouveau jeu)
+
+| build | B=1 | B=8 | B=16 |
+|---|---|---|---|
+| rerank FP32 | 1/1 | 8/8 | 16/16 |
+| M02_TOPK=1024 (1 thread) | 0/1 | 0/8 | 0/16 |
+| M02_TOPK=2048 (1 thread) | 1/1 | 8/8 | 16/16 |
+| M02_TOPK=4096 | 1/1 | 8/8 | 16/16 |
+
+Le rerank FP32 est exact sur ce jeu : les bornes de pages ouvrent bien tous les chunks (ck=4096 à
+B=16) et le harnais n'est pas en cause. Il faut donc K >= 2048 pour retrouver 16/16, soit ~2048
+produits scalaires FP32 par query (1 thread), contre 16 pour K=16 : 128x le coût du correctif, ce
+n'est plus de l'int8.
+
+Détail mesuré à K=1024 : la shortlist est pleine avec **1024 entrées de score > celui du vrai max
+alors que 860 tokens seulement le dépassent**. La shortlist ne déduplique pas : le probe insère les
+tokens des 8 pages que le chunk pass rescore ensuite. La capacité effective en tokens distincts
+est donc au pire ~K/2, ce qui est cohérent avec le seuil observé à K=2048 (à K=16 cela ne change
+rien : le rang 860 est la cause dominante).
+
+### Claims TRUE / FALSE
+
+- **TRUE (mesuré)** : sur le second jeu, M02_TOPK=16 donne 0/16, identique à l'int8 pur.
+- **TRUE (mesuré)** : le rang int8 du vrai max y est 750-896 (C : 860), pas 10-11.
+- **FALSE** : « le rang pire est 10-11 et K=16 garde >= 4 rangs de marge » comme propriété du
+  correctif - c'est une propriété du premier jeu, pas du correctif.
+- **FALSE** : « l'exactitude empirique à K=16 tient sur un second jeu de la même famille ».
+- **TRUE (mesuré)** : K=2048 et K=4096 redonnent 16/16 ; mais ce n'est plus un coût int8.
+- **TRUE (mesuré)** : le rerank FP32 reste exact (16/16) sur le même fichier.
+
+### Risque résiduel
+
+- Deux jeux de données ne font pas une distribution : d'autres têtes/couches peuvent être plus
+  faciles ou plus dures. Mais le mode d'échec est maintenant **observé**, plus seulement théorique :
+  K=16 est calé sur un jeu où le vrai max était un outlier net, et échoue dès que le sommet est plat.
+- Tant que M-02 n'a pas de borne sur le rang (ou de déduplication + K adaptatif validé par jeu), son
+  exactitude ne doit pas être annoncée sans le nom du jeu de données ; le rerank FP32 reste la
+  référence exacte à coût connu.
