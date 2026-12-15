@@ -38,3 +38,28 @@ pas des mesures inventees.
 - Les rapports compagnons non cites par les entrees (M28, M40, M37, M38) n'ont pas ete
   audites dans cette passe.
 - Les claims GPU/T4 n'ont pas ete re-mesures (machine sans GPU) : verifies contre le rapport T4.
+
+---
+
+# Couche 2 : specs originales (Desktop/PROMPTS) vs resultats livres
+
+**Methode:** 5 parts non chevauchantes, 40 specs, chaque claim de tete de la spec confrontee a la valeur mesuree du rapport.
+Verdicts : CIBLE ATTEINTE / ECART DOCUMENTE (le rapport le dit) / ECART NON DOCUMENTE (le chiffre differe sans commentaire) / NON TESTE.
+Fragments : docs/consolidation/SPEC-part{1..5}.md
+
+| groupe | claims | atteinte | ecart doc. | ecart NON doc. | non teste |
+|---|---|---|---|---|---|
+| 1 | 47 | 13 | 11 | 0 | 23 |
+| 2 | 35 | 0 | 2 | **5** | 28 |
+| 3 | 54 | 8 | 33 | 0 | 13 |
+| 4 | 53 | 17 | 15 | 0 | 21 |
+| 5 (+3 META, 6 NON LIVRE) | 44 | 4 | 6 | **1** | 24 |
+| **total** | **233** | **42** | **67** | **6** | **109** |
+
+## Lecture
+
+- **TRUE :** les mecanismes d'exactitude se reproduisent (Dinkelbach exact, BVH = brute 5.3e-16, 0/20 oracle acoustique, invariants J-37 tous exacts, DP/Laplace, integration conservante).
+- **TRUE :** les chiffres de tete (latences, speedups, echelles 1M/2^20/40 qubits, memoire GPU) ne se reproduisent pas - 109 non testes et 67 ecarts, presque tous a echelle reduite.
+- **FALSE :** << tout ecart est documente >> - 6 claims sur 233 (2.6 %) sont des ecarts silencieux, concentres dans le groupe 2 : Kessler/3-body/Heston/DP-oracle mesurent une propriete voisine mais pas la cible numerique de la spec (ex. Heston : call europeen au lieu des exotiques/Greeks), et J-17 change N, D et le temps sans commentaire. Groupe 5 : la substitution d'estimateur Ricci (Levina-Bickel LID) est marquee TRUE sans reserve.
+- **Limite :** les specs sont des objectifs pleine echelle ; les runs sont a echelle reduite sur 2 coeurs. Le comptage depend de la policy << nomme l'ecart >> ; les valeurs citees, elles, sont exactes et verifiables.
+- **Pas de paper :** MIRACULUS (4 moteurs), BEYONDSOTA et BASEFORRESEARCHPROMPT sont des fichiers meta/idees sans livrable.
