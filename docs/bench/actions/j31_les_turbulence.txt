@@ -1,10 +1,87 @@
-# j31_les_turbulence on ubuntu-latest, 2026-12-15T11:27:57Z, run 1
-usage: j31_les_turbulence.py [-h] [--n N] [--T T] [--amp AMP]
-                             [--alpha-fric ALPHA_FRIC] [--dt DT] [--seed SEED]
-                             [--dns-only] [--no-gcm] [--gcm-T GCM_T] [--quick]
-                             [--grid-study] [--grids GRIDS] [--grid-T GRID_T]
-                             [--grid-frac GRID_FRAC] [--grid-shared-ic]
-j31_les_turbulence.py: error: unrecognized arguments: --grid-seeds 0,1,2,3,4
-Command exited with non-zero status 2
-wall 0.07 s, max RSS 33868 KB
-FAILED with exit 2
+# j31_les_turbulence on ubuntu-latest, 2026-12-15T11:29:04Z, run 1
+
+##### ensemble realization seed=0 #####
+
+[grid study] T=10, nu=0.0001, alpha_fric=0.2 (k<=2), frac=0.25, grids=(32, 64, 128, 256), shared_ic=True
+  DNS n= 32  T=10  dt=0.02454  steps=  407  wall=  0.07s  umax=0.232
+  DNS n= 64  T=10  dt=0.01227  steps=  815  wall=  0.21s  umax=0.199
+  DNS n=128  T=10  dt=0.00614  steps= 1630  wall=  1.09s  umax=0.231
+  DNS n=256  T=10  dt=0.00307  steps= 3259  wall=  9.49s  umax=0.246
+  time-averaged over the last 0.25 of each run; dissipation epsilon = 2*nu*Z ; reference = n=256
+     n      energy E    dissip eps  err E vs ref  err eps vs ref    err E(k)   wall s
+    32    3.9842e-03    6.7268e-06         0.051           0.092       0.263      0.1
+    64    3.1251e-03    6.1218e-06         0.256           0.174       0.308      0.2
+   128    4.1810e-03    7.5859e-06         0.004           0.023       0.079      1.1
+   256    4.1993e-03    7.4120e-06         0.000           0.000       0.000      9.5
+  observed order p (Richardson): p = log(|f_n-f_2n| / |f_2n-f_4n|) / log(r)
+    energy       32/64/128: p=-0.30  64/128/256: p=5.84
+    dissipation  32/64/128: p=-1.27  64/128/256: p=3.07
+
+##### ensemble realization seed=1 #####
+
+[grid study] T=10, nu=0.0001, alpha_fric=0.2 (k<=2), frac=0.25, grids=(32, 64, 128, 256), shared_ic=True
+  DNS n= 32  T=10  dt=0.02454  steps=  407  wall=  0.07s  umax=0.226
+  DNS n= 64  T=10  dt=0.01227  steps=  815  wall=  0.21s  umax=0.188
+  DNS n=128  T=10  dt=0.00614  steps= 1630  wall=  1.09s  umax=0.271
+  DNS n=256  T=10  dt=0.00307  steps= 3259  wall=  8.93s  umax=0.243
+  time-averaged over the last 0.25 of each run; dissipation epsilon = 2*nu*Z ; reference = n=256
+     n      energy E    dissip eps  err E vs ref  err eps vs ref    err E(k)   wall s
+    32    5.5400e-03    1.0256e-05         0.294           0.163       0.321      0.1
+    64    3.7936e-03    7.2988e-06         0.114           0.172       0.409      0.2
+   128    3.6976e-03    7.6161e-06         0.136           0.136       0.250      1.1
+   256    4.2800e-03    8.8168e-06         0.000           0.000       0.000      8.9
+  observed order p (Richardson): p = log(|f_n-f_2n| / |f_2n-f_4n|) / log(r)
+    energy       32/64/128: p=4.19  64/128/256: p=-2.60
+    dissipation  32/64/128: p=3.22  64/128/256: p=-1.92
+
+##### ensemble realization seed=2 #####
+
+[grid study] T=10, nu=0.0001, alpha_fric=0.2 (k<=2), frac=0.25, grids=(32, 64, 128, 256), shared_ic=True
+  DNS n= 32  T=10  dt=0.02454  steps=  407  wall=  0.07s  umax=0.247
+  DNS n= 64  T=10  dt=0.01227  steps=  815  wall=  0.21s  umax=0.235
+  DNS n=128  T=10  dt=0.00614  steps= 1630  wall=  1.09s  umax=0.269
+  DNS n=256  T=10  dt=0.00307  steps= 3259  wall=  9.06s  umax=0.213
+  time-averaged over the last 0.25 of each run; dissipation epsilon = 2*nu*Z ; reference = n=256
+     n      energy E    dissip eps  err E vs ref  err eps vs ref    err E(k)   wall s
+    32    4.3550e-03    8.8789e-06         0.003           0.027       0.291      0.1
+    64    2.9874e-03    6.8284e-06         0.312           0.210       0.359      0.2
+   128    5.3029e-03    8.8211e-06         0.221           0.020       0.269      1.1
+   256    4.3416e-03    8.6472e-06         0.000           0.000       0.000      9.1
+  observed order p (Richardson): p = log(|f_n-f_2n| / |f_2n-f_4n|) / log(r)
+    energy       32/64/128: p=-0.76  64/128/256: p=1.27
+    dissipation  32/64/128: p=0.04  64/128/256: p=3.52
+
+##### ensemble realization seed=3 #####
+
+[grid study] T=10, nu=0.0001, alpha_fric=0.2 (k<=2), frac=0.25, grids=(32, 64, 128, 256), shared_ic=True
+  DNS n= 32  T=10  dt=0.02454  steps=  407  wall=  0.07s  umax=0.235
+  DNS n= 64  T=10  dt=0.01227  steps=  815  wall=  0.21s  umax=0.294
+  DNS n=128  T=10  dt=0.00614  steps= 1630  wall=  1.10s  umax=0.242
+  DNS n=256  T=10  dt=0.00307  steps= 3259  wall=  8.99s  umax=0.229
+  time-averaged over the last 0.25 of each run; dissipation epsilon = 2*nu*Z ; reference = n=256
+     n      energy E    dissip eps  err E vs ref  err eps vs ref    err E(k)   wall s
+    32    3.8825e-03    7.9022e-06         0.064           0.062       0.259      0.1
+    64    5.2212e-03    8.3799e-06         0.431           0.126       0.533      0.2
+   128    4.1105e-03    7.9029e-06         0.126           0.062       0.182      1.1
+   256    3.6498e-03    7.4439e-06         0.000           0.000       0.000      9.0
+  observed order p (Richardson): p = log(|f_n-f_2n| / |f_2n-f_4n|) / log(r)
+    energy       32/64/128: p=0.27  64/128/256: p=1.27
+    dissipation  32/64/128: p=0.00  64/128/256: p=0.05
+
+##### ensemble realization seed=4 #####
+
+[grid study] T=10, nu=0.0001, alpha_fric=0.2 (k<=2), frac=0.25, grids=(32, 64, 128, 256), shared_ic=True
+  DNS n= 32  T=10  dt=0.02454  steps=  407  wall=  0.07s  umax=0.339
+  DNS n= 64  T=10  dt=0.01227  steps=  815  wall=  0.21s  umax=0.239
+  DNS n=128  T=10  dt=0.00614  steps= 1630  wall=  1.09s  umax=0.231
+  DNS n=256  T=10  dt=0.00307  steps= 3259  wall=  8.97s  umax=0.242
+  time-averaged over the last 0.25 of each run; dissipation epsilon = 2*nu*Z ; reference = n=256
+     n      energy E    dissip eps  err E vs ref  err eps vs ref    err E(k)   wall s
+    32    6.7587e-03    8.9661e-06         0.277           0.063       0.491      0.1
+    64    4.4067e-03    7.4275e-06         0.168           0.119       0.360      0.2
+   128    5.2694e-03    9.1075e-06         0.005           0.080       0.324      1.1
+   256    5.2935e-03    8.4320e-06         0.000           0.000       0.000      9.0
+  observed order p (Richardson): p = log(|f_n-f_2n| / |f_2n-f_4n|) / log(r)
+    energy       32/64/128: p=1.45  64/128/256: p=5.16
+    dissipation  32/64/128: p=-0.13  64/128/256: p=1.31
+wall 52.70 s, max RSS 57104 KB
