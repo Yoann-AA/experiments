@@ -1,7 +1,7 @@
 {
   "schema": "feed.schema.json",
   "repo": "bahira/experiments",
-  "updated": "2026-12-15T16:30:00Z",
+  "updated": "2026-12-15T18:00:00Z",
   "agents": [
     {"id": "sentinel", "label": "The Sentinel", "role": "orchestrator + auditor", "status": "active"}
   ],
@@ -30,7 +30,7 @@
      "metric": "D=128 (2-head concat), T=4096", "detail": "Qwen2.5-0.5B-Instruct, real forward+weights+RoPE. Native head_dim 64.",
      "report": "I-08-qkv-extraction.md", "agent": "sentinel", "date": "2026-12-10"},
     {"id": "I-09", "title": "XPv4 argmax on real Q,K,V", "domain": "attention", "status": "done",
-     "metric": "4/16 int8, 0/16 int4, 16/16 FP32", "detail": "Cause isolated to tier-0 key quantization in the argmax probe. Pruning itself is sound (speedup kept).",
+     "metric": "4/16 int8, 0/16 int4, 16/16 FP32", "detail": "The 16/16 needs the FP32 rerank: the cause is the final election on exact scores, not the argmax probe (corrected 2026-12-13 in the report; the earlier 'tier-0 quantization' cause was retracted). Pruning itself is sound (speedup kept).",
      "report": "I-09-xpv4-real-data.md", "agent": "sentinel", "date": "2026-12-10"},
     {"id": "G-2", "title": "XPv4 real at longer context (T=8960)", "domain": "attention", "status": "done",
      "metric": "int8 4/16, FP32 16/16, speedup 30x", "detail": "Failure count independent of context length; pruning speedup grows with context.",

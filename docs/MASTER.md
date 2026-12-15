@@ -18,7 +18,7 @@ _agent `sentinel` · 2026-12-10 · report `I-08-qkv-extraction.md`_
 
 ### ✅ I-09 · XPv4 argmax on real Q,K,V
 **metric:** `4/16 int8, 0/16 int4, 16/16 FP32`
-Cause isolated to tier-0 key quantization in the argmax probe. Pruning itself is sound (speedup kept).
+The 16/16 needs the FP32 rerank: the cause is the final election on exact scores, not the argmax probe (corrected 2026-12-13 in the report; the earlier 'tier-0 quantization' cause was retracted). Pruning itself is sound (speedup kept).
 _agent `sentinel` · 2026-12-10 · report `I-09-xpv4-real-data.md`_
 
 ## compression  (7)
