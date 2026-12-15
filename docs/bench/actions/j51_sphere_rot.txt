@@ -1,12 +1,14 @@
-# j51_sphere_rot on ubuntu-latest, 2026-12-15T07:20:58Z, run 1
-ERP 64x32, band-limited field (l<=6), 512 panoramas, hidden 128
-key: Procrustes A->B on 384 train, held-out cosine = 0.9282
- yaw deg  shift  raw cos(G,Gtrue)  aligned cos  aligned drift
-    5.62      1            0.3365       0.9692         0.2483
-   22.50      4            0.0643       0.7857         0.6539
-   45.00      8           -0.0080       0.7288         0.7308
-   90.00     16            0.0060       0.7536         0.7016
-
-(if the key is geometric, the aligned operator should match the B-generator far
- better than the raw A-generator does: aligned cos -> 1, drift -> 0)
-wall 5.65 s, max RSS 110312 KB
+# j51_sphere_rot on ubuntu-latest, 2026-12-15T12:34:48Z, run 1
+Traceback (most recent call last):
+  File "/home/runner/work/experiments/experiments/science/j51_sphere_rot.py", line 87, in <module>
+    PANS = np.array([panorama() for _ in range(NPAN)])
+                     ^^^^^^^^^^
+  File "/home/runner/work/experiments/experiments/science/j51_sphere_rot.py", line 58, in panorama
+    f += c * sph_harm(l, m, th, ph)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/experiments/experiments/science/j51_sphere_rot.py", line 39, in sph_harm
+    from scipy.special import sph_harm_y
+ModuleNotFoundError: No module named 'scipy'
+Command exited with non-zero status 1
+wall 0.08 s, max RSS 40448 KB
+FAILED with exit 1
