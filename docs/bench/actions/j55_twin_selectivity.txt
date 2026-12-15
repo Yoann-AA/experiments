@@ -1,0 +1,12 @@
+# j55_twin_selectivity on ubuntu-latest, 2026-12-15T13:45:18Z, run 1
+c0 set to 15.032 + 1 = 16.032 (keeps <Qoff,K> + c0 > 0 for all 1048576 keys)
+N=1048576 D=64  brute: lambda* = 2.691472056149  argmax t = 1037742  (263.0 ms)
+iter 0: lambda 0.00000000 -> 1.60629853  blocks opened 1266  t* = 386655
+iter 1: lambda 1.60629853 -> 2.29472118  blocks opened 2700  t* = 104961
+iter 2: lambda 2.29472118 -> 2.69147206  blocks opened 3973  t* = 1037742
+iter 3: lambda 2.69147206 -> 2.69147206  blocks opened 5186  t* = 1037742
+lambda pruned = 2.691472056149  vs brute 2.691472056149  diff 0.00e+00
+blocks opened total = 5186 of 16384 possible (31.65 %)
+time pruned 82.4 ms vs 263.0 ms for ONE full pass (4 iteration(s)) -> speedup x12.8
+RESULT: PASS
+wall 2.03 s, max RSS 866380 KB
