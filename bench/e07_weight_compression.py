@@ -38,12 +38,12 @@ with safe_open(CKPT, framework="pt") as f:
         if t.dtype in (torch.bfloat16, torch.float16):
             if t.dtype == torch.float16 and os.environ.get("FORCE_BF16"):
                 from xeno_py.bf16 import f32_to_bf16   # XENO is a bf16 codec: round first
-                raw = f32_to_bf16(np.ascontiguousarray(t.float().numpy()))
+                raw = f32_to_bf16(np.ascontiguousarray(t.float().numpy())).reshape(-1)
             else:
                 raw = t.contiguous().view(torch.int16).reshape(-1).numpy().view(np.uint16)
         elif t.dtype == torch.float32:
             from xeno_py.bf16 import f32_to_bf16
-            raw = f32_to_bf16(np.ascontiguousarray(t.numpy()))
+            raw = f32_to_bf16(np.ascontiguousarray(t.numpy())).reshape(-1)
         else:
             continue
         nbytes = raw.nbytes

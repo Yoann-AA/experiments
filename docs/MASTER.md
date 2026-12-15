@@ -35,7 +35,7 @@ _agent `sentinel` · 2026-12-10 · report `G2-G4-fair-thread-stats.md`_
 
 ### ✅ I-02 · XENO BF16 vs zstd/lzma on Qwen2.5-0.5B
 **metric:** `ratio 0.6664 (bit-exact)`
-169 tensors, 987.9 MB. zstd-19 0.7714, lzma-9 0.7078. XENO ~76-107x faster.
+169 tensors, 987.9 MB. zstd-19 0.7714, lzma-9 0.7078. XENO ~76-107x faster. opt-125m (M-50, M50-opt125m.md): bf16 payload XENO 0.6673 vs zstd 0.7736 vs lzma 0.7109 (the bf16 ratios generalize across models); raw fp16 payload XENO 1.0007 vs zstd 0.9189 -- the codec is bf16-specific.
 _agent `sentinel` · 2026-12-10 · report `I-02-safetensors-result.md`_
 
 ### ✅ I-03 · E=0 / degenerate buckets
