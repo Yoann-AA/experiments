@@ -100,3 +100,5 @@ Affirmations :
 Un seul seed par dimension, pas d'estimation de variance inter-seeds ; D n'est pas
 isolé de la variance de tirage des projections. L'amélioration est cohérente avec
 l'hypothèse de la limite de rang, sans la prouver.
+
+Reproductibilite CI (2026-12-15, run 49541376192, ench.yml avec J51_D=256) : cos alignes 0.9887 / 0.9040 / 0.8820 / 0.8747 et held-out 0.9647 - identiques au run local ci-dessus (script deterministe a graines fixes), preuve dans docs/bench/actions/j51_sphere_rot.txt.
