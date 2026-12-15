@@ -12,7 +12,7 @@ import zstandard as zstd
 from safetensors import safe_open
 
 import sys
-sys.path.insert(0, r"C:\Users\Yuri\Documents\xeno-repos\xenocodec")
+sys.path.insert(0, os.environ.get("XENO_PATH", r"C:\Users\Yuri\Documents\xeno-repos\xenocodec"))
 import xeno_py
 
 CKPT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
