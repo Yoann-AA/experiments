@@ -1,0 +1,65 @@
+# e08_ratio_invariance (N-01 extension) local Windows, C:\Python310\python.exe, 2026-12-15
+gaussian N(0,1)                    0.52 MB  xeno 0.6622  zstd-19 0.7774  roundtrip exact
+gaussian N(0,1) fp16 raw           0.52 MB  xeno 1.0005  zstd-19 0.9196  roundtrip exact
+gaussian N(0,1) fp16->bf16         0.52 MB  xeno 0.6622  zstd-19 0.7686  roundtrip exact
+uniform [-1,1]                     0.52 MB  xeno 0.6291  zstd-19 0.7721  roundtrip exact
+uniform [-1,1] fp16 raw            0.52 MB  xeno 1.0005  zstd-19 0.8980  roundtrip exact
+uniform [-1,1] fp16->bf16          0.52 MB  xeno 0.6292  zstd-19 0.7498  roundtrip exact
+lowrank r=8 + noise                0.52 MB  xeno 0.6670  zstd-19 0.7790  roundtrip exact
+lowrank r=8 + noise fp16 raw       0.52 MB  xeno 1.0005  zstd-19 0.9235  roundtrip exact
+lowrank r=8 + noise fp16->bf16     0.52 MB  xeno 0.6670  zstd-19 0.7828  roundtrip exact
+int8-quantized gauss               0.52 MB  xeno 0.6560  zstd-19 0.5351  roundtrip exact
+int8-quantized gauss fp16 raw      0.52 MB  xeno 1.0005  zstd-19 0.5377  roundtrip exact
+int8-quantized gauss fp16->bf16     0.52 MB  xeno 0.6560  zstd-19 0.5351  roundtrip exact
+one-hot tokens                     0.52 MB  xeno 0.5103  zstd-19 0.0138  roundtrip exact
+one-hot tokens fp16 raw            0.52 MB  xeno 0.5103  zstd-19 0.0134  roundtrip exact
+one-hot tokens fp16->bf16          0.52 MB  xeno 0.5103  zstd-19 0.0138  roundtrip exact
+constant 0.5                       0.52 MB  xeno 0.5031  zstd-19 0.0001  roundtrip exact
+constant 0.5 fp16 raw              0.52 MB  xeno 0.5031  zstd-19 0.0001  roundtrip exact
+constant 0.5 fp16->bf16            0.52 MB  xeno 0.5031  zstd-19 0.0001  roundtrip exact
+tiny noise 1e-3                    0.52 MB  xeno 0.6625  zstd-19 0.7761  roundtrip exact
+tiny noise 1e-3 fp16 raw           0.52 MB  xeno 1.0005  zstd-19 0.9179  roundtrip exact
+tiny noise 1e-3 fp16->bf16         0.52 MB  xeno 0.6624  zstd-19 0.7705  roundtrip exact
+resnet18 act conv1                 6.42 MB  xeno 0.6858  zstd-19 0.6913  roundtrip exact
+resnet18 act layer1                1.61 MB  xeno 0.6580  zstd-19 0.5806  roundtrip exact
+resnet18 act layer3                0.40 MB  xeno 0.6822  zstd-19 0.4271  roundtrip exact
+resnet18 act conv1 fp16 raw        6.42 MB  xeno 0.9643  zstd-19 0.8106  roundtrip exact
+resnet18 act conv1 fp16->bf16      6.42 MB  xeno 0.6849  zstd-19 0.6637  roundtrip exact
+resnet18 w conv1.weight            0.02 MB  xeno 1.2991  zstd-19 0.8286  roundtrip exact
+resnet18 w ALL (21)               23.36 MB  xeno 0.6725  zstd-19 0.7660  roundtrip exact
+
+source                         dtype             MB    xeno    zstd
+gaussian N(0,1)                bf16<-f32      0.52 MB  0.6622  0.7774
+gaussian N(0,1) fp16 raw       fp16 raw       0.52 MB  1.0005  0.9196
+gaussian N(0,1) fp16->bf16     fp16->bf16     0.52 MB  0.6622  0.7686
+uniform [-1,1]                 bf16<-f32      0.52 MB  0.6291  0.7721
+uniform [-1,1] fp16 raw        fp16 raw       0.52 MB  1.0005  0.8980
+uniform [-1,1] fp16->bf16      fp16->bf16     0.52 MB  0.6292  0.7498
+lowrank r=8 + noise            bf16<-f32      0.52 MB  0.6670  0.7790
+lowrank r=8 + noise fp16 raw   fp16 raw       0.52 MB  1.0005  0.9235
+lowrank r=8 + noise fp16->bf16 fp16->bf16     0.52 MB  0.6670  0.7828
+int8-quantized gauss           bf16<-f32      0.52 MB  0.6560  0.5351
+int8-quantized gauss fp16 raw  fp16 raw       0.52 MB  1.0005  0.5377
+int8-quantized gauss fp16->bf16 fp16->bf16     0.52 MB  0.6560  0.5351
+one-hot tokens                 bf16<-f32      0.52 MB  0.5103  0.0138
+one-hot tokens fp16 raw        fp16 raw       0.52 MB  0.5103  0.0134
+one-hot tokens fp16->bf16      fp16->bf16     0.52 MB  0.5103  0.0138
+constant 0.5                   bf16<-f32      0.52 MB  0.5031  0.0001
+constant 0.5 fp16 raw          fp16 raw       0.52 MB  0.5031  0.0001
+constant 0.5 fp16->bf16        fp16->bf16     0.52 MB  0.5031  0.0001
+tiny noise 1e-3                bf16<-f32      0.52 MB  0.6625  0.7761
+tiny noise 1e-3 fp16 raw       fp16 raw       0.52 MB  1.0005  0.9179
+tiny noise 1e-3 fp16->bf16     fp16->bf16     0.52 MB  0.6624  0.7705
+resnet18 act conv1             bf16<-f32      6.42 MB  0.6858  0.6913
+resnet18 act layer1            bf16<-f32      1.61 MB  0.6580  0.5806
+resnet18 act layer3            bf16<-f32      0.40 MB  0.6822  0.4271
+resnet18 act conv1 fp16 raw    fp16 raw       6.42 MB  0.9643  0.8106
+resnet18 act conv1 fp16->bf16  fp16->bf16     6.42 MB  0.6849  0.6637
+resnet18 w conv1.weight        bf16<-f32      0.02 MB  1.2991  0.8286
+resnet18 w ALL (21)            bf16<-f32     23.36 MB  0.6725  0.7660
+
+xeno ratio over 28 sources: min 0.5031 max 1.2991 mean 0.7230
+  bf16<-f32  n=12 min 0.5031 max 1.2991 mean 0.6906
+  fp16 raw   n= 8 min 0.5031 max 1.0005 mean 0.8725
+  fp16->bf16 n= 8 min 0.5031 max 0.6849 mean 0.6219
+wall 276.13 s

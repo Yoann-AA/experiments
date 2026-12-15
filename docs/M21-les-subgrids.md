@@ -172,3 +172,21 @@ Non vérifié :
 - Estimation (dérivée, pas mesurée) : avec eps ~ 7e-6 et nu = 1e-4, l'échelle de
   Kolmogorov k_eta = (eps/nu^3)^(1/4) ~ 51 ; n=32 (kmax ~ 11) et n=64 (kmax ~ 21) sont donc
   très sous-résolus, ce qui explique la taille des erreurs mais pas leur non-monotonie.
+
+## Extension (N-03, 2026-12-15) : ensemble de 5 réalisations (Actions)
+
+`--grid-seeds 0,1,2,3,4` (nouvelle option, défaut inchangé ; `seed` alimente déjà
+`initial_vorticity` et le forçage). Stdout réel : `docs/bench/actions/j31_les_turbulence.txt`
+(5 tables de 4 grilles, run Actions). Agrégats calculés depuis ce stdout :
+
+| n | err E moyenne (5 seeds) | err eps moyenne |
+|---|---|---|
+| 32 | 0.1378 +- 0.1369 | 0.0814 +- 0.0511 |
+| 64 | **0.2562 +- 0.1242** | **0.1602 +- 0.0377** |
+| 128 | 0.0984 +- 0.0933 | 0.0642 +- 0.0476 |
+
+Lecture : même moyennée sur 5 réalisations, l'erreur n'est **pas monotone** (n=64 pire que
+n=32 et n=128) et l'écart-type entre réalisations dépasse les écarts entre grilles. La
+non-convergence n'est donc pas un artefact d'une réalisation isolée : elle tient avec 5
+graines. Les ordres de Richardson individuels restent erratiques (-0.30 à +5.84 selon la
+graine). Limite : la référence n=256 n'est elle-même pas convergée.

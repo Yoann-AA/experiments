@@ -1,6 +1,7 @@
 # E8 - Le ratio XENO bf16 ~2/3 est-il une propriete du format ou des poids de LLM ?
 
 **Date:** 2026-12-15 · **Script:** `bench/e08_ratio_invariance.py` · **Actions:** run `49524679821` · **Preuve:** `docs/bench/actions/e08_ratio_invariance.txt`
+**N-01 (dtypes + vision complet) :** run local Windows 2026-12-15 · **Preuve :** `docs/bench/actions/e08_ratio_invariance_n01.txt`
 
 ## Question
 
@@ -44,3 +45,84 @@ Agregat : 11 sources, XENO min 0.5031 max 1.2991 mean 0.6922 ; wall 10.67 s.
 11 sources, 0.02-6.4 MB chacune, un seul dtype (bf16), un seul modele vision. Les
 activations varient a la 4e decimale entre local et CI (image aleatoire non seedee) ; les
 ratios synthetiques et le poids conv1 sont identiques au bit.
+
+## N-01 - extension : fp16 natif, fp32->bf16 explicite, tous les poids resnet18
+
+Le script garde les 11 sources ci-dessus et ajoute, pour les memes tableaux :
+
+- **bf16 <- f32** : l'arrondi direct f32 -> bf16 deja utilise (`f32_to_bf16`), rendu
+  explicite dans la colonne dtype ;
+- **fp16 brut** : le meme tableau converti en float16, ses bits passes tels quels au codec
+  uint16 (`compress_bf16`), roundtrip bit-exact exige - protocole (a) de
+  `M50-opt125m.md`, hors du format de conception ;
+- **fp16 -> bf16** : ce payload fp16 arrondi en bf16 (fp16 -> f32 -> bf16, 3 bits de
+  mantisse perdus), le format natif du codec - protocole (b) de `M50-opt125m.md` ;
+- **resnet18 w ALL** : les 21 tenseurs de poids >= 4096 elements agreges en
+  somme compresse / somme brut, au lieu du seul conv1.
+
+Chaque cellule = XENO / zstd-19 (plus petit = mieux). Stdout complet :
+`docs/bench/actions/e08_ratio_invariance_n01.txt`.
+
+| source | bf16 <- f32 | fp16 brut | fp16 -> bf16 |
+|---|---:|---:|---:|
+| gaussien N(0,1) | 0.6622 / 0.7774 | 1.0005 / 0.9196 | 0.6622 / 0.7686 |
+| uniforme [-1,1] | 0.6291 / 0.7721 | 1.0005 / 0.8980 | 0.6292 / 0.7498 |
+| lowrank r=8 + bruit | 0.6670 / 0.7790 | 1.0005 / 0.9235 | 0.6670 / 0.7828 |
+| int8-quantifie | 0.6560 / 0.5351 | 1.0005 / 0.5377 | 0.6560 / 0.5351 |
+| one-hot | 0.5103 / 0.0138 | 0.5103 / 0.0134 | 0.5103 / 0.0138 |
+| constant | 0.5031 / 0.0001 | 0.5031 / 0.0001 | 0.5031 / 0.0001 |
+| bruit fin 1e-3 | 0.6625 / 0.7761 | 1.0005 / 0.9179 | 0.6624 / 0.7705 |
+| resnet18 act conv1 | 0.6858 / 0.6913 | 0.9643 / 0.8106 | 0.6849 / 0.6637 |
+| resnet18 w conv1.weight | 1.2991 / 0.8286 | - | - |
+| resnet18 w ALL (21 tenseurs, 23.36 MB) | 0.6725 / 0.7660 | - | - |
+
+Agregats stdout :
+
+```
+xeno ratio over 28 sources: min 0.5031 max 1.2991 mean 0.7230
+  bf16<-f32  n=12 min 0.5031 max 1.2991 mean 0.6906
+  fp16 raw   n= 8 min 0.5031 max 1.0005 mean 0.8725
+  fp16->bf16 n= 8 min 0.5031 max 0.6849 mean 0.6219
+wall 276.13 s
+```
+
+## Lecture N-01
+
+- **TRUE (mesure) - le ~2/3 est une propriete du payload bf16, pas du dtype source :**
+  sur les 8 sources communes, fp16 -> bf16 redonne le ratio de f32 -> bf16 a 0.0009 pres
+  (gaussien 0.6622 = 0.6622, lowrank 0.6670 = 0.6670, int8 0.6560 = 0.6560, one-hot et
+  constant identiques, uniforme 0.6292 vs 0.6291, bruit fin 0.6624 vs 0.6625, activation
+  conv1 0.6849 vs 0.6858). Sur les sources denses a haute entropie, bf16 <- f32 donne
+  0.6291-0.6858 et fp16 -> bf16 0.6292-0.6849 : la plage LLM 0.6651-0.6673 y est.
+- **TRUE - l'inflation 1.2991 n'est pas une propriete des poids vision :** les 21
+  tenseurs resnet18 agreges (23.36 MB) donnent XENO 0.6725 vs zstd 0.7660, a ~0.005 de
+  la plage LLM. Le 1.2991 de conv1 seul (0.02 MB) est l'en-tete par bloc qui depasse le
+  brut sur un petit tenseur, pas un echec du codec sur les poids resnet18.
+- **FALSE - « XENO compresse le fp16 » :** en fp16 brut, XENO reste a 1.0005 sur les 5
+  sources synthetiques denses (0.9643 sur l'activation conv1), alors que zstd compresse
+  ce meme payload (0.5377-0.9235 selon la source, 0.8106 sur conv1) : XENO ne compresse
+  pas. Meme constat que M50-opt125m (a) (XENO 1.0007, zstd 0.9189). Seules les sources
+  structurees tombent au plancher du codec (0.5103 one-hot, 0.5031 constant), et zstd
+  les ecrase (0.0138, 0.0001).
+- **FALSE - « le ~2/3 est partout » :** le plancher 0.5031 et l'inflation 1.2991 restent
+  visibles. La moyenne toutes dtypes confondus (0.7230) n'est pas une constante : elle
+  melange bf16 <- f32 (0.6906), fp16 -> bf16 (0.6219) et fp16 brut (0.8725), sur des
+  ensembles de sources differents.
+
+**Le ~0.66 tient-il par dtype ?** Pour un payload bf16 dense, oui : 20 sources bf16 (12
+f32->bf16 + 8 fp16->bf16), plage 0.629-0.686, la plage LLM incluse (le plancher
+structure 0.5031-0.5103 reste a part). Pour le fp16 brut, non : dense 0.964-1.0005
+(aucune compression), structure au plancher.
+
+## Limites (N-01)
+
+- fp16 brut est hors du format de conception : ce test mesure seulement que le codec
+  bf16 ne compresse pas du fp16.
+- La conversion fp16 -> bf16 passe par f32 (double arrondi) : elle peut differer d'une
+  conversion directe dans de rares cas.
+- Un seul modele vision, une seule image aleatoire non seedee : les lignes d'activation
+  varient a la 3e-4e decimale entre runs (conv1 fp16 brut 0.9651 / 0.9644 / 0.9643 sur
+  trois runs locaux) ; les lignes synthetiques, les poids et les agregats sont
+  identiques au bit.
+- Run local Windows (wall 276.13 s, zstd-19 domine), pas la CI ; seuil de 4096 elements
+  conserve (tenseurs plus petits exclus).
