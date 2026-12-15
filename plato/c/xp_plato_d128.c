@@ -26,6 +26,10 @@
 #define N_CHUNKS (N_TOK / CHUNK)
 #define N_ANCH (4 * D)
 
+/* Runtime sizes: the synthetic default is N_TOK; KVQFILE overrides them with
+   the token count of a real q/k/v export (same layout as xpv4/make_bin.py). */
+static uint32_t n_tok = N_TOK, n_pages = N_PAGES, n_chunks = N_CHUNKS;
+
 static uint64_t rng = 0x243F6A8885A308D3ULL;
 static uint64_t xs(void) {
     uint64_t z = (rng += 0x9E3779B97F4A7C15ULL);
@@ -100,15 +104,35 @@ int main(void) {
     if (getenv("SIGMA")) sigma = atof(getenv("SIGMA"));
     if (getenv("ANOISE")) anchor_noise = atof(getenv("ANOISE"));
 
-    K = malloc((size_t)N_TOK * D * sizeof(float));
-    V = malloc((size_t)N_TOK * D * sizeof(float));
-    pages = malloc((size_t)N_PAGES * sizeof(Block));
-    chunks = malloc((size_t)N_CHUNKS * sizeof(Block));
+    K = malloc((size_t)n_tok * D * sizeof(float));
+    V = malloc((size_t)n_tok * D * sizeof(float));
+    pages = malloc((size_t)n_pages * sizeof(Block));
+    chunks = malloc((size_t)n_chunks * sizeof(Block));
     if (!K || !V || !pages || !chunks) { fprintf(stderr, "OOM\n"); return 1; }
 
+    /* real q/k/v: KVQFILE = k[T,D] v[T,D] q[T,D] float32 LE; T replaces N_TOK.
+       The receiver transform and its anchors stay simulated (they need a ground truth). */
+    const char *kvqfile = getenv("KVQFILE");
+    static float Qreal[D];
+    if (kvqfile) {
+        FILE *f = fopen(kvqfile, "rb");
+        if (!f) { fprintf(stderr, "cannot open %s\n", kvqfile); return 1; }
+        fseek(f, 0, SEEK_END);
+        long sz = ftell(f);
+        fseek(f, 0, SEEK_SET);
+        if (sz <= 0 || sz % (3L * D * 4L) != 0) { fprintf(stderr, "bad KVQ size %ld for D=%d\n", sz, D); return 1; }
+        uint32_t T = (uint32_t)(sz / (3L * D * 4L));
+        if (T % PAGE || T % CHUNK || T > N_TOK) { fprintf(stderr, "bad T=%u\n", T); return 1; }
+        n_tok = T; n_pages = T / PAGE; n_chunks = T / CHUNK;
+        if (fread(K, sizeof(float), (size_t)n_tok * D, f) != (size_t)n_tok * D ||
+            fread(V, sizeof(float), (size_t)n_tok * D, f) != (size_t)n_tok * D ||
+            fread(Qreal, sizeof(float), D, f) != D) { fprintf(stderr, "short read\n"); return 1; }
+        fclose(f);
+    }
+
     double tb = now_ms();
-    /* donor memories: page-clustered keys, random values */
-    for (uint32_t p = 0; p < N_PAGES; p++) {
+    /* donor memories: page-clustered keys, random values (synthetic default only) */
+    if (!kvqfile) for (uint32_t p = 0; p < n_pages; p++) {
         float proto[D];
         for (int d = 0; d < D; d++) proto[d] = nrand();
         for (uint32_t i = 0; i < PAGE; i++) {
@@ -158,13 +182,14 @@ int main(void) {
     double orth_err = 0;
     for (int i = 0; i < D; i++) for (int j = 0; j < D; j++) { double s = 0; for (int k = 0; k < D; k++) s += Rf[k * D + i] * Rf[k * D + j]; orth_err += fabs(s - (i == j ? 1.0 : 0.0)); }
 
-    for (uint32_t g = 0; g < N_CHUNKS; g++) build_block(&chunks[g], g * CHUNK, CHUNK);
-    for (uint32_t p = 0; p < N_PAGES; p++) build_block(&pages[p], p * PAGE, PAGE);
+    for (uint32_t g = 0; g < n_chunks; g++) build_block(&chunks[g], g * CHUNK, CHUNK);
+    for (uint32_t p = 0; p < n_pages; p++) build_block(&pages[p], p * PAGE, PAGE);
     double dtb = now_ms() - tb;
 
     /* receiver query q_B, adjoint identity and retrieval */
     double qB[D];
-    for (int d = 0; d < D; d++) qB[d] = (double)nrand();
+    if (kvqfile) { for (int d = 0; d < D; d++) qB[d] = (double)Qreal[d]; }
+    else for (int d = 0; d < D; d++) qB[d] = (double)nrand();
     double qA_true[D], qA_fit[D];
     { double t[D]; mvt(Rt, qB, t); for (int d = 0; d < D; d++) qA_true[d] = s_true * t[d]; }
     { double t[D]; mvt(Rf, qB, t); for (int d = 0; d < D; d++) qA_fit[d] = s_fit * t[d]; }
@@ -184,13 +209,13 @@ int main(void) {
     float qf[D], qt[D];
     for (int d = 0; d < D; d++) { qf[d] = (float)qA_fit[d]; qt[d] = (float)qA_true[d]; }
     uint32_t nb_f = 0, nb_t = 0; float mb_f = -1e30f, mb_t = -1e30f;
-    for (uint32_t t = 0; t < N_TOK; t++) { const float *k = K + (size_t)t * D; float sf = 0, st = 0; for (int d = 0; d < D; d++) { sf += qf[d] * k[d]; st += qt[d] * k[d]; } if (sf > mb_f) { mb_f = sf; nb_f = t; } if (st > mb_t) { mb_t = st; nb_t = t; } }
+    for (uint32_t t = 0; t < n_tok; t++) { const float *k = K + (size_t)t * D; float sf = 0, st = 0; for (int d = 0; d < D; d++) { sf += qf[d] * k[d]; st += qt[d] * k[d]; } if (sf > mb_f) { mb_f = sf; nb_f = t; } if (st > mb_t) { mb_t = st; nb_t = t; } }
 
     /* XPv4 exact nearest with qA_fit, check it equals brute nb_f */
     memcpy(Qg, qf, sizeof(Qg)); Qn = sqrtf(dot128(Qg, Qg));
     long viol = 0;
-    for (uint32_t p = 0; p < N_PAGES; p++) { float ub = block_ub(&pages[p]); for (uint32_t i = 0; i < PAGE; i++) if (exact_score(p * PAGE + i) > ub + 1e-3f) viol++; }
-    for (uint32_t g = 0; g < N_CHUNKS; g++) { float ub = block_ub(&chunks[g]); for (uint32_t i = 0; i < CHUNK; i++) if (exact_score(g * CHUNK + i) > ub + 1e-3f) viol++; }
+    for (uint32_t p = 0; p < n_pages; p++) { float ub = block_ub(&pages[p]); for (uint32_t i = 0; i < PAGE; i++) if (exact_score(p * PAGE + i) > ub + 1e-3f) viol++; }
+    for (uint32_t g = 0; g < n_chunks; g++) { float ub = block_ub(&chunks[g]); for (uint32_t i = 0; i < CHUNK; i++) if (exact_score(g * CHUNK + i) > ub + 1e-3f) viol++; }
 
     /* value transfer: v_B = s R v_A ; compare to true */
     uint32_t tv = nb_t; const float *va = V + (size_t)tv * D;
@@ -205,7 +230,7 @@ int main(void) {
 
     double calign = 0, m1 = 0, m2 = 0; for (int d = 0; d < D; d++) { calign += qA_fit[d] * qA_true[d]; m1 += qA_fit[d] * qA_fit[d]; m2 += qA_true[d] * qA_true[d]; } calign /= sqrt(m1 * m2);
 
-    printf("D=%d N=%u anchors=%d sigma=%.3f anoise=%.3f\n", D, N_TOK, N_ANCH, sigma, anchor_noise);
+    printf("D=%d N=%u anchors=%d sigma=%.3f anoise=%.3f real_kvq=%s\n", D, n_tok, N_ANCH, sigma, anchor_noise, kvqfile ? "yes" : "no");
     printf("Build+index: %.1f ms\n", dtb);
     printf("Procrustes fit: s=%.5f (true %.5f) | orth_err=%.3e | adjoint_id_err=%.3e\n", s_fit, s_true, orth_err, id_err);
     printf("Query alignment cos(s R^T qB, s R_true^T qB)=%.6f | control (no adjoint) cos=%.5f\n", calign, cctrl);
