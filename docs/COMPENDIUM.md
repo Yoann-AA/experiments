@@ -1,6 +1,6 @@
 # Compendium - bahira/experiments
 
-> Genere le 2026-12-15 10:54 UTC par `tools/build_compendium.py` depuis `docs/feed.json`
+> Genere le 2026-12-15 11:45 UTC par `tools/build_compendium.py` depuis `docs/feed.json`
 > (source de verite). Chaque entree du catalogue renvoie a son rapport de
 > preuve dans `docs/`. Le detail du roadmap est dans `docs/MUST-HAVES.md`.
 
@@ -21,14 +21,14 @@ vient d'un run, d'un fichier lu ou d'une derivation exacte, et pointe vers son r
 
 ## 3. Ou on en est
 
-- **86 experiences** dans le feed, 10 domaines, check_feed vert.
+- **87 experiences** dans le feed, 10 domaines, check_feed vert.
 - Roadmap MUST-HAVES **TOP 10 / TOP 25 / TOP 50 : tous clos** (2026-12-15).
 - Issues GitHub : **aucune ouverte** (#1 et #16 fermees).
 - Le seul item de suivi local restant est `I-01` (compte OpenReview) : action humaine.
 
 | domaine | experiences |
 |---|---:|
-| compression | 9 |
+| compression | 10 |
 | attention | 13 |
 | plato | 7 |
 | lid | 3 |
@@ -41,7 +41,7 @@ vient d'un run, d'un fichier lu ou d'une derivation exacte, et pointe vers son r
 
 ## 4. Catalogue des experiences (par domaine)
 
-### compression (9)
+### compression (10)
 
 - **I-02** - XENO BF16 vs zstd/lzma on Qwen2.5-0.5B. *ratio 0.6664 (bit-exact)*. 
   169 tensors, 987.9 MB. zstd-19 0.7714, lzma-9 0.7078. XENO ~76-107x faster. opt-125m (M-50, M50-opt125m.md): bf16 payload XENO 0.6673 vs zstd 0.7736 vs lzma 0.7109 (the bf16 ratios generalize across models); raw fp16 payload XENO 1.0007 vs zstd 0.9189 -- the codec is bf16-specific.
@@ -55,6 +55,9 @@ vient d'un run, d'un fichier lu ou d'une derivation exacte, et pointe vers son r
 - **M-23** - XENO vs ZipNN on LFM3-1.7B (Llama-3 substituted). *XENO 0.6651 vs lzma 0.7043, ZipNN 0.7125, zstd-19 0.7720 (raw 3457.2 MB)*. 
   Same checkpoint, same tensor selection. XENO roundtrip bit-exact, 566.7 MB/s vs 274.2 MB/s for ZipNN (official wheel 0.1.1, zstd+bg4, no delta). XENO ratio stable across models: 0.6664 (Qwen2.5-0.5B), 0.6673 (opt-125m bf16), 0.6651 (LFM3-1.7B). Llama-3 substituted: HF access denied without the Meta license.
   Preuve : `docs/LFM3-xeno-vs-zipnn.md` (2026-12-15).
+- **E8** - Is the XENO bf16 ratio ~2/3 a property of the format or of LLM weights?. *bf16 payloads dense 0.629-0.686 (LLM range 0.6651-0.6673); raw fp16 dense 0.964-1.0005; structured 0.5031-0.5103; small high-entropy 1.2991; resnet18 all 21 weights 0.6725*. 
+  Same codec rules as e07 on non-LLM sources. bf16 (f32-rounded) and fp16->bf16 agree to 0.0009 on all 8 shared sources: gaussian 0.6622, lowrank 0.6670, tiny noise 0.6624-0.6625, resnet18 activations 0.658-0.686, and all 21 resnet18 weight tensors aggregated 0.6725 (23.36 MB, zstd 0.7660) - the 1.2991 conv1 inflation is a small-tensor header effect. The ~2/3 invariance is a property of the bf16 payload (shared-exponent redundancy), not of trained weights. Raw fp16 (out-of-design format, bits through the uint16 codec): XENO 1.0005 on dense synthetic sources vs zstd 0.54-0.92 - XENO does not compress fp16, consistent with M50 opt-125m 1.0007. NOT universal: structured data hits the 0.5031 floor (zstd 0.0138 on one-hot). 28 rows, 3 dtypes, 0.02-23.36 MB. N-09 analytic model (xeno_cross.h read): ratio = P*(0.5 + H/16 + 0.0031 + 1.5*P_exc), H = exponent-code entropy; predicts all 11 original sources within 0.0011 (H 2.54 gaussian, 2.01 uniform, 0 constant; padding P=1.741 explains 1.2991; format bound 0.751) - the 2/3 is now derived, not only observed.
+  Preuve : `docs/E8-ratio-invariance.md` (2026-12-15).
 - **I-06** - L3 vs DRAM honest measurement. *compressed paths ALU-bound*. 
   XENO decompress flat ~0.4 GB/s while raw falls 5.81->2.99 GB/s (L3->DRAM). '1.05-1.27x' NOT confirmed on this CPU.
   Preuve : `docs/I-06-l3-vs-dram-result.md` (2026-12-10).
@@ -125,7 +128,7 @@ vient d'un run, d'un fichier lu ou d'une derivation exacte, et pointe vers son r
   Transfer is highest in the earliest layers, decays mid-depth.
   Preuve : `docs/P6-perlayer.md` (2026-12-10).
 - **J-51** - Spherical rotation consistency of Plato's Key. *aligned cos 0.97/0.79/0.73/0.75 vs raw 0.34/0.06/0.01/0.01 (yaw 5.6-90 deg)*. 
-  Synthetic band-limited spherical field (l<=6) on a 64x32 ERP panorama, two independent random-projection embedding families at D=128, Procrustes key on 384 train panoramas (held-out cos 0.928). Exact yaw = ERP column shift; the shift operator is estimated per family by least squares. Raw operators of the two families are nearly orthogonal (cos <= 0.34), but transported through the key they agree at 0.73-0.97: the key is rotation-consistent on spherical data. The drift grows with the yaw angle (rank-128 projection limit), not from a geometry break.
+  Synthetic band-limited spherical field (l<=6) on a 64x32 ERP panorama, two independent random-projection embedding families at D=128, Procrustes key on 384 train panoramas (held-out cos 0.928). Exact yaw = ERP column shift; the shift operator is estimated per family by least squares. Raw operators of the two families are nearly orthogonal (cos <= 0.34), but transported through the key they agree at 0.73-0.97: the key is rotation-consistent on spherical data. The drift grows with the yaw angle (rank-128 projection limit), not from a geometry break. At D=256 (J51_D env): aligned cos 0.8747-0.9887 (vs 0.7536-0.9692), held-out 0.9647 - consistent with the rank-limit explanation (one seed, projections differ between runs).
   Preuve : `docs/J51-sphere-rot.md` (2026-12-15).
 - **M-06** - Plato's Key on real hidden states at D != 128. *held-out cos 0.9973-0.9976 at D=64/128/256*. 
   Qwen2.5-0.5B layer 12, 2048 real tokens, 3 split seeds, PCA fit on train: cos > 0.99 at every D (median 0.9975 at 64/128, 0.9974 at 256; 0.9968 at 896 reference), s median 0.9442. Criterion met.
@@ -296,7 +299,7 @@ vient d'un run, d'un fichier lu ou d'une derivation exacte, et pointe vers son r
   128 entries (8 shapes x 16 rotations), 10 eigenvalues, 5% noise: O(2) averaging cancels the coefficients (amplitude 0.00000 vs true 0.06488); the canonical gauge recovers a2 = 0.04696 but not a3/b3. Pass criterion E_unc > 2*E_g and E_g < 0.25 fails (0/20); rotation check 1.2387% (<2%).
   Preuve : `docs/J-36-result.md` (2026-12-11).
 - **M-20** - Heston MC bias: real or single-seed noise?. *400 steps, 4 seeds: +0.06 SE (not 1.77); 100 steps: +4.0 SE discretization bias*. 
-  Closed-form reference is stable to 9 decimals over 3 quadrature refinements (8.637773). At 400 steps the registry's +1.77 SE is one seed's fluctuation: 4 other seeds average +0.000168 +- 0.002883 (+0.06 SE, signs mixed). At 100 steps there IS a systematic bias +0.0077 +- 0.0019 (+4.0 SE, all seeds positive), consistent with O(dt) Euler discretization; it extrapolates to +0.0019 at 400 steps, compatible with the measured +0.0002.
+  Closed-form reference is stable to 9 decimals over 3 quadrature refinements (8.637773). At 400 steps the registry's +1.77 SE is one seed's fluctuation: 4 other seeds average +0.000168 +- 0.002883 (+0.06 SE, signs mixed). At 100 steps there IS a systematic bias +0.0077 +- 0.0019 (+4.0 SE, all seeds positive), consistent with O(dt) Euler discretization; it extrapolates to +0.0019 at 400 steps, compatible with the measured +0.0002. At 1600 steps (Actions) 4 seeds average -0.0168 +- 0.0077 (-2.2 SE, carried by 2 of 4 seeds): the positive bias is gone but a negative one is not established - seed dispersion (0.0077) is the same size as the bias.
   Preuve : `docs/M20-heston-bias.md` (2026-12-15).
 - **M-21** - J-31 LES: 3 subgrids vs DNS reference per resolution. *err vs n=256: E 5.1/25.6/0.4 %, eps 9.2/17.4/2.3 % (n=32/64/128); no monotone convergence*. 
   2D pseudo-spectral NS, T=10, shared IC, nu=1e-4, alpha_fric=0.2 (k<=2). Errors measured against the finest run (n=256), itself not a converged DNS. Non-monotone: n=64 is worse than n=32 (energy err 25.6% vs 5.1%, seed 0); the Richardson order changes sign between seeds (energy -0.30/+5.84 seed 0, +4.19/-2.60 seed 1). The earlier 3-grid negative result is reproduced (p=-5.83 energy, -3.40 dissipation). One realization per grid: chaotic trajectory divergence dominates the comparison.
@@ -320,7 +323,7 @@ vient d'un run, d'un fichier lu ou d'une derivation exacte, et pointe vers son r
   Extended SCM W=Z+Nw, Y=W^2+X+Ny, 8 seeds x 2,000,000: R1/R2/R3/R3c match analytics (gaps <= 0.005); R3 = R2 in the mean by the law of total expectation, while the conditional counterfactual R3c adds 0.4*z_obs. There is no 'rung 4' in Pearl's ladder.
   Preuve : `docs/M38-j21-rung4.md` (2026-12-14).
 - **M-40** - Kepler orbit closure vs semimajor axis and eccentricity. *closure 2.29e-13 at a=1,e=0.3; 1.4e-1 at e=0.99*. 
-  RK4, 10,000 steps: relative closure is scale-invariant in a (1/10/100) but degrades with e (2e-13 at 0.3, 2e-11 at 0.6, 1e-6 at 0.9, 1.4e-1 at 0.99, where dE = 5.3). It is a pericentre time-resolution defect, partially recovered at 100,000 steps (4.4e-3).
+  RK4, 10,000 steps: relative closure is scale-invariant in a (1/10/100) but degrades with e (2e-13 at 0.3, 2e-11 at 0.6, 1e-6 at 0.9, 1.4e-1 at 0.99, where dE = 5.3). It is a pericentre time-resolution defect, partially recovered at 100,000 steps (4.4e-3). Adaptive Fehlberg RK4(5) (--adaptive, default off): at e=0.99 closure 1.15e-07 with 1046 steps (~6300 force evals vs 40000, ~6x fewer); tolerance-dependent (rtol 1e-10 gives 1.16e-6). At e=0.3 the 10000-step fixed run is more accurate (2.3e-13 vs 4.0e-11) - adaptivity is not uniformly better.
   Preuve : `docs/M40-j23-orbits.md` (2026-12-14).
 - **M-46** - J-36: three gauges compared. *E canon2 0.6947 vs canon 0.8545 vs orbit 1.3166 (spec)*. 
   The canonical gauge leaves a 3-fold sign ambiguity (spread 0.0971 = 2|(a3,b3)|); completing it (canon2) lowers the mean audio error in 3 families out of 4 (spec -18.7%, 3fold -19.9%, wide -23.5%) but not 2fold. O(2) averaging is the worst gauge (1.3166). canon2 is still incomplete when a2=b2=0.
@@ -352,6 +355,9 @@ vient d'un run, d'un fichier lu ou d'une derivation exacte, et pointe vers son r
 | M-21 | J-31 LES : 3 sous-grilles vs reference fine | pas de convergence monotone (n=64 pire que n=32, ordre Richardson change de signe entre graines) ; resultat negatif honnete, la reference n=256 n'est pas un DNS converge | `eb6fa88` | `docs/M21-les-subgrids.md` |
 | M-23 / #16 | XENO vs ZipNN sur LFM3-1.7B (Llama-3 substitue, licence HF) | XENO 0.6651 vs lzma 0.7043, ZipNN 0.7125, zstd 0.7720 (3457.2 MB) ; bit-exact ; 566.7 vs 274.2 MB/s ; ratio stable sur 3 modeles (0.6664/0.6673/0.6651) | `b4b119b` | `docs/LFM3-xeno-vs-zipnn.md` |
 | Prompt bench | Persona SENTINEL-APEX : v1.2 mesuree meilleure | v1.2 moyenne 10.67 defauts verifies (n=3) vs 9.00 meilleure variante v1.1 et 7.33 base ; chaque clause seule 9.3-10.7 -> gain de formulation, pas d'une clause ; v1.2 installee dans AGENTS.md | `3ff4136` | `docs/bench/prompt-bench/PROMPT-BENCH-REAL2.md` |
+| E8 / N-09 | Ratio XENO bf16 ~2/3 : mesure puis derivation | dense/high-entropy 0.629-0.686 (3 LLM 0.6651-0.6673) ; fp16 brut non compresse (1.0005) ; modele analytique ratio = P*(0.5 + H/16 + 0.0031 + 1.5p), predit les 11 sources a 0.0011 pres, plancher 0.50311, inflation via padding P=1.741 | `5bd3cda` | `docs/E8-ratio-invariance.md` |
+| N-06 | M-02 sur un second jeu de donnees | K=16 ECHOUE 0/16 (rang int8 du vrai max 750-896) ; K=2048+ redonne 16/16 : l'exactitude de M-02 etait propre au premier jeu, le mode d'echec est maintenant observe | `cf15ae6` | `docs/M02-int8-probe.md` |
+| N-10 | RK4(5) adaptatif au pericentre (j23) | e=0.99 : fermeture 1.15e-07 vs 1.42e-01 fixe a ~6x moins d'evaluations ; depend de la tolerance ; pas uniformement meilleur (e=0.3 le fixe gagne) ; defaut inchange | `fbaac00` | `docs/M40-j23-orbits.md` |
 
 ## 7. Limites et risques residuels
 

@@ -41,6 +41,15 @@ SESSION = [
     ("Prompt bench", "Persona SENTINEL-APEX : v1.2 mesuree meilleure",
      "v1.2 moyenne 10.67 defauts verifies (n=3) vs 9.00 meilleure variante v1.1 et 7.33 base ; chaque clause seule 9.3-10.7 -> gain de formulation, pas d'une clause ; v1.2 installee dans AGENTS.md",
      "3ff4136", "bench/prompt-bench/PROMPT-BENCH-REAL2.md"),
+    ("E8 / N-09", "Ratio XENO bf16 ~2/3 : mesure puis derivation",
+     "dense/high-entropy 0.629-0.686 (3 LLM 0.6651-0.6673) ; fp16 brut non compresse (1.0005) ; modele analytique ratio = P*(0.5 + H/16 + 0.0031 + 1.5p), predit les 11 sources a 0.0011 pres, plancher 0.50311, inflation via padding P=1.741",
+     "5bd3cda", "E8-ratio-invariance.md"),
+    ("N-06", "M-02 sur un second jeu de donnees",
+     "K=16 ECHOUE 0/16 (rang int8 du vrai max 750-896) ; K=2048+ redonne 16/16 : l'exactitude de M-02 etait propre au premier jeu, le mode d'echec est maintenant observe",
+     "cf15ae6", "M02-int8-probe.md"),
+    ("N-10", "RK4(5) adaptatif au pericentre (j23)",
+     "e=0.99 : fermeture 1.15e-07 vs 1.42e-01 fixe a ~6x moins d'evaluations ; depend de la tolerance ; pas uniformement meilleur (e=0.3 le fixe gagne) ; defaut inchange",
+     "fbaac00", "M40-j23-orbits.md"),
 ]
 
 LIMITS = [
