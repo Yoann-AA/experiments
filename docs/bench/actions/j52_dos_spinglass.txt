@@ -1,0 +1,20 @@
+# j52_dos_spinglass on ubuntu-latest, 2026-12-15T13:18:11Z, run 1
+n=30 qubits, 138 distinct energies, enumeration 29.5 s
+Emin = -75.0000   Omega_GS = 1   S_residual = 0.000000
+ beta            lnZ          F        <E>         S        Cv F<=Emin  S>=0
+ 0.00      20.794415        nan   0.000000 20.794415  0.000000    True  True
+ 0.25      26.211473 -104.845891 -43.930028 15.228966 10.148390    True  True
+ 0.50      40.700413 -81.400827 -66.548777  7.426025  9.411789    True  True
+ 1.00      76.259127 -76.259127 -73.256667  3.002460  3.797865    True  True
+ 2.00     150.406415 -75.203208 -74.583556  1.239303  1.826653    True  True
+ 4.00     300.054804 -75.013701 -74.945316  0.273541  0.871898    True  True
+ 8.00     600.001006 -75.000126 -74.998994  0.009057  0.064395    True  True
+Z(DOS) = 2.051849208054e+130   Z(direct) = 2.051849208054e+130   rel diff = 6.00e-16
+ground states found by enumeration: 1 (Omega_GS = 1)
+beta= 0.0: |m| max = 0.000000   sum m^2 = 0.000000
+beta= 1.0: |m| max = 0.627924   sum m^2 = 6.255514
+beta= 4.0: |m| max = 0.964675   sum m^2 = 27.748370  max_i |m_i - s_gs,i| = 7.07e-02
+beta= 8.0: |m| max = 0.999330   sum m^2 = 29.957093  max_i |m_i - s_gs,i| = 1.34e-03
+Cv peak 12.161591 at beta* = 0.338
+RESULT: PASS
+wall 123.29 s, max RSS 396520 KB
