@@ -58,6 +58,7 @@ Ground rule: **no unmeasured numbers**. A result is only "done" when a run prove
 | LES grid convergence | non-monotone over 5 seeds (n=64 worse than n=32) | FALSE - no convergence observed |
 | MPPI seeds / Heston seeds | 12 seeds: spread ~0.7 vs K effect 0.2; Heston 1600 steps: -2.2 SE, 2 seeds of 4 | K and the +1.77 SE were noise |
 | Persona prompt bench | v1.2 = **10.33 [9-11]** verified defects at n=6 (base 7.33) | best measured prompt; no clause ranking |
+| Twin selectivity (J-55) | pruned Dinkelbach on 1M bilinear ratios: lambda = brute at **0 ulp**, 4 iters, 31.7% blocks, **x10.6** | TRUE - first real pruning speedup; oscillates without a positive denominator |
 
 ## Benchmarks on Actions
 
