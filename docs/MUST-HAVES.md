@@ -118,3 +118,9 @@ Fait, avec le chiffre mesuré (détails dans `docs/` du dépôt) :
 - **M-08** : borne duale J-03 - 0 faux negatif sur 108 runs, 82.6 % de blocs ouverts vs 93.7 % (balle) a delta=1e-2, pas uniformement plus serree, pas de gain de vitesse (`J03-dual-bound.md`).
 - **M-09** : dashboard complet - 34 entrees feed ajoutees (48 -> 84 experiences), check_feed vert, aucun rapport de mesure orphelin (`M09-feed-completeness.md`).
 - **M-23** : XENO vs ZipNN sur LFM3-1.7B (Llama-3 substitue, licence HF) - XENO 0.6651 meilleur des 4 codecs (lzma 0.7043, ZipNN 0.7125, zstd 0.7720), bit-exact, 2x plus rapide que ZipNN (`LFM3-xeno-vs-zipnn.md`).
+- **M-20** : biais Heston - a 400 pas le +1.77 SE du registre est le bruit d'une graine (+0.06 SE sur 4 autres graines, signes melanges) ; a 100 pas un biais de discretisation systematique existe (+4.0 SE, +0.0077), coherent avec O(dt) (`M20-heston-bias.md`).
+- **M-41** : J-27 guides TP53 reels - Z exact, 21/2497 feuilles, BVH 28x plus lent que la brute (`J27-real-guides.md`).
+- **M-42** : J-28 acoustique heterogene - le bruit fait chuter l'elagage 51.8 % -> 26.1 %, suppression 4.9x -> 14.9x, 0 mismatch oracle /20 (`J28-hetero.md`).
+- **M-43** : J-29 stations Parkfield reelles - exact a 3.6e-14 km, residu 0.00, ecart demix 6.28 km, elagage degrade a 41.41 % (`J29-real-stations.md`).
+- **M-44** : J-32 ensemble NMR PDB 1D3Z - noyau 0.077 A contre R1 0.089, 66 % d'elagage (`J32-real-pdb.md`).
+- **M-45** : J-34 graphes reels - precision top-8 0.52 -> 0.00/0.16, ratio N_eff toujours 367/19 (`J34-real-graphs.md`).
