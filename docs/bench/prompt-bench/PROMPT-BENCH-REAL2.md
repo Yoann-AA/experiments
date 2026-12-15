@@ -55,15 +55,17 @@ these are the first runs on a truly identical input.
 | V5 (+ internal consistency) | 8, 8, 5 | 7.00 | 5-8 |
 | V6 (all combined) | 10, 9, 8 | 9.00 | 8-10 |
 | **v1.2 (user's revision, 2026-12-15)** | **11, 10, 11** | **10.67** | **10-11** |
+| **v1.2, n=6 (N-08, +3 runs 2026-12-15)** | 11, 10, 11, 10, 11, 9 | **10.33** | **9-11** |
 
 The v1.2 prompt adds, over v1.1: a proof hierarchy (stdout > file read > derivation), a
 MAX 1 PASS self-falsification, and a subagent contract (atomic payload, no inherited
 assumptions, escalate conflicts with both evidence blocks). Its range does not overlap
-the base prompt's. Caveat: v1.2 was written by the user after seeing the earlier
+the base prompt's (n=3 or n=6). Caveat: v1.2 was written by the user after seeing the earlier
 results, so it is a selected prompt, and its clauses were never ablated one by one -
 part of its gain may come from any of them, or from the selection itself. The
 duplicate-pair and "best KRR" rows counted by some v1.2 runs are policy-dependent, as
-for every variant (see residual risk below).
+for every variant (see residual risk below). The n=6 extension confirms the spread: 9
+to 11 per run, the lowest run (9) counting none of the 3 policy items.
 
 ### v1.2 clause ablation (2026-12-15, 9 runs, same frozen input)
 
