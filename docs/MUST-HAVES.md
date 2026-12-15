@@ -119,6 +119,7 @@ Fait, avec le chiffre mesuré (détails dans `docs/` du dépôt) :
 - **M-09** : dashboard complet - 34 entrees feed ajoutees (48 -> 84 experiences), check_feed vert, aucun rapport de mesure orphelin (`M09-feed-completeness.md`).
 - **M-23** : XENO vs ZipNN sur LFM3-1.7B (Llama-3 substitue, licence HF) - XENO 0.6651 meilleur des 4 codecs (lzma 0.7043, ZipNN 0.7125, zstd 0.7720), bit-exact, 2x plus rapide que ZipNN (`LFM3-xeno-vs-zipnn.md`).
 - **M-20** : biais Heston - a 400 pas le +1.77 SE du registre est le bruit d'une graine (+0.06 SE sur 4 autres graines, signes melanges) ; a 100 pas un biais de discretisation systematique existe (+4.0 SE, +0.0077), coherent avec O(dt) (`M20-heston-bias.md`).
+- **M-21** : J-31 LES 3 sous-grilles vs reference fine - pas de convergence monotone (n=64 pire que n=32 a graine 0, ordre Richardson change de signe entre graines) ; resultat negatif honnete, la reference n=256 n'est pas un DNS converge (`M21-les-subgrids.md`).
 - **M-41** : J-27 guides TP53 reels - Z exact, 21/2497 feuilles, BVH 28x plus lent que la brute (`J27-real-guides.md`).
 - **M-42** : J-28 acoustique heterogene - le bruit fait chuter l'elagage 51.8 % -> 26.1 %, suppression 4.9x -> 14.9x, 0 mismatch oracle /20 (`J28-hetero.md`).
 - **M-43** : J-29 stations Parkfield reelles - exact a 3.6e-14 km, residu 0.00, ecart demix 6.28 km, elagage degrade a 41.41 % (`J29-real-stations.md`).
