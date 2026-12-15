@@ -23,3 +23,5 @@
 - **TRUE (mesure)** : le speedup est reel (x10.6 contre 4 passes completes), contrairement aux experiences M-08/N-05 ou la borne coutait plus qu'elle ne rapportait : ici l'argmax interne est lineaire et la borne est amortie par les iterations.
 - **TRUE (mesure, negatif)** : sans l'hypothese de positivite du denominateur (c0=1 avec Qoff d'echelle 0.5 traversant zero), Dinkelbach ne converge pas - cycle de periode 2 entre 4.3856 et -0.5034, RESULT FAIL. L'hypothese n'est pas cosmetique.
 - **Limite** : 1 instance (1M cles, 256 clusters), un seul couple (Qon, Qoff) ; le taux d'ouverture depend de la structure en clusters.
+
+**Preuve CI** (run 49554420308, docs/bench/actions/j55_twin_selectivity.txt) : lambda = 2.691472056149 identique au local (0 ulp), 4 iterations, 5186/16384 blocs, x12.8 sur le runner (x10.6 local) - le gain est reel sur les deux machines, seul son montant varie.

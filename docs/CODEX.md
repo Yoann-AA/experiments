@@ -1,6 +1,6 @@
 # CODEX - bahira/experiments
 
-> Genere le 2026-12-15 13:36 UTC par `tools/build_codex.py` (sources : `docs/feed.json`,
+> Genere le 2026-12-15 19:38 UTC par `tools/build_codex.py` (sources : `docs/feed.json`,
 > `docs/CONSOLIDATION-39-PAPERS.md`, `docs/bench/prompt-bench/PROMPT-BENCH-REAL2.md`,
 > `docs/MUST-HAVES.md`). Pret a coller : chaque section est autonome.
 
@@ -35,7 +35,7 @@ vient d'un run, d'un fichier lu ou d'une derivation exacte, et pointe vers son r
 
 ## 3. Etat
 
-- 91 experiences au feed, 10 domaines, check_feed vert.
+- 92 experiences au feed, 10 domaines, check_feed vert.
 - Roadmap MUST-HAVES TOP 10 / TOP 25 / TOP 50 : clos (2026-12-15), plus une vague 2 de 10 suites.
 - Issues GitHub : aucune ouverte. Consolidation des 39 papers : faite.
 - Seul item de suivi local restant : `I-01` (compte OpenReview) - action humaine.
@@ -243,7 +243,7 @@ vient d'un run, d'un fichier lu ou d'une derivation exacte, et pointe vers son r
   Ball is rotation-invariant (1.78e-15) and AABB is not (0.3367). At a 1e-9 absolute tolerance, a tight bound at 1e9 distance exceeds the true distance in 35/300 (AABB), 45/300 (ball) and 60/300 (dual), max excess 2.38e-07 (relative ~2.4e-16 = floating-point rounding); with a relative 1e-12 tolerance all nine families give 0.
   Preuve : `docs/M48-j04-adversarial.md`.
 
-### ml (37)
+### ml (38)
 
 - **J-18** - Zero-Epoch Local Kernel Ridge Regression - *best KRR 0.091 (gamma=0.1) vs MLP 0.0093*
   Swept k, lambda, gamma: the calibrated gamma was the failure mode (0.091 at gamma=0.1 vs 2.27 at the median-NN gamma). Even at its best, local KRR is ~10x worse than a trained MLP on this smooth 4D target -- the zero-epoch claim is not supported.
@@ -317,6 +317,9 @@ vient d'un run, d'un fichier lu ou d'une derivation exacte, et pointe vers son r
 - **M-20** - Heston MC bias: real or single-seed noise? - *400 steps, 4 seeds: +0.06 SE (not 1.77); 100 steps: +4.0 SE discretization bias*
   Closed-form reference is stable to 9 decimals over 3 quadrature refinements (8.637773). At 400 steps the registry's +1.77 SE is one seed's fluctuation: 4 other seeds average +0.000168 +- 0.002883 (+0.06 SE, signs mixed). At 100 steps there IS a systematic bias +0.0077 +- 0.0019 (+4.0 SE, all seeds positive), consistent with O(dt) Euler discretization; it extrapolates to +0.0019 at 400 steps, compatible with the measured +0.0002. At 1600 steps (Actions) 4 seeds average -0.0168 +- 0.0077 (-2.2 SE, carried by 2 of 4 seeds): the positive bias is gone but a negative one is not established - seed dispersion (0.0077) is the same size as the bias.
   Preuve : `docs/M20-heston-bias.md`.
+- **J-55** - TWIN-SELECTIVITY: exact max of a bilinear ratio, Dinkelbach + pruning - *lambda = 2.691472056149 = brute force (0 ulp); 4 iterations; 31.7% blocks opened; x10.6 vs full passes*
+  N=1M keys in 256 clusters, D=64: max_t <Qon,Kt>/(<Qoff,Kt>+c0) with c0 = -min off + 1 keeping the denominator positive. The inner argmax is linear in Kt, so the corpus box+ball block bounds prune it exactly at every Dinkelbach iteration. Pruned result equals the brute-force ratio to 0.00e+00. Honest negative kept: with c0=1 (denominator crossing zero) Dinkelbach does not converge - a measured 2-cycle between 4.3856 and -0.5034 - so the positivity hypothesis is not cosmetic. First experiment where pruning yields a real speedup (M-08/N-05 were slower).
+  Preuve : `docs/J55-twin-selectivity.md`.
 - **J-54** - HOLOGRAPHIC-CRYPT: exact MAP decoding + calibrated soft-LLR at finite length - *exact MAP == syndrome decoder within noise (2000 trials); posteriors calibrated on non-tied words; 29% block error at the Shannon limit (n=20)*
   Random binary [20,10] code (dmin 4) over a BSC, every codeword enumerated: ML exact, posterior per bit exact, LLR exact soft output. Block error at p=0.02/0.05/0.08/0.10/0.11/0.12/0.15: 0.0065/0.0475/0.156/0.208/0.293/0.326/0.4805, equal to the syndrome decoder within noise. Shannon limit for R=0.5 is p*=0.111, yet at p=0.11 the block error is already 29% - the finite-length gap at n=20 with dmin=4. Calibration: 6 of 7 |LLR| bins match the predicted 1/(1+e^|LLR|) within sampling noise; the residual excess is a distance-tie artifact (19% of words), not a posterior error - non-tied words calibrate 0.399 vs 0.403.
   Preuve : `docs/J54-ml-decoding.md`.
@@ -527,6 +530,7 @@ gh workflow run plato.yml -f D=256
 - `docs/J52-sharp-p.md`
 - `docs/J53-koopman.md`
 - `docs/J54-ml-decoding.md`
+- `docs/J55-twin-selectivity.md`
 - `docs/LFM3-xeno-vs-zipnn.md`
 - `docs/M02-int8-exact.md`
 - `docs/M02-int8-probe.md`
