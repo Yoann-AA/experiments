@@ -1,10 +1,10 @@
-# r3_heston on ubuntu-latest, 2026-12-13T13:45:23Z
+# r3_heston on ubuntu-latest, 2026-12-15T11:09:37Z, run 1
 === validation xi->0 : closed form vs Black-Scholes(sigma=sqrt(theta)) ===
 heston(xi~0)=8.916030  BS(sigma=sqrt(theta))=8.916037  |diff|=7.23e-06
 
 === Heston réel : forme fermée vs Monte Carlo ===
 closed form = 8.637773
-Monte Carlo = 8.669772 +/- 0.018126 (1 SE)  |  +1.77 SE d'écart
+Monte Carlo = 8.657108 +/- 0.018112 (1 SE)  |  +1.07 SE d'écart
 BS(sigma=sqrt(theta)) = 8.916037  (pour situer, pas le même modèle)
 
 VERDICT: consistent (<3 SE)
@@ -15,4 +15,12 @@ steps=   50: MC=8.600720 +/- 0.018040  (-2.05 SE vs forme fermée)
 steps=  100: MC=8.604585 +/- 0.018011  (-1.84 SE vs forme fermée)
 steps=  400: MC=8.623903 +/- 0.018055  (-0.77 SE vs forme fermée)
 steps= 1600: MC=8.608633 +/- 0.018052  (-1.61 SE vs forme fermée)
-wall 37.70 s, max RSS 71080 KB
+
+=== sweep : biais vs bruit (n=400000, steps=1600) ===
+référence raffinée (U=2000, n=4e6) = 8.637773083  (cf par défaut = 8.637773083)
+seed= 2: MC=8.607967 +/- 0.018086  (-1.65 SE vs référence)
+seed= 3: MC=8.634713 +/- 0.018057  (-0.17 SE vs référence)
+seed= 4: MC=8.607458 +/- 0.018056  (-1.68 SE vs référence)
+seed= 5: MC=8.633733 +/- 0.018059  (-0.22 SE vs référence)
+moyenne 4 graines = 8.620968  biais = -0.016805  SE(biais) = 0.007656  (-2.20 SE)
+wall 173.96 s, max RSS 760380 KB
