@@ -1,9 +1,16 @@
 name: xpv4
 
-# Compile and run the XPv4-D128 C harness on the real T=4096 QKV data.
-# Trigger from the UI or: gh workflow run xpv4.yml
+# Compile and run the XPv4-D128 C harness on the real QKV data at several
+# context lengths T (hits/speedup vs T curve). T <= 4096 comes from the T=4096
+# npz, larger T from the T=9201 npz (PAGE_SZ=256 multiples).
+# Trigger: gh workflow run xpv4.yml -f Ts="2048 4096 8192 8960"
 on:
   workflow_dispatch:
+    inputs:
+      Ts:
+        description: "space-separated context lengths (multiples of 256, <= 9201)"
+        required: false
+        default: "4096 8960"
 
 permissions:
   contents: write
@@ -11,39 +18,36 @@ permissions:
 jobs:
   xpv4:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Install gcc
         run: |
           sudo apt-get update
           sudo apt-get install -y gcc
-      - name: Regenerate the QKV .bin from the npz
-        working-directory: xpv4
-        run: |
-          python3 -c "import numpy" 2>/dev/null || python3 -m pip install numpy
-          python3 make_bin.py
-      - name: Compile
-        working-directory: xpv4
-        run: |
-          gcc -O3 -mavx2 -mfma -fopenmp -DN_TOK=4096 -c xp_d128_gqa.c -o xp_d128_gqa.o
-          gcc -O3 -mavx512f -mavx512bw -mavx512vnni -c xp512_d128.c -o xp512_d128.o
-          gcc -fopenmp xp_d128_gqa.o xp512_d128.o -o xp_d128_gqa -lm
-      - name: Run
+      - name: Compile and run per T
         working-directory: xpv4
         run: |
           mkdir -p ../docs/bench/actions
-          {
-            echo "# xpv4 on ubuntu-latest, $(date -u +%FT%TZ)"
-            XP_BIN=./i08_qkv_D128_T4096_real.bin ./xp_d128_gqa || echo "FAILED with exit $?"
-          } > ../docs/bench/actions/xpv4.txt 2>&1
-          cat ../docs/bench/actions/xpv4.txt
+          for T in ${{ inputs.Ts }}; do
+            echo "===== T=$T ====="
+            python3 -m pip install -q numpy
+            python3 make_bin.py --T "$T" || { echo "FAILED make_bin T=$T"; continue; }
+            gcc -O3 -mavx2 -mfma -fopenmp -DN_TOK="$T" -c xp_d128_gqa.c -o xp_d128_gqa.o
+            gcc -O3 -mavx512f -mavx512bw -mavx512vnni -c xp512_d128.c -o xp512_d128.o
+            gcc -fopenmp xp_d128_gqa.o xp512_d128.o -o xp_d128_gqa -lm
+            {
+              echo "# xpv4 T=$T on ubuntu-latest, $(date -u +%FT%TZ)"
+              XP_BIN="./i08_qkv_D128_T${T}_real.bin" ./xp_d128_gqa || echo "FAILED with exit $?"
+            } > "../docs/bench/actions/xpv4_T$T.txt" 2>&1
+            tail -n 5 "../docs/bench/actions/xpv4_T$T.txt"
+          done
       - name: Commit the results
-        if: always()                                   # a killed run still publishes what it wrote
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/bench/actions
-          git commit -m "xpv4: Actions results" || { echo "nothing to commit"; exit 0; }
-          git pull --rebase --autostash                  # concurrent runs push at the same time
+          git commit -m "xpv4: Actions results for T=${{ inputs.Ts }}" || { echo "nothing to commit"; exit 0; }
+          git pull --rebase --autostash
           git push

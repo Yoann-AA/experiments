@@ -1,0 +1,28 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "layer": 0,
+  "tokens": 9201,
+  "hidden": 896,
+  "n_heads": 14,
+  "n_kv_heads": 2,
+  "native_head_dim": 64,
+  "D_saved": 128,
+  "vectors_per_pos": 2,
+  "caveat": "native head_dim=64; D=128 obtained by concatenating 2 real adjacent heads (post-RoPE, GQA-repeated)",
+  "shapes": {
+    "q": [
+      9201,
+      256
+    ],
+    "k": [
+      9201,
+      256
+    ],
+    "v": [
+      9201,
+      256
+    ]
+  },
+  "rope_theta": 1000000.0,
+  "dtype": "float32"
+}
