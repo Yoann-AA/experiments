@@ -20,7 +20,14 @@ CKPT = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\Yuri\.cache\huggingface\
 JL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "i04_zipnn_per_tensor.jsonl")
 open(JL, "w", encoding="utf-8").close()
 
-zc = ZipNN(input_format="byte", bytearray_dtype="bfloat16", method="AUTO")
+try:  # 0.5.x (source build): AUTO picks byte grouping + delta for bf16
+    zc = ZipNN(input_format="byte", bytearray_dtype="bfloat16", method="AUTO")
+except TypeError:  # 0.1.1 official wheel (the only bit-exact-verified build): zstd + byte grouping, no delta
+    zc = ZipNN(method="zstd", input_type="byte")
+import zipnn as _z
+_ver = getattr(_z, "__version__", "unknown")
+print(f"zipnn {_ver} config: {type(zc).__name__} method={getattr(zc, 'method', '?')} "
+      f"bg_partitions={getattr(zc, 'bg_partitions', '?')} delta={getattr(zc, 'delta_compressed_type', '?')}")
 raw_tot = comp_tot = 0
 t_comp = 0.0
 n = 0
