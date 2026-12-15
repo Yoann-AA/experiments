@@ -1,6 +1,6 @@
 # CODEX - bahira/experiments
 
-> Genere le 2026-12-15 13:07 UTC par `tools/build_codex.py` (sources : `docs/feed.json`,
+> Genere le 2026-12-15 13:36 UTC par `tools/build_codex.py` (sources : `docs/feed.json`,
 > `docs/CONSOLIDATION-39-PAPERS.md`, `docs/bench/prompt-bench/PROMPT-BENCH-REAL2.md`,
 > `docs/MUST-HAVES.md`). Pret a coller : chaque section est autonome.
 
@@ -35,7 +35,7 @@ vient d'un run, d'un fichier lu ou d'une derivation exacte, et pointe vers son r
 
 ## 3. Etat
 
-- 88 experiences au feed, 10 domaines, check_feed vert.
+- 91 experiences au feed, 10 domaines, check_feed vert.
 - Roadmap MUST-HAVES TOP 10 / TOP 25 / TOP 50 : clos (2026-12-15), plus une vague 2 de 10 suites.
 - Issues GitHub : aucune ouverte. Consolidation des 39 papers : faite.
 - Seul item de suivi local restant : `I-01` (compte OpenReview) - action humaine.
@@ -243,7 +243,7 @@ vient d'un run, d'un fichier lu ou d'une derivation exacte, et pointe vers son r
   Ball is rotation-invariant (1.78e-15) and AABB is not (0.3367). At a 1e-9 absolute tolerance, a tight bound at 1e9 distance exceeds the true distance in 35/300 (AABB), 45/300 (ball) and 60/300 (dual), max excess 2.38e-07 (relative ~2.4e-16 = floating-point rounding); with a relative 1e-12 tolerance all nine families give 0.
   Preuve : `docs/M48-j04-adversarial.md`.
 
-### ml (34)
+### ml (37)
 
 - **J-18** - Zero-Epoch Local Kernel Ridge Regression - *best KRR 0.091 (gamma=0.1) vs MLP 0.0093*
   Swept k, lambda, gamma: the calibrated gamma was the failure mode (0.091 at gamma=0.1 vs 2.27 at the median-NN gamma). Even at its best, local KRR is ~10x worse than a trained MLP on this smooth 4D target -- the zero-epoch claim is not supported.
@@ -317,6 +317,15 @@ vient d'un run, d'un fichier lu ou d'une derivation exacte, et pointe vers son r
 - **M-20** - Heston MC bias: real or single-seed noise? - *400 steps, 4 seeds: +0.06 SE (not 1.77); 100 steps: +4.0 SE discretization bias*
   Closed-form reference is stable to 9 decimals over 3 quadrature refinements (8.637773). At 400 steps the registry's +1.77 SE is one seed's fluctuation: 4 other seeds average +0.000168 +- 0.002883 (+0.06 SE, signs mixed). At 100 steps there IS a systematic bias +0.0077 +- 0.0019 (+4.0 SE, all seeds positive), consistent with O(dt) Euler discretization; it extrapolates to +0.0019 at 400 steps, compatible with the measured +0.0002. At 1600 steps (Actions) 4 seeds average -0.0168 +- 0.0077 (-2.2 SE, carried by 2 of 4 seeds): the positive bias is gone but a negative one is not established - seed dispersion (0.0077) is the same size as the bias.
   Preuve : `docs/M20-heston-bias.md`.
+- **J-54** - HOLOGRAPHIC-CRYPT: exact MAP decoding + calibrated soft-LLR at finite length - *exact MAP == syndrome decoder within noise (2000 trials); posteriors calibrated on non-tied words; 29% block error at the Shannon limit (n=20)*
+  Random binary [20,10] code (dmin 4) over a BSC, every codeword enumerated: ML exact, posterior per bit exact, LLR exact soft output. Block error at p=0.02/0.05/0.08/0.10/0.11/0.12/0.15: 0.0065/0.0475/0.156/0.208/0.293/0.326/0.4805, equal to the syndrome decoder within noise. Shannon limit for R=0.5 is p*=0.111, yet at p=0.11 the block error is already 29% - the finite-length gap at n=20 with dmin=4. Calibration: 6 of 7 |LLR| bins match the predicted 1/(1+e^|LLR|) within sampling noise; the residual excess is a distance-tie artifact (19% of words), not a posterior error - non-tied words calibrate 0.399 vs 0.403.
+  Preuve : `docs/J54-ml-decoding.md`.
+- **J-52** - SHARP-P: exact spin-glass DOS -> all thermodynamics (#P) - *30 qubits (2^30 states) in 29.5 s: Z(DOS) = Z(direct) at 6e-16, Omega_GS exact, S(0) = N ln2, F <= Emin*
+  One complete enumeration gives the exact density of states (discrete couplings -> energies on the 0.25 grid -> lossless histogram), and from it Z(beta), F, <E>, S, Cv, Omega_GS and magnetizations <sigma_i> for ANY beta without re-running. The 2^nA x 2^nB energy matrix is never materialized (row chunks), so 30 qubits fits in a few MB. Verifications at 24q and 30q: Z from the DOS equals Z summed directly over states (4.9e-16 / 6.0e-16), F <= Emin at every beta, S >= 0, S(0) exactly N ln2, m_i -> unique ground-state signs as beta grows (1.3e-3 at beta=8), Cv peak at beta*=0.477 (24q) / 0.338 (30q).
+  Preuve : `docs/J52-sharp-p.md`.
+- **J-53** - LORENZ96-KOOPMAN: EDMD operator, closed-loop without PDE calls - *mean cos 0.9960 over 20 steps vs persistence 0.8499; cost per step 1.0x (no speedup)*
+  Lorenz-96 (n=40, F=8, RK4) -> EDMD on a quadratic dictionary (861 observables, 3000 pairs): closed-loop prediction uses only K @ Psi(x), zero PDE/RHS calls at inference. cos 1.0000/1.0000/1.0000/0.9570 at steps 1/5/10/20 (persistence 0.9990/0.9752/0.8961/0.5878), never worse. Honest negatives: the Koopman step is NOT faster than the PDE here (0.797 vs 0.806 ms, x1.0 - the Lorenz-96 RHS is cheap while the dense 861x861 matvec is not), and the loop diverges past the horizon (chaos). One seed, one horizon.
+  Preuve : `docs/J53-koopman.md`.
 - **M-21** - J-31 LES: 3 subgrids vs DNS reference per resolution - *err vs n=256: E 5.1/25.6/0.4 %, eps 9.2/17.4/2.3 % (n=32/64/128); no monotone convergence*
   2D pseudo-spectral NS, T=10, shared IC, nu=1e-4, alpha_fric=0.2 (k<=2). Errors measured against the finest run (n=256), itself not a converged DNS. Non-monotone: n=64 is worse than n=32 (energy err 25.6% vs 5.1%, seed 0); the Richardson order changes sign between seeds (energy -0.30/+5.84 seed 0, +4.19/-2.60 seed 1). The earlier 3-grid negative result is reproduced (p=-5.83 energy, -3.40 dissipation). One realization per grid: chaotic trajectory divergence dominates the comparison.
   Preuve : `docs/M21-les-subgrids.md`.
@@ -515,6 +524,9 @@ gh workflow run plato.yml -f D=256
 - `docs/J27-real-guides.md`
 - `docs/J32-real-pdb.md`
 - `docs/J51-sphere-rot.md`
+- `docs/J52-sharp-p.md`
+- `docs/J53-koopman.md`
+- `docs/J54-ml-decoding.md`
 - `docs/LFM3-xeno-vs-zipnn.md`
 - `docs/M02-int8-exact.md`
 - `docs/M02-int8-probe.md`

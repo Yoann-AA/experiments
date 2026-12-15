@@ -21,7 +21,7 @@ Cout par pas (moyenne sur 50 x 20 pas) : **PDE 0.806 ms vs Koopman 0.797 ms (x1.
 ## Claims
 
 - **TRUE (mesure)** : la prediction en boucle fermee bat la persistance sur tout l'horizon et garde cos > 0.95 a 20 pas, sans aucun appel PDE.
-- **FALSE** : « le pas Koopman est plus rapide que le PDE » - a n=40 le RHS de Lorenz-96 est bon marche (4 evaluations de 40 dimensions) alors que le produit dense 861x861 coute autant : x1.0, pas de gain.
+- **FALSE** : « le pas Koopman est plus rapide que le PDE » - a n=40 le RHS de Lorenz-96 est bon marche (4 evaluations de 40 dimensions) alors que le produit dense 861x861 coute autant : x1.0, pas de gain. **Nuance CI (run `49552317343`, `docs/bench/actions/j53_koopman_l96.txt`)** : sur le runner, le meme code donne 0.072 ms (Koopman) contre 0.117 ms (PDE), soit **x1.6 plus rapide** - le ratio depend de la machine (cache, AVX), et le cosinus est identique (0.9570 au pas 20, moyenne 0.9960). Le gain n'est donc pas garanti : il est de 1.0x a 1.6x selon le silicium.
 - **FALSE** : « la prediction reste stable hors horizon » - la boucle diverge (overflow observe avant correction de la boucle de timing) : c'est le chaos, pas un bug de fit.
 - **Limite** : un seul seed, un seul horizon, dictionnaire quadratique non normalise ; le cout de fit (15 s) n'est pas compte dans le pas d'inference.
 

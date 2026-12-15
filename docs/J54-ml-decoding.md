@@ -1,6 +1,6 @@
 # J-54 XENO-HOLOGRAPHIC-CRYPT - decodage MAP exact et postérieurs soft-LLR a la limite de Shannon
 
-**Date:** 2026-12-15 · **Script:** `science/j54_ml_decoding.py` · **Run local** (numpy, 2 coeurs).
+**Date:** 2026-12-15 · **Script:** `science/j54_ml_decoding.py` · **Run local** (numpy, 2 coeurs) et **run Actions `49552317343`** (`docs/bench/actions/j54_ml_decoding.txt`, valeurs identiques au local - script deterministe).
 
 ## Methode
 
