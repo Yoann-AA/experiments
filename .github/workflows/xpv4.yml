@@ -11,6 +11,10 @@ on:
         description: "space-separated context lengths (multiples of 256, <= 9201)"
         required: false
         default: "4096 8960"
+      rerank:
+        description: "also build and run the FP32 rerank variant (1 = on, resolves the J-02 16/16-vs-4/16 conflict)"
+        required: false
+        default: "0"
 
 permissions:
   contents: write
@@ -42,6 +46,15 @@ jobs:
             } > "../docs/bench/actions/xpv4_T$T.txt" 2>&1
             tail -n 5 "../docs/bench/actions/xpv4_T$T.txt"
           done
+          if [ "${{ inputs.rerank }}" = "1" ]; then
+            gcc -O3 -mavx2 -mfma -fopenmp -DN_TOK=4096 -DXP_FP32_RERANK -c xp_d128_gqa.c -o xp_rr.o
+            gcc -fopenmp xp_rr.o xp512_d128.o -o xp_rr -lm
+            {
+              echo "# xpv4 T=4096 FP32 rerank on ubuntu-latest, $(date -u +%FT%TZ)"
+              XP_BIN="./i08_qkv_D128_T4096_real.bin" ./xp_rr || echo "FAILED with exit $?"
+            } > "../docs/bench/actions/xpv4_rerank_T4096.txt" 2>&1
+            tail -n 5 "../docs/bench/actions/xpv4_rerank_T4096.txt"
+          fi
       - name: Commit the results
         if: always()
         run: |
