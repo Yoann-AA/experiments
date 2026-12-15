@@ -1,0 +1,46 @@
+name: ratio
+
+# Is the XENO bf16 ratio a constant (~2/3) outside Transformer weights?
+# Runs bench/e08 on GitHub-hosted runners: synthetic bf16 sources, image-model
+# weights and activations, next to the 0.6651-0.6673 measured on 3 LLMs.
+# Trigger: gh workflow run ratio.yml
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ratio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install numpy zstandard
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - name: Clone the XENO codec
+        run: git clone --depth 1 https://github.com/bahira/xenocodec.git
+      - name: Run
+        env:
+          XENO_PATH: ${{ github.workspace }}/xenocodec
+        run: |
+          mkdir -p docs/bench/actions
+          {
+            echo "# e08 bf16 ratio invariance on ubuntu-latest, $(date -u +%FT%TZ)"
+            /usr/bin/time -f "wall %e s, max RSS %M KB" python bench/e08_ratio_invariance.py
+          } > docs/bench/actions/e08_ratio_invariance.txt 2>&1
+          cat docs/bench/actions/e08_ratio_invariance.txt
+      - name: Commit the results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/bench/actions
+          git commit -m "ratio: e08 bf16 ratio invariance" || { echo "nothing to commit"; exit 0; }
+          git pull --rebase --autostash
+          git push
