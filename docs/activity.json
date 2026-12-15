@@ -1,79 +1,75 @@
 {
- "generated_at": "2026-12-14T15:33:47Z",
+ "generated_at": "2026-12-15T09:20:17Z",
  "repo": {
   "stars": 0,
   "forks": 0,
-  "open_issues": 10,
-  "pushed_at": "2026-12-14T14:18:49Z",
+  "open_issues": 2,
+  "pushed_at": "2026-12-15T08:11:12Z",
   "url": "https://github.com/bahira/experiments"
  },
  "commits": [
   {
-   "sha": "c2ad2b4",
-   "msg": "J-22 correction: the pooled-output exact eps is min(eps1,eps2) (tail dominated by the wider Laplace), not max - caught by the prompt-bench round 2",
-   "date": "2026-12-14T14:18:46Z",
+   "sha": "f8e008e",
+   "msg": "prompt-bench: standalone copy-paste file with v1.1, v1 and the optional clauses + the honest benchmark verdict",
+   "date": "2026-12-15T08:11:07Z",
    "author": "bahira"
   },
   {
-   "sha": "7766517",
-   "msg": "Prompt bench round 2 (5 ablations x 2 real tasks): install SENTINEL-APEX v1.1 (+self-falsification); scope the J-22 composition claim",
-   "date": "2026-12-14T14:08:03Z",
+   "sha": "0090022",
+   "msg": "prompt bench repeats complete (15 runs, frozen input): means C 7.33, V3 7.67, V4 7.67, V5 7.00, V6 9.00 - all ranges overlap, no ranking is established",
+   "date": "2026-12-15T07:37:18Z",
    "author": "bahira"
   },
   {
-   "sha": "828453b",
-   "msg": "feed: point J-19 and J-37 to the report that actually holds their T4 numbers",
-   "date": "2026-12-14T13:47:14Z",
+   "sha": "3f5e649",
+   "msg": "feed: I-09 detail matches its corrected report (the cause is the final election on exact scores, not the argmax probe) - found by the prompt-bench repeats",
+   "date": "2026-12-15T07:36:35Z",
    "author": "bahira"
   },
   {
-   "sha": "1f85b58",
-   "msg": "feed: P7 corrected to the measured values (400 images of 2169, cosine 0.62, top-8 98%) - found by the prompt-bench audit",
-   "date": "2026-12-14T13:45:46Z",
+   "sha": "4d5553b",
+   "msg": "tools: e07 shard streaming (checkpoint directory -> one tensor in RAM) + E07_JSONL override; i04 accepts a checkpoint; tensor_stats.py groups per-tensor ratios by tensor kind",
+   "date": "2026-12-15T07:30:29Z",
    "author": "bahira"
   },
   {
-   "sha": "d08678e",
-   "msg": "feed: refresh updated timestamp, cross-reference the R-2/R-3/R-4 duplicate entries (found by the prompt-bench audits)",
-   "date": "2026-12-14T13:40:30Z",
-   "author": "bahira"
-  },
-  {
-   "sha": "22c58cc",
-   "msg": "Prompt bench on real tasks (4 prompts x 3 repo tasks): SENTINEL-APEX only one to find both T2 defects; fix the M-07 TL;DR (ck at T=2048, non-monotone speedup)",
-   "date": "2026-12-14T13:22:30Z",
-   "author": "bahira"
-  },
-  {
-   "sha": "5c928df",
-   "msg": "plato: Actions result for D=1024",
-   "date": "2026-12-14T13:19:29Z",
+   "sha": "0fdf5f5",
+   "msg": "bench: Actions results for j29_hypocenter",
+   "date": "2026-12-15T07:23:54Z",
    "author": "github-actions[bot]"
   },
   {
-   "sha": "da2f191",
-   "msg": "xpv4: Actions results",
-   "date": "2026-12-14T13:18:20Z",
+   "sha": "60c46c1",
+   "msg": "bench: Actions results for j32_protein_loop",
+   "date": "2026-12-15T07:21:10Z",
    "author": "github-actions[bot]"
   },
   {
-   "sha": "ad6957b",
-   "msg": "plato: Actions result for D=1024",
-   "date": "2026-12-14T13:17:14Z",
+   "sha": "2102814",
+   "msg": "bench: Actions results for j27_crispr",
+   "date": "2026-12-15T07:21:06Z",
    "author": "github-actions[bot]"
   },
   {
-   "sha": "7704f85",
-   "msg": "xpv4: Actions results",
-   "date": "2026-12-14T13:16:19Z",
+   "sha": "18c4419",
+   "msg": "bench: Actions results for j51_sphere_rot",
+   "date": "2026-12-15T07:21:04Z",
    "author": "github-actions[bot]"
+  },
+  {
+   "sha": "5d5c18f",
+   "msg": "bench: Actions results for j34_spectral_forensics",
+   "date": "2026-12-15T07:21:02Z",
+   "author": "github-actions[bot]"
+  },
+  {
+   "sha": "21d0a63",
+   "msg": "M-50: XENO on opt-125m - bf16 payload 0.6673 vs zstd 0.7736 (same as Qwen 0.6664: the bf16 ratios generalize), raw fp16 payload 1.0007: the codec is bf16-specific; fix a latent 2D-shape bug in the e07 bf16 paths",
+   "date": "2026-12-15T01:21:35Z",
+   "author": "bahira"
   }
  ],
  "commit_days": [
-  {
-   "day": "2026-12-01",
-   "n": 0
-  },
   {
    "day": "2026-12-02",
    "n": 0
@@ -120,11 +116,15 @@
   },
   {
    "day": "2026-12-13",
-   "n": 25
+   "n": 0
   },
   {
    "day": "2026-12-14",
-   "n": 25
+   "n": 38
+  },
+  {
+   "day": "2026-12-15",
+   "n": 12
   }
  ],
  "runs": [
@@ -132,74 +132,74 @@
    "workflow": "activity",
    "status": "in_progress",
    "conclusion": null,
-   "started": "2026-12-14T15:33:30Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49323194609",
+   "started": "2026-12-15T09:20:07Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49506530121",
    "seconds": null
   },
   {
    "workflow": "ci",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-14T14:18:51Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49307271374",
-   "seconds": 18
+   "started": "2026-12-15T08:11:14Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49494885632",
+   "seconds": 16
   },
   {
    "workflow": "tools",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-14T14:18:51Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49307270101",
-   "seconds": 16
+   "started": "2026-12-15T08:11:14Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49494885569",
+   "seconds": 13
   },
   {
    "workflow": "pages build and deployment",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-14T14:18:51Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49307269045",
-   "seconds": 43
+   "started": "2026-12-15T08:11:13Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49494883778",
+   "seconds": 44
   },
   {
    "workflow": "tools",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-14T14:08:08Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49305059300",
-   "seconds": 7
+   "started": "2026-12-15T07:37:30Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49489646602",
+   "seconds": 18
   },
   {
    "workflow": "ci",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-14T14:08:08Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49305059260",
-   "seconds": 15
+   "started": "2026-12-15T07:37:30Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49489646570",
+   "seconds": 20
   },
   {
    "workflow": "pages build and deployment",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-14T14:08:07Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49305056855",
-   "seconds": 49
+   "started": "2026-12-15T07:37:29Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49489644038",
+   "seconds": 46
   },
   {
-   "workflow": "tools",
+   "workflow": "ci",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-14T13:47:25Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49300968485",
-   "seconds": 10
+   "started": "2026-12-15T07:36:43Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49489529922",
+   "seconds": 21
   }
  ],
  "issues": [
   {
    "number": 35,
    "title": "M-50 - XENO sur un 3e modele (opt-125m)",
-   "state": "open",
+   "state": "closed",
    "kind": "issue",
-   "updated": "2026-12-13T17:04:08Z",
+   "updated": "2026-12-15T01:21:40Z",
    "milestone": "TOP 50 - couverture",
    "url": "https://github.com/bahira/experiments/issues/35"
   },
@@ -233,45 +233,45 @@
   {
    "number": 31,
    "title": "M-45 - J-34 forensics: autres graphes",
-   "state": "open",
+   "state": "closed",
    "kind": "issue",
-   "updated": "2026-12-13T17:03:59Z",
+   "updated": "2026-12-14T22:55:42Z",
    "milestone": "TOP 50 - couverture",
    "url": "https://github.com/bahira/experiments/issues/31"
   },
   {
    "number": 30,
    "title": "M-44 - J-32 proteine: PDB reel",
-   "state": "open",
+   "state": "closed",
    "kind": "issue",
-   "updated": "2026-12-13T17:03:55Z",
+   "updated": "2026-12-15T00:42:58Z",
    "milestone": "TOP 50 - couverture",
    "url": "https://github.com/bahira/experiments/issues/30"
   },
   {
    "number": 29,
    "title": "M-43 - J-29 hypocenter: stations reelles",
-   "state": "open",
+   "state": "closed",
    "kind": "issue",
-   "updated": "2026-12-13T17:03:51Z",
+   "updated": "2026-12-14T23:04:44Z",
    "milestone": "TOP 50 - couverture",
    "url": "https://github.com/bahira/experiments/issues/29"
   },
   {
    "number": 28,
    "title": "M-42 - J-28 acoustique: heterogeneite",
-   "state": "open",
+   "state": "closed",
    "kind": "issue",
-   "updated": "2026-12-13T17:03:49Z",
+   "updated": "2026-12-14T18:29:19Z",
    "milestone": "TOP 50 - couverture",
    "url": "https://github.com/bahira/experiments/issues/28"
   },
   {
    "number": 27,
    "title": "M-41 - J-27 CRISPR: guides reels",
-   "state": "open",
+   "state": "closed",
    "kind": "issue",
-   "updated": "2026-12-13T17:03:47Z",
+   "updated": "2026-12-14T23:08:02Z",
    "milestone": "TOP 50 - couverture",
    "url": "https://github.com/bahira/experiments/issues/27"
   },
@@ -305,9 +305,9 @@
   {
    "number": 23,
    "title": "M-36 - J-19 MPPI: seeds sur la CI",
-   "state": "open",
+   "state": "closed",
    "kind": "issue",
-   "updated": "2026-12-13T17:03:32Z",
+   "updated": "2026-12-14T22:45:11Z",
    "milestone": "TOP 50 - couverture",
    "url": "https://github.com/bahira/experiments/issues/23"
   },
@@ -347,15 +347,15 @@
   },
   {
    "title": "TOP 50 - couverture",
-   "open": 7,
-   "closed": 11,
+   "open": 0,
+   "closed": 18,
    "state": "open",
    "url": "https://github.com/bahira/experiments/milestone/3"
   },
   {
    "title": "Paper 1 - soumission XENO",
-   "open": 1,
-   "closed": 0,
+   "open": 0,
+   "closed": 1,
    "state": "open",
    "url": "https://github.com/bahira/experiments/milestone/4"
   }
