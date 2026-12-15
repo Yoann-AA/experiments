@@ -113,6 +113,74 @@ python experiments/science/j23_kessler_orbit.py --a 1 --e 0.99         # converg
   ils donnent un ordre de grandeur, pas une mesure reproductible à mieux que ±50 %.
 - La ligne `VERDICT` imprimée par le script est codée en dur pour `a=1, e=0.3` (laissée intacte pour
   que la sortie par défaut reste identique) : ne pas la lire comme le verdict du réglage courant.
-- `--sweep` applique le même `--steps` à toutes les lignes ; pas de pas adaptatif ni de raffinement
-  automatique. Les chiffres `e=0.99` à pas fixe ne disent rien contre l'exactitude analytique.
+- `--sweep` applique le même `--steps` à toutes les lignes ; le pas adaptatif (§8) est une option
+  séparée (`--adaptive`), hors balayage. Les chiffres `e=0.99` à pas fixe ne disent rien contre
+  l'exactitude analytique.
 - Aucun autre fichier modifié, aucun `git` lancé.
+
+## 8. N-10 · pas adaptatif au péricentre (RK4(5) embarqué)
+
+**Motif.** §4 : à `e=0.99`, la fermeture reste à `4.4e-3` même à 100 000 pas fixes ; le pas est
+limité par le passage au péricentre (`r_p = 0.01`, `v_p ≈ 14`).
+
+**Implémentation** (`science/j23_kessler_orbit.py`, option `--adaptive`, défaut OFF) :
+
+- paire embarquée Fehlberg RK4(5) : 6 évaluations de `deriv` par pas, solution d'ordre 5 propagée,
+  erreur locale estimée par `|s5 - s4|` (norme max, normalisée par `atol + rtol·|s|`) ;
+- contrôle du pas : `dt ← dt · clip(0.9·err^(-1/5), 0.2, 5)`, pas initial `T/steps` ;
+- défauts : `--rtol 1e-11`, `--atol 1e-13` ;
+- chemin par défaut inchangé : sortie par défaut comparée avant/après (`Compare-Object` → **IDENTICAL**).
+
+**Commandes exactes** (depuis `papersclean`) :
+
+```bash
+python experiments/science/j23_kessler_orbit.py --e 0.3  --adaptive
+python experiments/science/j23_kessler_orbit.py --e 0.9  --adaptive
+python experiments/science/j23_kessler_orbit.py --e 0.99 --adaptive
+```
+
+Chaque commande imprime d'abord les trois lignes à pas fixe (1000 / 10 000 / 100 000) puis une ligne
+adaptative.
+
+**Table** (`a=1`, `mu=1`, référence fixe = 10 000 pas, soit `dt = T/10000 = 6.28e-4`). Valeurs
+absolues telles qu'imprimées ; `|E0| = 0.5` donc `dE/|E| = 2·dE` (les colonnes relatives de §3).
+
+| e | méthode | pas (rejetés) | dt_min | fermeture | dE | dL |
+|---|---|---|---|---|---|---|
+| 0.3 | fixe | 10000 | 6.28e-4 | 2.29e-13 | 6.22e-15 | 7.22e-15 |
+| 0.3 | adaptatif | 390 (1) | 6.3e-4 | 4.03e-11 | 1.02e-14 | 1.24e-11 |
+| 0.9 | fixe | 10000 | 6.28e-4 | 1.09e-06 | 1.78e-09 | 3.23e-11 |
+| 0.9 | adaptatif | 711 (4) | 5.2e-5 | 6.47e-09 | 1.61e-10 | 8.79e-12 |
+| 0.99 | fixe | 10000 | 6.28e-4 | 1.42e-01 | 2.67e+00 | 1.58e-03 |
+| 0.99 | adaptatif | 1046 (6) | 3.6e-6 | 1.15e-07 | 8.50e-10 | 4.86e-12 |
+
+Coût en évaluations de `deriv` : adaptatif `6·(pas + rejetés)`, fixe `4·pas`. À `e=0.99` :
+≈ 6 300 contre 40 000 (≈ 6× moins).
+
+**Affirmations vérifiées :**
+
+- **VRAI** – `e=0.99` : la fermeture passe de `1.42e-1` à `1.15e-7` (≈ 6 ordres) avec 1046 pas au lieu
+  de 10 000 ; `dt_min = 3.6e-6`, 175× sous le pas fixe, cohérent avec le diagnostic péricentre de §4.
+  La cible `< 1e-6` est atteinte.
+- **VRAI** – `e=0.9` : `1.09e-6 → 6.47e-9` avec 711 pas.
+- **VRAI** – `e=0.3` : `dt_min ≈ T/10000` ; à faible excentricité, aucun raffinement au péricentre
+  n'apparaît (390 pas suffisent).
+- **FAUX** – « l'adaptatif est plus précis à tout `e` » : à `e=0.3`, la fermeture adaptative
+  (`4.0e-11`) est moins bonne que le fixe à 10 000 pas (`2.3e-13`), pour 25× moins de pas ; le fixe
+  y est déjà au niveau machine. À coût voisin en revanche, l'adaptatif gagne : 390 pas adaptatifs
+  (`4.0e-11`) contre 1000 pas fixes (`1.65e-9`).
+- **Conditionnel** – la cible `< 1e-6` à `e=0.99` dépend de la tolérance : à
+  `--rtol 1e-10 --atol 1e-12` (660 pas), la fermeture est `1.16e-6`, juste au-dessus ; à
+  `--rtol 1e-11 --atol 1e-13` (1046 pas), `1.15e-7`.
+
+**Risques résiduels :**
+
+- `|s5 - s4|` estime l'erreur de la solution d'ordre 4 : ce n'est pas une borne stricte sur la
+  solution d'ordre 5 effectivement propagée.
+- Mesuré à `a=1` seulement : `atol` est absolu, donc le comportement à `a=10/100` n'est pas garanti
+  par l'invariance d'échelle observée en §3 (non retesté).
+- `--adaptive` est indépendant de `--sweep` : avec `--sweep`, la ligne adaptative porte sur le
+  `a, e` du CLI, pas sur les lignes balayées.
+- La ligne `VERDICT` reste codée en dur pour `a=1, e=0.3` (inchangée).
+- Les temps d'exécution ne sont pas fiables (machine chargée) ; le coût est compté en pas et en
+  évaluations de `deriv`.

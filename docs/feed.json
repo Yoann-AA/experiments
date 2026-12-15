@@ -289,7 +289,7 @@
      "report": "M38-j21-rung4.md", "agent": "sentinel", "date": "2026-12-14"},
     {"id": "M-40", "title": "Kepler orbit closure vs semimajor axis and eccentricity", "domain": "ml", "status": "done",
      "metric": "closure 2.29e-13 at a=1,e=0.3; 1.4e-1 at e=0.99",
-     "detail": "RK4, 10,000 steps: relative closure is scale-invariant in a (1/10/100) but degrades with e (2e-13 at 0.3, 2e-11 at 0.6, 1e-6 at 0.9, 1.4e-1 at 0.99, where dE = 5.3). It is a pericentre time-resolution defect, partially recovered at 100,000 steps (4.4e-3).",
+     "detail": "RK4, 10,000 steps: relative closure is scale-invariant in a (1/10/100) but degrades with e (2e-13 at 0.3, 2e-11 at 0.6, 1e-6 at 0.9, 1.4e-1 at 0.99, where dE = 5.3). It is a pericentre time-resolution defect, partially recovered at 100,000 steps (4.4e-3). Adaptive Fehlberg RK4(5) (--adaptive, default off): at e=0.99 closure 1.15e-07 with 1046 steps (~6300 force evals vs 40000, ~6x fewer); tolerance-dependent (rtol 1e-10 gives 1.16e-6). At e=0.3 the 10000-step fixed run is more accurate (2.3e-13 vs 4.0e-11) - adaptivity is not uniformly better.",
      "report": "M40-j23-orbits.md", "agent": "sentinel", "date": "2026-12-14"},
     {"id": "M-46", "title": "J-36: three gauges compared", "domain": "ml", "status": "done",
      "metric": "E canon2 0.6947 vs canon 0.8545 vs orbit 1.3166 (spec)",
