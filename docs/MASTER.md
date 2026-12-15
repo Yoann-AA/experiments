@@ -1,6 +1,6 @@
 # MASTER -- every experiment
 
-_47 experiments across 10 domains · 47 done · 0 running · 0 blocked · repo `bahira/experiments` · dashboard https://bahira.github.io/experiments/_
+_48 experiments across 10 domains · 48 done · 0 running · 0 blocked · repo `bahira/experiments` · dashboard https://bahira.github.io/experiments/_
 
 Every number comes from a real run. Negative results are kept. Statuses: done = measured, blocked = needs a resource.
 
@@ -208,7 +208,12 @@ _agent `sentinel` · 2026-12-11 · report `J-batch7-spear-invariants.md`_
 Isometric beta=40 expectation over 2^16 adapters (5 seeds): 9.7x lower test MSE than 80-step SGD when the adapter family lies on an 8D manifold, only 1.2x (within noise) for a full-rank family. The paper's 19.6x needs the manifold prior; ridge == SGD.
 _agent `sentinel` · 2026-12-11 · report `J-batch8-synapse-lora.md`_
 
-## plato  (3)
+## plato  (4)
+
+### ✅ J-51 · Spherical rotation consistency of Plato's Key
+**metric:** `aligned cos 0.97/0.79/0.73/0.75 vs raw 0.34/0.06/0.01/0.01 (yaw 5.6-90 deg)`
+Synthetic band-limited spherical field (l<=6) on a 64x32 ERP panorama, two independent random-projection embedding families at D=128, Procrustes key on 384 train panoramas (held-out cos 0.928). Exact yaw = ERP column shift; the shift operator is estimated per family by least squares. Raw operators of the two families are nearly orthogonal (cos <= 0.34), but transported through the key they agree at 0.73-0.97: the key is rotation-consistent on spherical data. The drift grows with the yaw angle (rank-128 projection limit), not from a geometry break.
+_agent `sentinel` · 2026-12-15 · report `J51-sphere-rot.md`_
 
 ### ✅ P1-P4 · Plato's Key on real hidden states (same family)
 **metric:** `cosine 0.9968, top-8 99.8%`

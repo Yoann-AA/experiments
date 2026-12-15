@@ -1,7 +1,7 @@
 {
   "schema": "feed.schema.json",
   "repo": "bahira/experiments",
-  "updated": "2026-12-15T12:00:00Z",
+  "updated": "2026-12-15T15:00:00Z",
   "agents": [
     {"id": "sentinel", "label": "The Sentinel", "role": "orchestrator + auditor", "status": "active"}
   ],
@@ -47,6 +47,10 @@
     {"id": "P7", "title": "Plato's Key on brain MRI images", "domain": "vision", "status": "done",
      "metric": "cosine 0.23 -> 0.62, top-8 98% (400 imgs of 2169)", "detail": "resnet18 <-> mobilenet_v2 on real brain MRI (achuash/brain_mri_slices, the 400-image subset the script loads of 2169 available). Modality-agnostic.",
      "report": "P7-brain-mri.md", "agent": "sentinel", "date": "2026-12-11"},
+    {"id": "J-51", "title": "Spherical rotation consistency of Plato's Key", "domain": "plato", "status": "done",
+     "metric": "aligned cos 0.97/0.79/0.73/0.75 vs raw 0.34/0.06/0.01/0.01 (yaw 5.6-90 deg)",
+     "detail": "Synthetic band-limited spherical field (l<=6) on a 64x32 ERP panorama, two independent random-projection embedding families at D=128, Procrustes key on 384 train panoramas (held-out cos 0.928). Exact yaw = ERP column shift; the shift operator is estimated per family by least squares. Raw operators of the two families are nearly orthogonal (cos <= 0.34), but transported through the key they agree at 0.73-0.97: the key is rotation-consistent on spherical data. The drift grows with the yaw angle (rank-128 projection limit), not from a geometry break.",
+     "report": "J51-sphere-rot.md", "agent": "sentinel", "date": "2026-12-15"},
     {"id": "R-1", "title": "Local intrinsic dimension of embeddings", "domain": "lid", "status": "done",
      "metric": "median LID ~2 (mean unstable)", "detail": "Levina-Bickel per layer. Median ~1.7-2.3 (low intrinsic dim vs 896). Mean unreliable: repeated text -> near-duplicate points break the MLE.",
      "report": "R1-lid.md", "agent": "sentinel", "date": "2026-12-11"},

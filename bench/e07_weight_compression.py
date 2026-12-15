@@ -15,9 +15,10 @@ import sys
 sys.path.insert(0, r"C:\Users\Yuri\Documents\xeno-repos\xenocodec")
 import xeno_py
 
-CKPT = os.path.join(os.path.expanduser("~"), ".cache", "huggingface", "hub",
-                    "models--Qwen--Qwen2.5-0.5B", "snapshots",
-                    "060db6499f32faf8b98477b0a26969ef7d8b9987", "model.safetensors")
+CKPT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
+    os.path.expanduser("~"), ".cache", "huggingface", "hub",
+    "models--Qwen--Qwen2.5-0.5B", "snapshots",
+    "060db6499f32faf8b98477b0a26969ef7d8b9987", "model.safetensors")
 
 stats = {k: dict(raw=0, xeno=0, zstd=0, lzma=0, tx=0, tz=0, tl=0) for k in ("all",)}
 ZC_LEVEL = int(os.environ.get("ZC", 19))
@@ -34,8 +35,12 @@ with safe_open(CKPT, framework="pt") as f:
         t = f.get_tensor(name)
         if t.numel() < 4096:
             continue
-        if t.dtype == torch.bfloat16:
-            raw = t.contiguous().view(torch.int16).reshape(-1).numpy().view(np.uint16)
+        if t.dtype in (torch.bfloat16, torch.float16):
+            if t.dtype == torch.float16 and os.environ.get("FORCE_BF16"):
+                from xeno_py.bf16 import f32_to_bf16   # XENO is a bf16 codec: round first
+                raw = f32_to_bf16(np.ascontiguousarray(t.float().numpy()))
+            else:
+                raw = t.contiguous().view(torch.int16).reshape(-1).numpy().view(np.uint16)
         elif t.dtype == torch.float32:
             from xeno_py.bf16 import f32_to_bf16
             raw = f32_to_bf16(np.ascontiguousarray(t.numpy()))
