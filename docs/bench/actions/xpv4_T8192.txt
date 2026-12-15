@@ -1,0 +1,6 @@
+# xpv4 T=8192 on ubuntu-latest, 2026-12-15T10:11:01Z
+loaded REAL Q,K,V from ./i08_qkv_D128_T8192_real.bin (N_TOK=8192, D=128)
+Build XPv4-D128 (T=8192, D=128): 4.85 ms | L3 SuperPages=0.02 MiB | Total XPv4=2.34 MiB (vs 8.0 MiB FP32)
+[D=128 B= 1] XPv4: min=0.092 ms avg=0.096 ms (10383 q/s) | Van FP32: 0.26 ms -> 2.8x | hits=1/1 | min_cos=0.998636 | max_dlogZ=0.99817 | ck=178
+[D=128 B= 8] XPv4: min=0.728 ms avg=0.740 ms (10817 q/s) | Van FP32: 1.97 ms -> 2.7x | hits=2/8 | min_cos=0.998409 | max_dlogZ=1.35229 | ck=1447
+[D=128 B=16] XPv4: min=1.474 ms avg=1.483 ms (10790 q/s) | Van FP32: 3.93 ms -> 2.7x | hits=4/16 | min_cos=0.994773 | max_dlogZ=1.70679 | ck=2907
