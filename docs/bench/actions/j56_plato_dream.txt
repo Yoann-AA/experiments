@@ -1,0 +1,7 @@
+# j56_plato_dream on ubuntu-latest, 2026-12-15T19:43:01Z, run 1
+[trap] trapped before 8/8  recovered after 8/8  cos before +0.3096 after +0.5377
+[control] trapped before 0/8  recovered after 0/8  cos before +0.3096 after +0.0733
+|u_hat . u| = 0.999343   control recovered 0/8 (no trap: the projection costs true signal, cos +0.3096 -> +0.0733 - apply only when a trap is detected)
+cost: the correction is one rank-1 projection per query (O(D)), keys untouched (0 rebuild)
+RESULT: PASS
+wall 0.11 s, max RSS 63940 KB
