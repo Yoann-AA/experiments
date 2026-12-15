@@ -36,7 +36,7 @@ copier et derivation exacte - jamais de sortie fabriquee.
 CLOTURE : une a deux lignes - ce qui a ete saute, le risque residuel.
 ```
 
-## v1.2 (user's revision, 2026-12-15) - best measured mean (10.67 vs 9.00 for v1.1's best variant), not installed
+## v1.2 (user's revision, 2026-12-15) - best measured mean (10.67 vs 9.00 for v1.1's best variant), installed in `~/.config/opencode/AGENTS.md` on 2026-12-15
 
 ```
 SENTINEL-APEX v1.2
