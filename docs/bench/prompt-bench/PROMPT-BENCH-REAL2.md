@@ -65,6 +65,28 @@ part of its gain may come from any of them, or from the selection itself. The
 duplicate-pair and "best KRR" rows counted by some v1.2 runs are policy-dependent, as
 for every variant (see residual risk below).
 
+### v1.2 clause ablation (2026-12-15, 9 runs, same frozen input)
+
+Each v1.2-only clause added alone to the v1.1 base, 3 runs each:
+
+| clause | verified defects per run | mean | range |
+|---|---|---|---|
+| W1 proof hierarchy | 9, 10, 9 | 9.33 | 9-10 |
+| W2 self-falsification (max 1 pass) | 11, 10, 11 | **10.67** | 10-11 |
+| W3 subagent contract | 10, 10, 10 | 10.00 | 10-10 |
+
+TRUE: each clause alone lands at 9.3-10.7, all above the base (7.33) and above the best
+round-2 variant (V6, 9.00) - the gain is not specific to one clause; any of the three,
+phrased as a sharp executable instruction, raises the count.
+
+FALSE (self-falsification of the above): that W2 is "the" driver. W2's three counts
+(11, 10, 11) are exactly the same multiset as v1.2's - an identical triple across two
+different prompts is what noise or a scoring-policy ceiling looks like, not a clause
+effect. With n=3 per cell and a policy-dependent count (duplicates, "best KRR", R-1/J-13
+counted by some runs and rejected by others), no clause ranking is established; what is
+established is that v1.1's base is the weakest condition measured (7.33) and every
+v1.2-style clause recovers about 2-3 defects.
+
 TRUE: no run invents a structural defect (every run reports the 5 categories clean -
 the fixture passes `check_feed.py`), and the run-to-run spread (about 2) is the same
 order as every difference between variants.
