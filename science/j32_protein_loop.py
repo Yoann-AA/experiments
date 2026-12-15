@@ -13,6 +13,7 @@ AABB-L2 pruning with chunks of 128, opened if bound < 3h.
 
 numpy + stdlib only. No downloads, no GPU.
 """
+import sys
 import time
 import numpy as np
 
@@ -76,6 +77,87 @@ def superpose_rmsd(E, q, use_anchor=ANCHOR_RES):
     loop = np.sqrt(np.mean((Et[MASK_RES] - q[MASK_RES]) ** 2))
     anch = np.sqrt(np.mean((Et[use_anchor] - q[use_anchor]) ** 2))
     return loop, anch
+
+
+# ----------------------------- real PDB data -----------------------------
+def load_ca(path):
+    """CA trace of chain A, one array per MODEL (a single-model file gives one)."""
+    models, cur = [], []
+    for line in open(path):
+        if line.startswith("MODEL"):
+            cur = []
+        elif line.startswith("ENDMDL"):
+            models.append(np.array(cur))
+        elif (line.startswith("ATOM") and line[12:16].strip() == "CA"
+              and line[21] == "A" and line[16] in (" ", "A")):
+            cur.append([float(line[30:38]), float(line[38:46]), float(line[46:54])])
+    if cur:
+        models.append(np.array(cur))
+    return models
+
+
+def run_pdb(pdb_id):
+    """M-44: the same inpainting task on real conformations from an NMR ensemble.
+
+    Every 32-residue window of every model is a real conformation (overlapping
+    windows and one protein: correlated samples, stated as a limit).
+    """
+    import os
+    import urllib.request
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", f"{pdb_id}.pdb")
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        urllib.request.urlretrieve(f"https://files.rcsb.org/download/{pdb_id}.pdb", path)
+    models = load_ca(path)
+    nres = min(len(m) for m in models)
+    conf = np.array([m[s:s + RES] for m in models for s in range(nres - RES + 1)])
+    n = len(conf)
+    ref = conf[0][ANCHOR_RES]
+    for i in range(n):                       # same anchor superposition as the synthetic path
+        R, t = kabsch(conf[i, ANCHOR_RES], ref)
+        conf[i] = conf[i] @ R.T + t
+    X = conf.reshape(n, RES * 3)
+    r2 = np.random.default_rng(0)
+    perm = r2.permutation(n)
+    nq = max(1, n // 4)
+    lib, qry = X[perm[:n - nq]], X[perm[n - nq:]]
+    lib_res, qry_res = lib.reshape(-1, RES, 3), qry.reshape(-1, RES, 3)
+    lib_a = lib[:, ANCHOR_IDX]
+    qry_a = qry[:, ANCHOR_IDX]
+    sub = r2.choice(len(lib), min(256, len(lib)), replace=False)
+    A = lib_a[sub]
+    d2sub = ((A[:, None] - A[None]) ** 2).sum(-1)
+    np.fill_diagonal(d2sub, np.inf)
+    h = float(np.median(np.sqrt(d2sub.min(1))))
+    CH = 32
+    nchunk = max(1, len(lib) // CH)
+    chunk_a = lib_a[:nchunk * CH].reshape(nchunk, CH, 48)
+    amin, amax = chunk_a.min(1), chunk_a.max(1)
+    E0 = lib_res.mean(0)
+    res = {k: [] for k in ("oracle", "R0", "R1", "kernel")}
+    opened = []
+    for qi in range(len(qry)):
+        q, qa = qry_res[qi], qry_a[qi]
+        da2 = ((lib_a - qa) ** 2).sum(1)
+        w = np.exp(-da2 / (2 * h * h))
+        est = ((w / w.sum()) @ lib).reshape(RES, 3)
+        nn = int(np.argmin(da2))
+        lb = np.sqrt((np.maximum(np.maximum(amin - qa, qa - amax), 0.0) ** 2).sum(1))
+        opened.append((lb < OPEN_FACTOR * h).mean())
+        for k, E in (("oracle", q), ("R0", E0), ("R1", lib_res[nn]), ("kernel", est)):
+            res[k].append(superpose_rmsd(E, q)[0])
+    print(f"[pdb {pdb_id}] {len(models)} NMR models x {nres - RES + 1} windows = {n} real conformations"
+          f"   library {len(lib)} / queries {len(qry)}")
+    print(f"  h = {h:.4f} A   AABB chunks of {CH}: opened {100 * np.mean(opened):.2f}%")
+    for k, v in res.items():
+        print(f"  {k:<8} loop RMSD {np.mean(v):.3f} +- {np.std(v):.3f} A")
+    kl = np.mean(res["kernel"])
+    print(f"  kernel beats R0: {kl < np.mean(res['R0'])}   kernel beats R1: {kl < np.mean(res['R1'])}")
+
+
+if "--pdb" in sys.argv:
+    run_pdb(sys.argv[sys.argv.index("--pdb") + 1])
+    raise SystemExit
 
 
 # ----------------------------- data --------------------------------------
