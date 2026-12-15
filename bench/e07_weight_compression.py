@@ -20,6 +20,12 @@ CKPT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
     "models--Qwen--Qwen2.5-0.5B", "snapshots",
     "060db6499f32faf8b98477b0a26969ef7d8b9987", "model.safetensors")
 
+# Shard streaming: a checkpoint directory is processed file by file (a sharded
+# 100 GB model then needs the RAM of ONE tensor, not of the whole checkpoint).
+import glob
+PATHS = sorted(glob.glob(os.path.join(CKPT, "*.safetensors"))) if os.path.isdir(CKPT) else [CKPT]
+assert PATHS, f"no safetensors under {CKPT}"
+
 stats = {k: dict(raw=0, xeno=0, zstd=0, lzma=0, tx=0, tz=0, tl=0) for k in ("all",)}
 ZC_LEVEL = int(os.environ.get("ZC", 19))
 LZ_PRESET = int(os.environ.get("LZ", 9))
@@ -27,9 +33,10 @@ zc = zstd.ZstdCompressor(level=ZC_LEVEL)
 # shortcut: incremental per-tensor JSONL so a server restart never loses all data;
 # upgrade to a single atomic save once the run is known to complete in one sitting.
 import json as _json
-JL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "e07_per_tensor.jsonl")
+JL = os.environ.get("E07_JSONL") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "e07_per_tensor.jsonl")
 open(JL, "w", encoding="utf-8").close()  # truncate at start
-with safe_open(CKPT, framework="pt") as f:
+for _path in PATHS:
+  with safe_open(_path, framework="pt") as f:
     for name in f.keys():
         import torch
         t = f.get_tensor(name)

@@ -16,7 +16,7 @@ from safetensors import safe_open
 
 from zipnn import ZipNN
 
-CKPT = r"C:\Users\Yuri\.cache\huggingface\hub\models--Qwen--Qwen2.5-0.5B\snapshots\060db6499f32faf8b98477b0a26969ef7d8b9987\model.safetensors"
+CKPT = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\Yuri\.cache\huggingface\hub\models--Qwen--Qwen2.5-0.5B\snapshots\060db6499f32faf8b98477b0a26969ef7d8b9987\model.safetensors"
 JL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "i04_zipnn_per_tensor.jsonl")
 open(JL, "w", encoding="utf-8").close()
 
