@@ -209,6 +209,19 @@ static inline void accum_f32_vec_128(float *out, const float *v, float coeff) {
         _mm256_storeu_ps(out + d, _mm256_fmadd_ps(_mm256_loadu_ps(v + d), c, _mm256_loadu_ps(out + d)));
 }
 
+#ifdef M02_TOPK
+/* M-02: bounded shortlist of the best int8 scores seen, so the final argmax can
+   be elected on exact FP32 scores of at most K candidates per thread instead
+   of trusting the int8 maximum (whose quantization noise is ~1.5, larger than
+   the gaps between the top exact scores). */
+static inline void topk_insert(float *vals, uint32_t *toks, float s, uint32_t tok) {
+    if (s <= vals[M02_TOPK - 1]) return;
+    int pos = M02_TOPK - 1;
+    while (pos > 0 && s > vals[pos - 1]) { vals[pos] = vals[pos - 1]; toks[pos] = toks[pos - 1]; pos--; }
+    vals[pos] = s; toks[pos] = tok;
+}
+#endif
+
 static void prepare_query128(Query128 *qq, const float *q) {
     qq->inv_sqrt_d = 1.0f / sqrtf((float)D_DIM);
     float q_max = 0.0f, norm2_sq = 0.0f;
@@ -552,6 +565,10 @@ static void xpv4_128_batch(
     float (*t_acc)[16][D_DIM] = calloc((size_t)nth, sizeof(*t_acc));
     float (*t_l0max)[16] = calloc((size_t)nth, sizeof(*t_l0max));
     uint32_t (*t_l0arg)[16] = calloc((size_t)nth, sizeof(*t_l0arg));
+#ifdef M02_TOPK
+    float (*t_topv)[16][M02_TOPK] = calloc((size_t)nth, sizeof(*t_topv));
+    uint32_t (*t_top)[16][M02_TOPK] = calloc((size_t)nth, sizeof(*t_top));
+#endif
     PageCandidate global_top8[16][8];
     for (int b = 0; b < B; b++)
         for (int k = 0; k < 8; k++) { global_top8[b][k].score = -FLT_MAX; global_top8[b][k].page = 0; }
@@ -562,6 +579,9 @@ static void xpv4_128_batch(
         for (int b = 0; b < B; b++) {
             t_gl[tid][b] = 0.0f;
             t_l0max[tid][b] = -FLT_MAX; t_l0arg[tid][b] = 0;
+#ifdef M02_TOPK
+            for (int k = 0; k < M02_TOPK; k++) { t_topv[tid][b][k] = -FLT_MAX; t_top[tid][b][k] = 0; }
+#endif
             for (int k = 0; k < 8; k++) { top8_local[tid][b][k].score = -FLT_MAX; top8_local[tid][b][k].page = 0; }
         }
 
@@ -626,6 +646,9 @@ static void xpv4_128_batch(
                         int8_t ktmp[D_DIM];
                         s = (float)dot_i16_i8_128(qq[b].q_i16, tier0_k(K_i8, tok, ktmp))
                                   * qq[b].q_s * tier0_ksc(K_sc, tok) * qq[b].inv_sqrt_d;
+#endif
+#ifdef M02_TOPK
+                        topk_insert(t_topv[tid][b], t_top[tid][b], s, tok);
 #endif
 #ifndef PROBE_TOPK
                         if (s > m_best[b]) { m_best[b] = s; arg_best[b] = tok; }
@@ -798,6 +821,9 @@ static void xpv4_128_batch(
                                   * qq[b].q_s * tier0_ksc(K_sc, tok) * qq[b].inv_sqrt_d;
 #endif
                         s_arr[i] = s;
+#ifdef M02_TOPK
+                        topk_insert(t_topv[tid][b], t_top[tid][b], s, tok);
+#endif
                         if (s > t_l0max[tid][b]) { t_l0max[tid][b] = s; t_l0arg[tid][b] = tok; }
                     }
                     float w_arr[16];
@@ -832,9 +858,34 @@ static void xpv4_128_batch(
            the int8 probe's over-estimated m_best can mask the exact winner. */
         final_max = -FLT_MAX;
 #endif
+#ifdef M02_TOPK
+        /* M-02: rescore the shortlist exactly and elect on exact scores only. The
+           int8 probe max is over-estimated by quantization noise, so it must not
+           seed the election; arg_best is rescored like any other candidate. */
+        final_max = -FLT_MAX;
+        {
+            float s0 = fp32_dot_128(qq[b].q_f32, K_fp32 + (size_t)arg_best[b] * D_DIM) * qq[b].inv_sqrt_d;
+            final_max = s0; final_arg = arg_best[b];
+            for (int t = 0; t < nth; t++)
+                for (int k = 0; k < M02_TOPK; k++) {
+                    if (t_topv[t][b][k] == -FLT_MAX) continue;
+                    uint32_t tok = t_top[t][b][k];
+                    float s = fp32_dot_128(qq[b].q_f32, K_fp32 + (size_t)tok * D_DIM) * qq[b].inv_sqrt_d;
+                    if (s > final_max) { final_max = s; final_arg = tok; }
+                }
+        }
+#endif
         float sum_w = 0.0f;
         for (int t = 0; t < nth; t++) {
+#ifdef M02_TOPK
+            /* t_l0max is an int8 score: rescore its winner exactly before comparing */
+            if (t_l0max[t][b] > -FLT_MAX) {
+                float s = fp32_dot_128(qq[b].q_f32, K_fp32 + (size_t)t_l0arg[t][b] * D_DIM) * qq[b].inv_sqrt_d;
+                if (s > final_max) { final_max = s; final_arg = t_l0arg[t][b]; }
+            }
+#else
             if (t_l0max[t][b] > final_max) { final_max = t_l0max[t][b]; final_arg = t_l0arg[t][b]; }
+#endif
             sum_w += t_gl[t][b];
             for (int d = 0; d < D_DIM; d++) g_acc[b][d] += t_acc[t][b][d];
         }
