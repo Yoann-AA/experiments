@@ -1,9 +1,9 @@
-# plato D=1024 on ubuntu-latest, 2026-12-14T13:18:11Z
-D=1024 N=262144 anchors=4096 sigma=0.030 anoise=0.020
-Build+index: 76172.8 ms
+# plato D=1024 on ubuntu-latest, 2026-12-15T18:02:31Z
+D=1024 N=262144 anchors=4096 sigma=0.030 anoise=0.020 real_kvq=no
+Build+index: 64671.5 ms
 Procrustes fit: s=1.85001 (true 1.85000) | orth_err=2.344e-10 | adjoint_id_err=3.126e-13
 Query alignment cos(s R^T qB, s R_true^T qB)=0.999992 | control (no adjoint) cos=0.00951
 Retrieval: top-1 fit=81318 true=81318 agree=1 | value transfer cos=0.999992
 XPv4 nearest arg=81318 ... bounds 0 viol
 RESULT: PASS
-wall 77.03 s, max RSS 2440040 KB
+wall 66.04 s, max RSS 2440100 KB
