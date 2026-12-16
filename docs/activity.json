@@ -1,13 +1,19 @@
 {
- "generated_at": "2026-12-16T04:28:12Z",
+ "generated_at": "2026-12-16T15:33:28Z",
  "repo": {
   "stars": 0,
   "forks": 0,
   "open_issues": 2,
-  "pushed_at": "2026-12-15T21:15:01Z",
+  "pushed_at": "2026-12-16T04:28:14Z",
   "url": "https://github.com/bahira/experiments"
  },
  "commits": [
+  {
+   "sha": "4558fbf",
+   "msg": "activity: snapshot 2026-12-16T04:28:13Z",
+   "date": "2026-12-16T04:28:13Z",
+   "author": "github-actions[bot]"
+  },
   {
    "sha": "a63c886",
    "msg": "ci: enable account-wide community automation",
@@ -61,12 +67,6 @@
    "msg": "xpv4: Actions results for T=4096 8960",
    "date": "2026-12-15T18:02:23Z",
    "author": "github-actions[bot]"
-  },
-  {
-   "sha": "c163aae",
-   "msg": "docs(paper1): integrate opt-125m/LFM3-1.7B ratios, FP16 1.0007 limitation, and clean trailing FR note",
-   "date": "2026-12-15T18:02:00Z",
-   "author": "Romain Abdel-Aal"
   }
  ],
  "commit_days": [
@@ -120,11 +120,11 @@
   },
   {
    "day": "2026-12-15",
-   "n": 50
+   "n": 49
   },
   {
    "day": "2026-12-16",
-   "n": 0
+   "n": 1
   }
  ],
  "runs": [
@@ -132,9 +132,25 @@
    "workflow": "activity",
    "status": "in_progress",
    "conclusion": null,
+   "started": "2026-12-16T15:33:14Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49834152156",
+   "seconds": null
+  },
+  {
+   "workflow": "pages build and deployment",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-16T04:28:15Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49718479436",
+   "seconds": 42
+  },
+  {
+   "workflow": "activity",
+   "status": "completed",
+   "conclusion": "success",
    "started": "2026-12-16T04:28:06Z",
    "url": "https://github.com/bahira/experiments/actions/runs/49718462304",
-   "seconds": null
+   "seconds": 11
   },
   {
    "workflow": "tools",
@@ -175,22 +191,6 @@
    "started": "2026-12-15T20:26:55Z",
    "url": "https://github.com/bahira/experiments/actions/runs/49639545788",
    "seconds": 18
-  },
-  {
-   "workflow": "pages build and deployment",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-15T20:26:55Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49639544383",
-   "seconds": 44
-  },
-  {
-   "workflow": "tools",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-15T20:20:26Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49638243469",
-   "seconds": 8
   }
  ],
  "issues": [
