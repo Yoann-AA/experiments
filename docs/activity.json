@@ -1,79 +1,75 @@
 {
- "generated_at": "2026-12-15T09:20:17Z",
+ "generated_at": "2026-12-16T04:28:12Z",
  "repo": {
   "stars": 0,
   "forks": 0,
   "open_issues": 2,
-  "pushed_at": "2026-12-15T08:11:12Z",
+  "pushed_at": "2026-12-15T21:15:01Z",
   "url": "https://github.com/bahira/experiments"
  },
  "commits": [
   {
-   "sha": "f8e008e",
-   "msg": "prompt-bench: standalone copy-paste file with v1.1, v1 and the optional clauses + the honest benchmark verdict",
-   "date": "2026-12-15T08:11:07Z",
+   "sha": "a63c886",
+   "msg": "ci: enable account-wide community automation",
+   "date": "2026-12-15T21:15:01Z",
+   "author": "Romain Abdel-Aal"
+  },
+  {
+   "sha": "30b2794",
+   "msg": "pages: codex.html in English and dark mode - warm near-black paper, light ink, lime/pink accents kept, lime footer; content fully translated",
+   "date": "2026-12-15T20:26:50Z",
    "author": "bahira"
   },
   {
-   "sha": "0090022",
-   "msg": "prompt bench repeats complete (15 runs, frozen input): means C 7.33, V3 7.67, V4 7.67, V5 7.00, V6 9.00 - all ranges overlap, no ranking is established",
-   "date": "2026-12-15T07:37:18Z",
+   "sha": "4087a19",
+   "msg": "pages: codex.html showcase - 8 chapters (key numbers, 93-experiment catalogue with filters, 9 consolidation defects, 233-claim spec audit bar, persona bench, negatives, limits, reproduction), generated from feed.json by tools/build_codex_page.py; linked from the dashboard nav",
+   "date": "2026-12-15T20:20:20Z",
    "author": "bahira"
   },
   {
-   "sha": "3f5e649",
-   "msg": "feed: I-09 detail matches its corrected report (the cause is the final election on exact scores, not the argmax probe) - found by the prompt-bench repeats",
-   "date": "2026-12-15T07:36:35Z",
+   "sha": "0055ba4",
+   "msg": "J-56 CI proof (identical) + codex regen (93 experiments, all 5 v9.0 engines covered)",
+   "date": "2026-12-15T19:44:02Z",
    "author": "bahira"
   },
   {
-   "sha": "4d5553b",
-   "msg": "tools: e07 shard streaming (checkpoint directory -> one tensor in RAM) + E07_JSONL override; i04 accepts a checkpoint; tensor_stats.py groups per-tensor ratios by tensor kind",
-   "date": "2026-12-15T07:30:29Z",
+   "sha": "9761186",
+   "msg": "bench: Actions results for j56_plato_dream",
+   "date": "2026-12-15T19:43:01Z",
+   "author": "github-actions[bot]"
+  },
+  {
+   "sha": "a2c917b",
+   "msg": "J-56 PLATO-DREAM: counterfactual exclusion on the query only (0 KV rebuild) - 8/8 trapped -> 8/8 recovered, direction 0.9993 from 8 retrieved keys; measured cost when no trap (0.31 -> 0.07)",
+   "date": "2026-12-15T19:42:29Z",
    "author": "bahira"
   },
   {
-   "sha": "0fdf5f5",
-   "msg": "bench: Actions results for j29_hypocenter",
-   "date": "2026-12-15T07:23:54Z",
-   "author": "github-actions[bot]"
-  },
-  {
-   "sha": "60c46c1",
-   "msg": "bench: Actions results for j32_protein_loop",
-   "date": "2026-12-15T07:21:10Z",
-   "author": "github-actions[bot]"
-  },
-  {
-   "sha": "2102814",
-   "msg": "bench: Actions results for j27_crispr",
-   "date": "2026-12-15T07:21:06Z",
-   "author": "github-actions[bot]"
-  },
-  {
-   "sha": "18c4419",
-   "msg": "bench: Actions results for j51_sphere_rot",
-   "date": "2026-12-15T07:21:04Z",
-   "author": "github-actions[bot]"
-  },
-  {
-   "sha": "5d5c18f",
-   "msg": "bench: Actions results for j34_spectral_forensics",
-   "date": "2026-12-15T07:21:02Z",
-   "author": "github-actions[bot]"
-  },
-  {
-   "sha": "21d0a63",
-   "msg": "M-50: XENO on opt-125m - bf16 payload 0.6673 vs zstd 0.7736 (same as Qwen 0.6664: the bf16 ratios generalize), raw fp16 payload 1.0007: the codec is bf16-specific; fix a latent 2D-shape bug in the e07 bf16 paths",
-   "date": "2026-12-15T01:21:35Z",
+   "sha": "34193c7",
+   "msg": "J-55 CI proof (identical lambda, x12.8 on the runner) + codex regen (92 experiments)",
+   "date": "2026-12-15T19:38:21Z",
    "author": "bahira"
+  },
+  {
+   "sha": "c2378df",
+   "msg": "plato: Actions result for D=1024",
+   "date": "2026-12-15T18:03:40Z",
+   "author": "github-actions[bot]"
+  },
+  {
+   "sha": "f3380c7",
+   "msg": "xpv4: Actions results for T=4096 8960",
+   "date": "2026-12-15T18:02:23Z",
+   "author": "github-actions[bot]"
+  },
+  {
+   "sha": "c163aae",
+   "msg": "docs(paper1): integrate opt-125m/LFM3-1.7B ratios, FP16 1.0007 limitation, and clean trailing FR note",
+   "date": "2026-12-15T18:02:00Z",
+   "author": "Romain Abdel-Aal"
   }
  ],
  "commit_days": [
-  {
-   "day": "2026-12-02",
-   "n": 0
-  },
   {
    "day": "2026-12-03",
    "n": 0
@@ -120,11 +116,15 @@
   },
   {
    "day": "2026-12-14",
-   "n": 38
+   "n": 0
   },
   {
    "day": "2026-12-15",
-   "n": 12
+   "n": 50
+  },
+  {
+   "day": "2026-12-16",
+   "n": 0
   }
  ],
  "runs": [
@@ -132,68 +132,86 @@
    "workflow": "activity",
    "status": "in_progress",
    "conclusion": null,
-   "started": "2026-12-15T09:20:07Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49506530121",
+   "started": "2026-12-16T04:28:06Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49718462304",
    "seconds": null
   },
   {
-   "workflow": "ci",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-15T08:11:14Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49494885632",
-   "seconds": 16
-  },
-  {
    "workflow": "tools",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-15T08:11:14Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49494885569",
-   "seconds": 13
-  },
-  {
-   "workflow": "pages build and deployment",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-15T08:11:13Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49494883778",
-   "seconds": 44
-  },
-  {
-   "workflow": "tools",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-15T07:37:30Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49489646602",
+   "started": "2026-12-15T21:15:04Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49649138697",
    "seconds": 18
   },
   {
    "workflow": "ci",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-15T07:37:30Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49489646570",
-   "seconds": 20
+   "started": "2026-12-15T21:15:04Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49649138636",
+   "seconds": 26
   },
   {
    "workflow": "pages build and deployment",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-15T07:37:29Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49489644038",
-   "seconds": 46
+   "started": "2026-12-15T21:15:03Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49649136320",
+   "seconds": 91
+  },
+  {
+   "workflow": "tools",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-15T20:26:55Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49639545930",
+   "seconds": 10
   },
   {
    "workflow": "ci",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-15T07:36:43Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49489529922",
-   "seconds": 21
+   "started": "2026-12-15T20:26:55Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49639545788",
+   "seconds": 18
+  },
+  {
+   "workflow": "pages build and deployment",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-15T20:26:55Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49639544383",
+   "seconds": 44
+  },
+  {
+   "workflow": "tools",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-15T20:20:26Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49638243469",
+   "seconds": 8
   }
  ],
  "issues": [
+  {
+   "number": 38,
+   "title": "Paper 1 (XENO) - Top 10 Must-Have Pre-Submission Checklist (TMLR 4 janv. / ICML 14 janv.)",
+   "state": "open",
+   "kind": "issue",
+   "updated": "2026-12-15T11:47:59Z",
+   "milestone": "Paper 1 - soumission XENO",
+   "url": "https://github.com/bahira/experiments/issues/38"
+  },
+  {
+   "number": 37,
+   "title": "[CHECKLIST] Paper 1 (XENO) - Pre-Submission Checklist (TMLR / ICML)",
+   "state": "open",
+   "kind": "issue",
+   "updated": "2026-12-15T11:29:09Z",
+   "milestone": "Paper 1 - soumission XENO",
+   "url": "https://github.com/bahira/experiments/issues/37"
+  },
   {
    "number": 35,
    "title": "M-50 - XENO sur un 3e modele (opt-125m)",
@@ -310,24 +328,6 @@
    "updated": "2026-12-14T22:45:11Z",
    "milestone": "TOP 50 - couverture",
    "url": "https://github.com/bahira/experiments/issues/23"
-  },
-  {
-   "number": 22,
-   "title": "M-35 - J-18 KRR: D plus grand",
-   "state": "closed",
-   "kind": "issue",
-   "updated": "2026-12-14T13:41:53Z",
-   "milestone": "TOP 50 - couverture",
-   "url": "https://github.com/bahira/experiments/issues/22"
-  },
-  {
-   "number": 21,
-   "title": "M-33 - J-16 radiance: scene plus grande",
-   "state": "closed",
-   "kind": "issue",
-   "updated": "2026-12-14T13:41:58Z",
-   "milestone": "TOP 50 - couverture",
-   "url": "https://github.com/bahira/experiments/issues/21"
   }
  ],
  "milestones": [
@@ -335,26 +335,26 @@
    "title": "TOP 10 - socle",
    "open": 0,
    "closed": 4,
-   "state": "open",
+   "state": "closed",
    "url": "https://github.com/bahira/experiments/milestone/1"
   },
   {
    "title": "TOP 25 - approfondissements",
-   "open": 1,
-   "closed": 10,
-   "state": "open",
+   "open": 0,
+   "closed": 11,
+   "state": "closed",
    "url": "https://github.com/bahira/experiments/milestone/2"
   },
   {
    "title": "TOP 50 - couverture",
    "open": 0,
    "closed": 18,
-   "state": "open",
+   "state": "closed",
    "url": "https://github.com/bahira/experiments/milestone/3"
   },
   {
    "title": "Paper 1 - soumission XENO",
-   "open": 0,
+   "open": 2,
    "closed": 1,
    "state": "open",
    "url": "https://github.com/bahira/experiments/milestone/4"
