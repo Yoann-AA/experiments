@@ -1,13 +1,19 @@
 {
- "generated_at": "2026-12-17T02:55:49Z",
+ "generated_at": "2026-12-17T09:05:58Z",
  "repo": {
   "stars": 0,
   "forks": 0,
   "open_issues": 2,
-  "pushed_at": "2026-12-16T22:46:03Z",
+  "pushed_at": "2026-12-17T02:55:51Z",
   "url": "https://github.com/bahira/experiments"
  },
  "commits": [
+  {
+   "sha": "be07251",
+   "msg": "activity: snapshot 2026-12-17T02:55:49Z",
+   "date": "2026-12-17T02:55:49Z",
+   "author": "github-actions[bot]"
+  },
   {
    "sha": "5d4b544",
    "msg": "activity: snapshot 2026-12-16T22:46:01Z",
@@ -61,12 +67,6 @@
    "msg": "J-56 PLATO-DREAM: counterfactual exclusion on the query only (0 KV rebuild) - 8/8 trapped -> 8/8 recovered, direction 0.9993 from 8 retrieved keys; measured cost when no trap (0.31 -> 0.07)",
    "date": "2026-12-15T19:42:29Z",
    "author": "bahira"
-  },
-  {
-   "sha": "34193c7",
-   "msg": "J-55 CI proof (identical lambda, x12.8 on the runner) + codex regen (92 experiments)",
-   "date": "2026-12-15T19:38:21Z",
-   "author": "bahira"
   }
  ],
  "commit_days": [
@@ -116,7 +116,7 @@
   },
   {
    "day": "2026-12-15",
-   "n": 47
+   "n": 46
   },
   {
    "day": "2026-12-16",
@@ -124,7 +124,7 @@
   },
   {
    "day": "2026-12-17",
-   "n": 0
+   "n": 1
   }
  ],
  "runs": [
@@ -132,9 +132,25 @@
    "workflow": "activity",
    "status": "in_progress",
    "conclusion": null,
+   "started": "2026-12-17T09:05:49Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/50016761211",
+   "seconds": null
+  },
+  {
+   "workflow": "pages build and deployment",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-17T02:55:52Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/49963360946",
+   "seconds": 50
+  },
+  {
+   "workflow": "activity",
+   "status": "completed",
+   "conclusion": "success",
    "started": "2026-12-17T02:55:40Z",
    "url": "https://github.com/bahira/experiments/actions/runs/49963334950",
-   "seconds": null
+   "seconds": 14
   },
   {
    "workflow": "pages build and deployment",
@@ -175,22 +191,6 @@
    "started": "2026-12-16T04:28:15Z",
    "url": "https://github.com/bahira/experiments/actions/runs/49718479436",
    "seconds": 42
-  },
-  {
-   "workflow": "activity",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-16T04:28:06Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49718462304",
-   "seconds": 11
-  },
-  {
-   "workflow": "tools",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-15T21:15:04Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49649138697",
-   "seconds": 18
   }
  ],
  "issues": [
