@@ -1,13 +1,25 @@
 {
- "generated_at": "2026-12-17T09:05:58Z",
+ "generated_at": "2026-12-17T15:46:57Z",
  "repo": {
   "stars": 0,
   "forks": 0,
   "open_issues": 2,
-  "pushed_at": "2026-12-17T02:55:51Z",
+  "pushed_at": "2026-12-17T09:20:02Z",
   "url": "https://github.com/bahira/experiments"
  },
  "commits": [
+  {
+   "sha": "7b52113",
+   "msg": "docs(paper1): add Information Budget and Data-Processing Inequality theoretical framing",
+   "date": "2026-12-17T09:20:02Z",
+   "author": "Romain Abdel-Aal"
+  },
+  {
+   "sha": "ce92a2e",
+   "msg": "activity: snapshot 2026-12-17T09:05:58Z",
+   "date": "2026-12-17T09:05:58Z",
+   "author": "github-actions[bot]"
+  },
   {
    "sha": "be07251",
    "msg": "activity: snapshot 2026-12-17T02:55:49Z",
@@ -54,18 +66,6 @@
    "sha": "0055ba4",
    "msg": "J-56 CI proof (identical) + codex regen (93 experiments, all 5 v9.0 engines covered)",
    "date": "2026-12-15T19:44:02Z",
-   "author": "bahira"
-  },
-  {
-   "sha": "9761186",
-   "msg": "bench: Actions results for j56_plato_dream",
-   "date": "2026-12-15T19:43:01Z",
-   "author": "github-actions[bot]"
-  },
-  {
-   "sha": "a2c917b",
-   "msg": "J-56 PLATO-DREAM: counterfactual exclusion on the query only (0 KV rebuild) - 8/8 trapped -> 8/8 recovered, direction 0.9993 from 8 retrieved keys; measured cost when no trap (0.31 -> 0.07)",
-   "date": "2026-12-15T19:42:29Z",
    "author": "bahira"
   }
  ],
@@ -116,7 +116,7 @@
   },
   {
    "day": "2026-12-15",
-   "n": 46
+   "n": 44
   },
   {
    "day": "2026-12-16",
@@ -124,7 +124,7 @@
   },
   {
    "day": "2026-12-17",
-   "n": 1
+   "n": 3
   }
  ],
  "runs": [
@@ -132,9 +132,49 @@
    "workflow": "activity",
    "status": "in_progress",
    "conclusion": null,
+   "started": "2026-12-17T15:46:48Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/50092693722",
+   "seconds": null
+  },
+  {
+   "workflow": "tools",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-17T09:20:04Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/50019309338",
+   "seconds": 9
+  },
+  {
+   "workflow": "ci",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-17T09:20:04Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/50019309336",
+   "seconds": 14
+  },
+  {
+   "workflow": "pages build and deployment",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-17T09:20:04Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/50019307350",
+   "seconds": 41
+  },
+  {
+   "workflow": "pages build and deployment",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-17T09:06:01Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/50016798359",
+   "seconds": 53
+  },
+  {
+   "workflow": "activity",
+   "status": "completed",
+   "conclusion": "success",
    "started": "2026-12-17T09:05:49Z",
    "url": "https://github.com/bahira/experiments/actions/runs/50016761211",
-   "seconds": null
+   "seconds": 14
   },
   {
    "workflow": "pages build and deployment",
@@ -151,46 +191,6 @@
    "started": "2026-12-17T02:55:40Z",
    "url": "https://github.com/bahira/experiments/actions/runs/49963334950",
    "seconds": 14
-  },
-  {
-   "workflow": "pages build and deployment",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-16T22:46:04Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49924302698",
-   "seconds": 39
-  },
-  {
-   "workflow": "activity",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-16T22:45:52Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49924266133",
-   "seconds": 15
-  },
-  {
-   "workflow": "pages build and deployment",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-16T15:33:31Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49834213357",
-   "seconds": 42
-  },
-  {
-   "workflow": "activity",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-16T15:33:14Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49834152156",
-   "seconds": 19
-  },
-  {
-   "workflow": "pages build and deployment",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-16T04:28:15Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/49718479436",
-   "seconds": 42
   }
  ],
  "issues": [
