@@ -1,13 +1,19 @@
 {
- "generated_at": "2026-12-17T20:09:46Z",
+ "generated_at": "2026-12-17T23:36:25Z",
  "repo": {
   "stars": 0,
   "forks": 0,
   "open_issues": 2,
-  "pushed_at": "2026-12-17T15:46:58Z",
+  "pushed_at": "2026-12-17T20:09:47Z",
   "url": "https://github.com/bahira/experiments"
  },
  "commits": [
+  {
+   "sha": "d495a7b",
+   "msg": "activity: snapshot 2026-12-17T20:09:46Z",
+   "date": "2026-12-17T20:09:46Z",
+   "author": "github-actions[bot]"
+  },
   {
    "sha": "cb47e98",
    "msg": "activity: snapshot 2026-12-17T15:46:57Z",
@@ -61,12 +67,6 @@
    "msg": "pages: codex.html in English and dark mode - warm near-black paper, light ink, lime/pink accents kept, lime footer; content fully translated",
    "date": "2026-12-15T20:26:50Z",
    "author": "bahira"
-  },
-  {
-   "sha": "4087a19",
-   "msg": "pages: codex.html showcase - 8 chapters (key numbers, 93-experiment catalogue with filters, 9 consolidation defects, 233-claim spec audit bar, persona bench, negatives, limits, reproduction), generated from feed.json by tools/build_codex_page.py; linked from the dashboard nav",
-   "date": "2026-12-15T20:20:20Z",
-   "author": "bahira"
   }
  ],
  "commit_days": [
@@ -116,7 +116,7 @@
   },
   {
    "day": "2026-12-15",
-   "n": 43
+   "n": 42
   },
   {
    "day": "2026-12-16",
@@ -124,7 +124,7 @@
   },
   {
    "day": "2026-12-17",
-   "n": 4
+   "n": 5
   }
  ],
  "runs": [
@@ -132,9 +132,25 @@
    "workflow": "activity",
    "status": "in_progress",
    "conclusion": null,
+   "started": "2026-12-17T23:36:17Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/50184624121",
+   "seconds": null
+  },
+  {
+   "workflow": "pages build and deployment",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-17T20:09:48Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/50146660114",
+   "seconds": 43
+  },
+  {
+   "workflow": "activity",
+   "status": "completed",
+   "conclusion": "success",
    "started": "2026-12-17T20:09:14Z",
    "url": "https://github.com/bahira/experiments/actions/runs/50146551282",
-   "seconds": null
+   "seconds": 35
   },
   {
    "workflow": "pages build and deployment",
@@ -175,22 +191,6 @@
    "started": "2026-12-17T09:20:04Z",
    "url": "https://github.com/bahira/experiments/actions/runs/50019307350",
    "seconds": 41
-  },
-  {
-   "workflow": "pages build and deployment",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-17T09:06:01Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/50016798359",
-   "seconds": 53
-  },
-  {
-   "workflow": "activity",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-17T09:05:49Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/50016761211",
-   "seconds": 14
   }
  ],
  "issues": [
