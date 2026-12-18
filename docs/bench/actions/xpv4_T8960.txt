@@ -1,6 +1,6 @@
-# xpv4 T=8960 on ubuntu-latest, 2026-12-15T18:02:23Z
+# xpv4 T=8960 on ubuntu-latest, 2026-12-18T23:49:44Z
 loaded REAL Q,K,V from ./i08_qkv_D128_T8960_real.bin (N_TOK=8960, D=128)
-Build XPv4-D128 (T=8960, D=128): 3.98 ms | L3 SuperPages=0.02 MiB | Total XPv4=2.56 MiB (vs 8.8 MiB FP32)
-[D=128 B= 1] XPv4: min=0.078 ms avg=0.084 ms (11888 q/s) | Van FP32: 0.16 ms -> 2.1x | hits=1/1 | min_cos=0.998636 | max_dlogZ=0.99817 | ck=178
-[D=128 B= 8] XPv4: min=0.611 ms avg=0.618 ms (12943 q/s) | Van FP32: 1.14 ms -> 1.9x | hits=2/8 | min_cos=0.998409 | max_dlogZ=1.35229 | ck=1447
-[D=128 B=16] XPv4: min=1.154 ms avg=1.171 ms (13669 q/s) | Van FP32: 2.26 ms -> 2.0x | hits=4/16 | min_cos=0.994773 | max_dlogZ=1.70679 | ck=2907
+Build XPv4-D128 (T=8960, D=128): 3.16 ms | L3 SuperPages=0.02 MiB | Total XPv4=2.56 MiB (vs 8.8 MiB FP32)
+[D=128 B= 1] XPv4: min=0.057 ms avg=0.060 ms (16713 q/s) | Van FP32: 0.13 ms -> 2.2x | hits=1/1 | min_cos=0.998636 | max_dlogZ=0.99817 | ck=178
+[D=128 B= 8] XPv4: min=0.433 ms avg=0.440 ms (18198 q/s) | Van FP32: 1.00 ms -> 2.3x | hits=2/8 | min_cos=0.998409 | max_dlogZ=1.35229 | ck=1447
+[D=128 B=16] XPv4: min=0.862 ms avg=0.910 ms (17576 q/s) | Van FP32: 1.87 ms -> 2.2x | hits=4/16 | min_cos=0.994773 | max_dlogZ=1.70679 | ck=2907
