@@ -2,4 +2,4 @@
 zipnn unknown config: ZipNN method=1 bg_partitions=4 delta=None
 tensors compressed: 167
 raw   3457.2 MB
-zipnn 2463.1 MB  ratio 0.7125  speed 274.2 MB/s
+zipnn 2463.1 MB  ratio 0.7125  speed 254.9 MB/s
