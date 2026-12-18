@@ -1,6 +1,6 @@
 # MASTER -- every experiment
 
-_93 experiments across 10 domains · 93 done · 0 running · 0 blocked · repo `bahira/experiments` · dashboard https://bahira.github.io/experiments/_
+_113 experiments across 10 domains · 113 done · 0 running · 0 blocked · repo `bahira/experiments` · dashboard https://bahira.github.io/experiments/_
 
 Every number comes from a real run. Negative results are kept. Statuses: done = measured, blocked = needs a resource.
 
@@ -186,7 +186,107 @@ _agent `sentinel` · 2026-12-14 · report `M19-lid-2models.md`_
 Levina-Bickel per layer. Median ~1.7-2.3 (low intrinsic dim vs 896). Mean unreliable: repeated text -> near-duplicate points break the MLE.
 _agent `sentinel` · 2026-12-11 · report `R1-lid.md`_
 
-## ml  (38)
+## ml  (58)
+
+### ✅ B-ablate-ci · brainlab: ablate-ci
+**metric:** `refusal_before=0.85, refusal_after=0.8, ppl_before=5.01601121822993`
+CI models job
+_agent `brainlab` · 2026-12-18 · report `brainlab-REPORT.md`_
+
+### ✅ B-ablate-l14-40prompts · brainlab: ablate-L14-40prompts
+**metric:** `refusal_before=0.85, refusal_after=0.8, ppl_before=4.59`
+CI models job 151161322408 on a 4-core Linux runner
+_agent `brainlab` · 2026-12-18 · report `brainlab-REPORT.md`_
+
+### ✅ B-ablate-layer23-null · brainlab: ablate-layer23-null
+**metric:** `refusal_before=0.875, refusal_after=0.875, ppl_before=4.6289`
+run before the layer-range fix; superseded by the next run
+_agent `brainlab` · 2026-12-18 · report `brainlab-REPORT.md`_
+
+### ✅ B-certified-eval-gate · brainlab: certified-eval-gate
+**metric:** `see artifact`
+gate.py --demo re-run by the auditor on 2-core CPU
+_agent `brainlab` · 2026-12-18 · report `brainlab-REPORT.md`_
+
+### ✅ B-corpus-dedup · brainlab: corpus-dedup
+**metric:** `messages=454, tokens_total=203216, exact_dup_messages=17`
+Exact dups by sha256 of normalized text; near-dups greedy over 5-token shingles; token saving counted on dropped messages.
+_agent `brainlab` · 2026-12-18 · report `brainlab-REPORT.md`_
+
+### ✅ B-determinism · brainlab: determinism
+**metric:** `loss_a=1.2660009, loss_b=1.2660009, abs_diff=0.0`
+controls.py --mode determinism
+_agent `brainlab` · 2026-12-18 · report `brainlab-REPORT.md`_
+
+### ✅ B-gate-calibration · brainlab: gate-calibration
+**metric:** `see artifact`
+certificate vs paired bootstrap scored against the known effect; cert_coverage is precision (correct | fires), boot_fp is only over true-null trials
+_agent `brainlab` · 2026-12-18 · report `brainlab-REPORT.md`_
+
+### ✅ B-gibbs-pauli · brainlab: gibbs-pauli
+**metric:** `ground_energy_err=1.7763568394002505e-15, lnz_err_closed=2.6062707547680475e-11, lnz_err_brute=2.6048496692965273e-11`
+CI models job
+_agent `brainlab` · 2026-12-18 · report `brainlab-REPORT.md`_
+
+### ✅ B-kernel-local-frontier · brainlab: kernel-local-frontier
+**metric:** `global_ridge_mse=0.02167791797693859, mean_baseline_mse=0.2500027777777778, topk_exact_check=0.0`
+CI models job
+_agent `brainlab` · 2026-12-18 · report `brainlab-REPORT.md`_
+
+### ✅ B-noise-floor · brainlab: noise-floor
+**metric:** `same_seed_max_abs_diff=0.0, same_seed_argmax_agreement=1.0, diff_seed_kl=0.0`
+controls.py --mode noise
+_agent `brainlab` · 2026-12-18 · report `brainlab-REPORT.md`_
+
+### ✅ B-omp-random-features · brainlab: omp-random-features
+**metric:** `omp_mse=0.007223939869923164, random_mse=0.1088848258142069, ratio_random_over_omp=15.07277576707806`
+CI models job
+_agent `brainlab` · 2026-12-18 · report `brainlab-REPORT.md`_
+
+### ✅ B-plato-adjoint · brainlab: plato-adjoint
+**metric:** `64_rank32_scale_fit=1.2388242511683143, 64_rank32_scale_true=1.85, 64_rank32_r2_fit=0.59536489248609`
+CI models job
+_agent `brainlab` · 2026-12-18 · report `brainlab-REPORT.md`_
+
+### ✅ B-plato-square-pair · brainlab: plato-square-pair
+**metric:** `donor_layer=16, recv_layer=16, n_test=60`
+CI models job
+_agent `brainlab` · 2026-12-18 · report `brainlab-REPORT.md`_
+
+### ✅ B-plato-square-pair-1-5b · brainlab: plato-square-pair-1.5B
+**metric:** `donor_layer=16, recv_layer=16, n_test=40`
+CI models job
+_agent `brainlab` · 2026-12-18 · report `brainlab-REPORT.md`_
+
+### ✅ B-plato-square-pair-ci-700 · brainlab: plato-square-pair-CI-700
+**metric:** `r2_identity_L16=0.97, r2_fitted_L16=0.88, r2_random_L16=-1.048`
+CI models job 151161322408
+_agent `brainlab` · 2026-12-18 · report `brainlab-REPORT.md`_
+
+### ✅ B-pshufb-lut-port · brainlab: pshufb-lut-port
+**metric:** `ratio_pshufb_over_gather=1.48, gather_Gweight_s=0.66, pshufb_Gweight_s=0.98`
+2-core i7-7660U, machine loaded by 2 model jobs; ratio measured within the same process
+_agent `brainlab` · 2026-12-18 · report `brainlab-REPORT.md`_
+
+### ✅ B-sparse-qsim · brainlab: sparse-qsim
+**metric:** `top20_nonzero=128, top20_norm=0.9999999999999999, top20_sparse_bytes=1536`
+CI models job
+_agent `brainlab` · 2026-12-18 · report `brainlab-REPORT.md`_
+
+### ✅ B-xl-parity · brainlab: xl-parity
+**metric:** `cases=25, pass=18, fail=7`
+xl_parity.py run by a subagent; xeno-lang clone untouched
+_agent `brainlab` · 2026-12-18 · report `brainlab-REPORT.md`_
+
+### ✅ B-xnt-plato · brainlab: xnt-plato
+**metric:** `raw_bytes=268800, packed_bytes=181181, ratio=0.6740364583333334`
+CI models job
+_agent `brainlab` · 2026-12-18 · report `brainlab-REPORT.md`_
+
+### ✅ B-xpv4-index · brainlab: xpv4-index
+**metric:** `build_s=0.46925323699997534, o1_agree_full=30, lnz_err_full=2.842170943040401e-14`
+CI models job
+_agent `brainlab` · 2026-12-18 · report `brainlab-REPORT.md`_
 
 ### ✅ J-06 · XENO-FMM-64D (multipole kernel sum)
 **metric:** `5.6x @D=2, 1.0x @D=8/64`
