@@ -134,3 +134,5 @@ MIT for the scripts in this repo.
 ## Ecosystem
 
 Part of a four-repo pipeline (superspear -> SpearVM -> brainlab -> experiments). See [SYNERGIES.md](SYNERGIES.md); siblings: [SpearVM](https://github.com/bahira/SpearVM), [brainlab](https://github.com/bahira/brainlab), [experiments](https://github.com/bahira/experiments), [superspear](https://github.com/bahira/superspear).
+
+All reports: [docs/INDEX.md](docs/INDEX.md) (generated index of every document).

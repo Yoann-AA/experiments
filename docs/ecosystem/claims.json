@@ -728,6 +728,13 @@
     "verdict": "TRUE"
   },
   {
+    "file": "docs/INDEX.md",
+    "line": 33,
+    "repo": "experiments",
+    "text": "| [J-batch3-bounds-shannon.md](J-batch3-bounds-shannon.md) | J-batch 3: Dual-Bounds (TRUE), Shannon-RD (TRUE) |",
+    "verdict": "TRUE"
+  },
+  {
     "file": "docs/paper1-benchmark-report.md",
     "line": 15,
     "repo": "experiments",
@@ -1247,7 +1254,14 @@
   },
   {
     "file": "docs/MASTER.md",
-    "line": 198,
+    "line": 128,
+    "repo": "experiments",
+    "text": "Same checkpoint, same tensor selection. XENO roundtrip bit-exact, 566.7 MB/s vs 274.2 MB/s for ZipNN (official wheel 0.1.1, zstd+bg4, no delta). XENO ratio stable across models: 0.6664 (Qwen2.5-0.5B), 0.6673 (opt-125m bf16), 0.6651 (LFM3-1.",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/MASTER.md",
+    "line": 393,
     "repo": "experiments",
     "text": "MLA absorption 9e-16, chunked CE exactly equal (4x peak logits), INT4 KV bound S/2 holds (8x bandwidth), Blelloch scan 2e-12, Min-P mask identical, RoPE 4e-16, Amdahl 1.855 = claimed 1.85. T4 (torch 2.14.1+cu130) measured with finite L_inf ",
     "verdict": "MEASURED"
@@ -3567,13 +3581,6 @@
     "line": 140,
     "repo": "experiments",
     "text": "Note : le rapport conclut \u00ab TRUE \u00bb pour une autre affirmation (aucun point sous la borne de Shannon, \u00e9cart +0.845 bit), pas pour l'exactitude pointwise de la spec.",
-    "verdict": "TRUE"
-  },
-  {
-    "file": "docs/ecosystem/CLAIMS.md",
-    "line": 7,
-    "repo": "experiments",
-    "text": "| TRUE | 1 |",
     "verdict": "TRUE"
   },
   {

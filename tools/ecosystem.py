@@ -133,8 +133,8 @@ def cmd_claims(repos, _a):
     claims = []
     for name, root in repos.items():
         for p in files(root):
-            if p.suffix.lower() != ".md" or p.stat().st_size > 1_000_000:
-                continue
+            if p.suffix.lower() != ".md" or p.stat().st_size > 1_000_000 or "ecosystem" in p.relative_to(root).parts:
+                continue  # never index our own generated reports
             for i, line in enumerate(read(p).splitlines(), 1):
                 s = line.strip()
                 if not s or s.startswith(("```", "|---", "#")):
@@ -170,7 +170,7 @@ def cmd_gaps(repos, _a):
                           ("SECURITY.md", (root / "SECURITY.md").exists() or (root / ".github" / "SECURITY.md").exists())):
             if not ok:
                 gaps.append({"kind": "missing", "detail": f"{name} has no {label}"})
-        readme = read(root / "README.md")
+        readme = read(root / "README.md") + read(root / "docs" / "INDEX.md")
         for d in sorted((root / "docs").glob("*.md")) if (root / "docs").is_dir() else []:
             if d.name not in readme and d.stem not in readme and d.name != "README.md":
                 gaps.append({"kind": "orphan-doc", "detail": f"{name}/docs/{d.name} is not linked from README.md"})
