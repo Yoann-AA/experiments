@@ -1,0 +1,91 @@
+{
+  "SpearVM": {
+    "files": 174,
+    "has_changelog": true,
+    "has_ci": true,
+    "has_license": true,
+    "has_tests": true,
+    "head": "ad7b5f7",
+    "languages": {
+      "C": 18,
+      "JSON": 6,
+      "Markdown": 23,
+      "Python": 115,
+      "YAML": 5
+    },
+    "last_commit": "2026-12-18T18:38:40+01:00"
+  },
+  "_cross_mentions": {
+    "SpearVM": {
+      "brainlab": 9,
+      "experiments": 25,
+      "superspear": 64
+    },
+    "brainlab": {
+      "SpearVM": 10,
+      "experiments": 30,
+      "superspear": 7
+    },
+    "experiments": {
+      "SpearVM": 22,
+      "brainlab": 23,
+      "superspear": 19
+    },
+    "superspear": {
+      "SpearVM": 14,
+      "brainlab": 9,
+      "experiments": 26
+    }
+  },
+  "brainlab": {
+    "files": 99,
+    "has_changelog": true,
+    "has_ci": true,
+    "has_license": true,
+    "has_tests": true,
+    "head": "958eb9c",
+    "languages": {
+      "C": 1,
+      "JSON": 37,
+      "Markdown": 19,
+      "Python": 27,
+      "YAML": 2
+    },
+    "last_commit": "2026-12-15T22:16:34+01:00"
+  },
+  "experiments": {
+    "files": 323,
+    "has_changelog": true,
+    "has_ci": true,
+    "has_license": true,
+    "has_tests": true,
+    "head": "7b3331c",
+    "languages": {
+      "C": 4,
+      "JSON": 14,
+      "Markdown": 137,
+      "Python": 86,
+      "YAML": 11
+    },
+    "last_commit": "2026-12-18T15:29:50Z"
+  },
+  "superspear": {
+    "files": 479,
+    "has_changelog": true,
+    "has_ci": true,
+    "has_license": true,
+    "has_tests": true,
+    "head": "8a658fb",
+    "languages": {
+      "C": 2,
+      "JSON": 119,
+      "JavaScript": 32,
+      "Markdown": 48,
+      "Python": 9,
+      "Rust": 8,
+      "TypeScript": 129,
+      "YAML": 5
+    },
+    "last_commit": "2026-12-15T23:10:04+01:00"
+  }
+}

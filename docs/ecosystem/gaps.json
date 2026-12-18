@@ -1,0 +1,430 @@
+[
+  {
+    "detail": "brainlab/docs/PROMPTS-SYNTHESIS.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "brainlab/docs/XENO-OSFS-WINDOWS.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/COMPENDIUM.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/CONSOLIDATION-39-PAPERS.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/E8-ratio-invariance.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/G-2-xpv4-longer-context.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/G1-zipnn-roundtrip.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/G2-G4-fair-thread-stats.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/I-02-safetensors-result.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/I-03-e0-edge-cases.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/I-04-zipnn-result.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/I-06-l3-vs-dram-result.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/I-08-qkv-extraction.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/I-09-xpv4-real-data.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J-26-result.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J-27-result.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J-30-result.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J-31-result.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J-32-result.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J-36-result.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J-T4-gpu-results.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J-batch-blind-krr-repulsive.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J-batch10-partial-completion.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J-batch11-retrieval-spinglass.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J-batch12-goal-ideas.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J-batch2-rff-synapse.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J-batch3-bounds-shannon.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J-batch4-tt-cp-marginal.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J-batch5-dp-kessler.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J-batch6-fmm-synth.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J-batch7-spear-invariants.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J-batch8-synapse-lora.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J-batch9-xpv4-heston.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J02-int4-vs-int8.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J02-root-cause.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J03-dual-bound.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J03-pruned-kernel.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J05-scaleup.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J07-scaleup.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J11-scaleup.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J14-scaleup.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J17-scaleup.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J22-scaleup.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J27-real-guides.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J28-hetero.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J29-real-stations.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J32-real-pdb.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J33-scaleup.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J34-real-graphs.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J35-scaleup.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J51-sphere-rot.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J52-sharp-p.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J53-koopman.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J54-ml-decoding.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J55-twin-selectivity.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/J56-plato-dream.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/LFM3-xeno-vs-zipnn.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M02-int8-exact.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M02-int8-probe.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M06-plato-real-D.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M06-plato-real-dims.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M07-long-context-actions.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M07-long-context.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M08-j03-dual-bound.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M09-feed-completeness.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M14-xpv4-atlas.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M16-plato-ci.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M17-avx512.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M19-lid-2models.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M20-heston-bias.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M21-les-subgrids.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M22-exoplanet-2nd.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M25-repro-check.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M28-j08-scaleup.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M32-j15-noise.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M33-j16-scale.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M35-j18-scaleup.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M36-mppi-12seeds.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M36-mppi-seeds.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M37-j20-grammar.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M38-j21-rung4.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M40-j23-orbits.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M46-j36-gauges.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M47-j39-ranks.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M48-j04-adversarial.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/M50-opt125m.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/MASTER.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/MONOGRAPH-MAPPING.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/MUST-HAVES.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/NEGATIVE-RESULTS.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/P1-P4-plato-real.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/P6-perlayer.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/P7-brain-mri.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/PAPER1-DRAFT.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/PAPER1-INFO-BUDGET-DPI.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/PLAN-PLATO.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/R1-lid.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/R2-mppi.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/R3-heston.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/R4-flow-matching.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/TOP10-VAGUE2.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/XPv4-CI.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "experiments/docs/paper1-benchmark-report.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "superspear/docs/CODEX-INTEGRATION.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "superspear/docs/NEW-DOMAINS-TOP50.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "superspear/docs/TOP100.md is not linked from README.md",
+    "kind": "orphan-doc"
+  },
+  {
+    "detail": "superspear/docs/XENO-TOP50.md is not linked from README.md",
+    "kind": "orphan-doc"
+  }
+]

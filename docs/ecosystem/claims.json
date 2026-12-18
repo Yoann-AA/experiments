@@ -1,0 +1,3761 @@
+[
+  {
+    "file": "README.md",
+    "line": 99,
+    "repo": "SpearVM",
+    "text": "| KV cache + sliding-window fallback | bit-exact vs full recompute (logit diff 0.0); decode 1.10x / 1.26x / 1.69x / 2.86x at ctx 32/64/128/256 | wins |",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "README.md",
+    "line": 114,
+    "repo": "SpearVM",
+    "text": "| int8 KV cache + certified argmax (xeno bound) | 36 B/value vs 128 at dh=32 (3.56x smaller); score bound >= measured error (max 0.0289); 75.0% argmax certified, 0 disagreements | bound proved; 25% fall back |",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "SYNERGIES.md",
+    "line": 21,
+    "repo": "SpearVM",
+    "text": "| 6 | **Unified claims index**: every TRUE / FALSE / UNVERIFIABLE / measured claim with file:line | `ecosystem.py claims` -> `docs/ecosystem/CLAIMS.md` |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/AUDIT-F32-TRAINING.md",
+    "line": 45,
+    "repo": "SpearVM",
+    "text": "Measured on f32 `gelu_backward` (local bench, loaded machine): ~176 us at",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/survey-xeno.md",
+    "line": 31,
+    "repo": "SpearVM",
+    "text": "- **Measured numbers** (from `real-kv-validation/RESULTS.md` \u00a71, real Qwen2.5-0.5B weights, 32 MiB slice): XENO `66.29%` ratio, encode `204.0 MB/s`, decode `164.8 MB/s`; zstd-19 `76.82%`, zlib-9 `79.22%`, lzma-6 `70.53%`, lzma-9 `70.34%`. T",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/survey-xeno.md",
+    "line": 51,
+    "repo": "SpearVM",
+    "text": "- **Measured numbers** (`docs/XENO_SYSTEM.md` \u00a70, this rig): BF16 mode on 8 MiB synthetic tensor `75.12%`; with the per-block v7/v7e/raw router on 8 MiB gaussian BF16 `66.17%` vs `75.13%` fixed v7, and `100.02%` on uniform random where fixe",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/survey-xeno.md",
+    "line": 78,
+    "repo": "SpearVM",
+    "text": "- **Measured numbers** (`docs/OPT_XPV4_FINDINGS.md`): isolated 1M prototype `46 ms` brute FP32 (268 MB) vs `20 ms` INT8 scan + re-rank (75 MB), `2.30x`, `0.015%` re-ranked, `3.56x` smaller key footprint, `0 mismatch` over uniform/clustered/",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/survey-xeno.md",
+    "line": 85,
+    "repo": "SpearVM",
+    "text": "- **Measured numbers** (`real-kv-validation/RESULTS_MMAP.md`): 8.39M keys, index `1.23 GB (146.8 B/key)`, index RSS `1274 MiB -> ~10 MiB`, query band RAM `0.818 / 0.876 / 1.626 ms` vs mmap `0.796 / 0.864 / 1.577 ms` (no measurable overhead,",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/survey-xeno.md",
+    "line": 94,
+    "repo": "SpearVM",
+    "text": "- `docs/XENO_OS_lazy.md` \u00a73 (sandbox, 3.5 GB RAM): XN2G `4180 Mio` virtual read with `8 Mio` decoded memory at peak (8 MiB budget); XNF2 `4400 Mio` mmap scan `bit-exact`, memfd peak `8 Mio`; process RSS peak `508 Mo` at 64 MiB budget (3 GB ",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/survey-xeno.md",
+    "line": 95,
+    "repo": "SpearVM",
+    "text": "- `osfs/linux/RESULTS.md` (WSL Alpine): 1 MiB and 8 MiB files sequential and random `BIT-EXACT (0 mismatch)`; sequential hit rate `87.5%` exactly = 32 KiB/4 KiB - 1; random 8 MiB with 1 MiB window thrashes (`decodes=4016`, `evictions=3984`,",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/survey-xeno.md",
+    "line": 121,
+    "repo": "SpearVM",
+    "text": "- **Measured numbers** (`real-kv-validation/RESULTS.md` \u00a76, 2-core): bucket-factored GEMV `261.2 ms` vs raw BF16 `10.4 ms` = `0.040x` (slow), footprint `3.0 B/weight`, exactness `max|err| 2.98e-08`, `bit-identical rows 131072 / 131072`, `ar",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/survey-xeno.md",
+    "line": 138,
+    "repo": "SpearVM",
+    "text": "- **Measured numbers** (from `core/cuda/README.md`, i.e. README claims of T4 runs; the repo also has `docs/data/t4_repro_2026-12-16.json`): Top7 `0.209 ms` `320.38 GB/s` vs `0.685 ms` raw; dp4a exact `max|dy| = 6.77e-8..8.18e-8` vs FP64 on ",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/survey-xeno.md",
+    "line": 145,
+    "repo": "SpearVM",
+    "text": "- **Measured numbers**: rotated XPv4 query returns the same argmax and same chunks (`1/65536`) but `19.2x` slower at 1M (`18.176 ms` vs `0.945 ms`) because int8 quantization is not rotation-invariant; a separate dated run (2026-12-09, i7-76",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/survey-xeno.md",
+    "line": 152,
+    "repo": "SpearVM",
+    "text": "- **8-wide SIMD dot was a measured regression** (`docs/OPT_XPV4_FINDINGS.md`): `172 ns` baseline 4-wide vs `219 ns` 8-wide per 16-key chunk (`0.78x`), due to ymm spilling on Haswell.",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/survey-xeno.md",
+    "line": 160,
+    "repo": "SpearVM",
+    "text": "1. **XPv4Mmap-style out-of-core layout with a tiny resident hot table** (`core/xeno_xpv4_mmap.h` + `core/xeno_xpv4.h`). Rationale: the Super-Page table is ~1.25 B/key and stays in RAM while the bulk is OS-mapped; measured `1274 MiB -> ~10 M",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/PLAN.md",
+    "line": 37,
+    "repo": "SpearVM",
+    "text": "0.59x/0.44x/0.29x (K=2/4/8) - a measured NEGATIVE speed result, the",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/survey-forge-arch.md",
+    "line": 33,
+    "repo": "SpearVM",
+    "text": "- **Measured** [stored]: `docs/MEASURED.md` - \"float VM (precompiled) 234.8 us/point\",",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/combos.md",
+    "line": 121,
+    "repo": "SpearVM",
+    "text": "Follow-up: trained bases + absorbed decode measured - absorbed is 1.56x/1.51x",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/combos.md",
+    "line": 152,
+    "repo": "SpearVM",
+    "text": "asserts bound >= measured, bound < 100x measured and loose > 1e5 x bound.",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/combos.md",
+    "line": 220,
+    "repo": "SpearVM",
+    "text": "3.56x smaller cache (36 vs 128 B/value at dh=32), score bound >= measured",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/survey-xeno-family.md",
+    "line": 12,
+    "repo": "SpearVM",
+    "text": "`[XENO-VERIFY] N=1048581 | Parity=TRUE | Top7-3Bit=74.60% | Shannon=65.78% | exc=20461 | Freivalds=(1,0)`",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/goal/survey-experiments.md",
+    "line": 31,
+    "repo": "SpearVM",
+    "text": "| Materialized bound-pruned kernel: cost measured | partial | Interleaved timing of brute vs pruned vs bound-only | pruned \"x6.8 to x16.6\" slower than brute; \"the bound alone already costs 2.3 to 12.8x the complete bruteforce\" (`docs/J03-pr",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/findings.md",
+    "line": 35,
+    "repo": "SpearVM",
+    "text": "| M4 KV cache (C1) | done | bit-exact vs full recompute (test atol 1e-12; CI logits diff 0.0); speedup 1.06-1.11x / 1.24-1.29x / 1.65-1.76x / 3.00-3.32x at ctx 32/64/128/256 | ctx > window falls back to recompute (documented) |",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/findings.md",
+    "line": 36,
+    "repo": "SpearVM",
+    "text": "| M4 Linear attention (C2) | done | exact vs the quadratic definition (1e-12), finite-difference gradcheck of dq/dk/dv; speedup 1.75x / 3.44x / 6.97x / 14.61x / 26.76x at T=128..2048 | softmax arm is numpy, not the AVX2 kernel; quality not ",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/findings.md",
+    "line": 58,
+    "repo": "SpearVM",
+    "text": "| Activation fast-slot + algebraic certificates | call floor 0.29 us (0.004 ns/elem); `gelu_erf` champion 0.963 ns/elem (Linf 2.05e-5, ALU 27); `gelu_quintic` 0.656 ns/elem, Linf 1.74e-2, ADMIT unresolvable (<3 sigma); rational gelu/silu re",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/findings.md",
+    "line": 69,
+    "repo": "SpearVM",
+    "text": "| 2. GQA/MQA | `MiniGPT(n_kv_heads=h)`; hkv=4/2/1: params 53856/49760/47712, KV cache at ctx 256 131072/65536/32768 B (2x/4x smaller); f64 gradcheck per config, cache == recompute, npz + mmap roundtrip; rejects `heads % hkv != 0` and GQA + ",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/findings.md",
+    "line": 70,
+    "repo": "SpearVM",
+    "text": "| 3. int8 KV + certified argmax (xeno `ub_t`) | `spur_math/kv8.py`: 36 B/value vs 128 at dh=32 (3.56x smaller); score bound >= measured error (max 0.0289); certified argmax 75.0% of rows, 0 disagreements; output bound >= error | numpy refer",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/findings.md",
+    "line": 110,
+    "repo": "SpearVM",
+    "text": "| int8 KV inside MiniGPT (`kv_int8=True`) | the cache is >3x smaller (int8 codes + one f32 scale per row), logits drift < 0.5 vs the f32 cache with the same top-1, incremental decode equals the full forward within the bound, works with RoPE",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/findings.md",
+    "line": 126,
+    "repo": "SpearVM",
+    "text": "| Adaptive acquisition (`MarginModel.acquire`) | correctness vs the dense argmax and `verify()`; retained values never re-read, invalidated ones exactly once; deterministic. Measured (300 seeds, 4 classes x 6 features): fixed 6.0000 vs gree",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/survey-superspear.md",
+    "line": 427,
+    "repo": "SpearVM",
+    "text": "- **Numbers:** the index code itself carries no measured numbers; `docs/XENO-TOP50.md` claims \"65.0x moins de dot products \u00e0 5% de bruit, SCORE_EXACT=true\" (README-style claim about the prototype) and \"1M : 0.129 ms (1085x) ; 4.19M : 0.74 m",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/goal/mapping.md",
+    "line": 84,
+    "repo": "SpearVM",
+    "text": "| Exact bucket accumulation (Kulisch, BF16 GEMV) | `spur_math/exact.py` | has | same primitive as K8; measured 0.04x speed there |",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "README.md",
+    "line": 21,
+    "repo": "brainlab",
+    "text": "| `bench-pshufb.patch`, `bench-q8dot.c` | the measured `i32gather` -> `pshufb` LUT port for the XENO Q8 GGML kernel (1.48x, bit-identical) |",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "SYNERGIES.md",
+    "line": 21,
+    "repo": "brainlab",
+    "text": "| 6 | **Unified claims index**: every TRUE / FALSE / UNVERIFIABLE / measured claim with file:line | `ecosystem.py claims` -> `docs/ecosystem/CLAIMS.md` |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/XENO-OSFS-WINDOWS.md",
+    "line": 105,
+    "repo": "brainlab",
+    "text": "| No driver needed on Windows | source + install probe | IAT hook + CreateRemoteThread launcher; no WinFsp/Dokan present | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/XENO-OSFS-WINDOWS.md",
+    "line": 106,
+    "repo": "brainlab",
+    "text": "| Transparent read of XNF2 is bit-exact | SHA-256 before/after | BB9F... and AA48... both match | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/XENO-OSFS-WINDOWS.md",
+    "line": 107,
+    "repo": "brainlab",
+    "text": "| Needs the launcher | plain python on deleted original | FileNotFoundError | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/XENO-OSFS-WINDOWS.md",
+    "line": 108,
+    "repo": "brainlab",
+    "text": "| Ordinary files unaffected | read plain.txt through launcher | \"plain passthrough\" | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/XENO-OSFS-WINDOWS.md",
+    "line": 109,
+    "repo": "brainlab",
+    "text": "| It is a real mounted filesystem | README + source | no driver, per-process hook only | FALSE |",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/STATUS.md",
+    "line": 31,
+    "repo": "brainlab",
+    "text": "Les deux d\u00e9p\u00f4ts partagent la philosophie (aucun chiffre non mesur\u00e9, verdicts TRUE/FALSE/UNVERIFIABLE, n\u00e9gatifs conserv\u00e9s) et des briques communes (codec BF16, Procrustes, 0.5B), mais ils ne font pas la m\u00eame chose :",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/prompts-survey/part6.md",
+    "line": 5,
+    "repo": "brainlab",
+    "text": "- CPU kernels: AVX2+FMA ball/box/Minkowski bounds and early-break transfer contraction are ready templates for exact-pruning kernels; improves the XPv4-style partition/retrieval experiments at a measured ~604 MiB footprint.",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/prompts-survey/part5.md",
+    "line": 7,
+    "repo": "brainlab",
+    "text": "- Validated content: \"DLS 10\u201340 \u00b5s vs SPEAR 1.3\u20133 \u00b5s, \u00d78\u2013\u00d712 measured\"; \"SPEAR lock 100% vs DLS 36.6\u201385.3%\"; \"\u03c0* = \u2212(3.1 sin \u03b8 + 1.6 \u03b8\u0307), V\u0307 = \u22126.4 \u03b8\u0307\u00b2\"; \"\u03b8\u2082 plateau ~11\u00b0 L\u221e, lifted by targeting cos \u03b8\u2082\"; \"\u00d7300 000 flagged as projection, not",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "CITATION.md",
+    "line": 21,
+    "repo": "experiments",
+    "text": "are cited the same way as positive ones -- quote the verdict (TRUE / FALSE / PARTIAL /",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "CITATION.md",
+    "line": 22,
+    "repo": "experiments",
+    "text": "UNVERIFIABLE), not just the number.",
+    "verdict": "UNVERIFIABLE"
+  },
+  {
+    "file": "README.md",
+    "line": 20,
+    "repo": "experiments",
+    "text": "**TRUE / FALSE / UNVERIFIABLE** \u2014 never rounded into a nicer story.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 28,
+    "repo": "experiments",
+    "text": "| XENO weight compression (Qwen2.5-0.5B, 169 BF16 tensors) | ratio **0.6664** bit-exact vs zstd-19 0.7714, lzma-9 0.7078 | XENO wins on ratio, ~76-107x faster |",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "README.md",
+    "line": 30,
+    "repo": "experiments",
+    "text": "| ZipNN roundtrip | bit-exact on the official wheel 0.1.1 (4 dtypes + weight matrix) | TRUE \u2014 the earlier non-exact bytes came from the mingw build |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 31,
+    "repo": "experiments",
+    "text": "| E=0 / degenerate buckets | bit-exact, no crash, floor 0.5031 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 33,
+    "repo": "experiments",
+    "text": "| XPv4 exact int8 without rerank | every int8-only rule tried stays at 4/16 | FALSE \u2014 the int8 error at the top is a variable positive bias (+0.5..+2.0), not an offset |",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "README.md",
+    "line": 34,
+    "repo": "experiments",
+    "text": "| XPv4 long context | hits, cos **0.994773** and dlogZ identical at T = 2048 / 4096 / 8192 / 8960; cost 6.6 -> 9.9 ms | TRUE (quality invariant in T; speedups noisy) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 35,
+    "repo": "experiments",
+    "text": "| Plato's Key, same family (base<->instruct) | cosine **0.9968**, retrieval top-8 **99.8%** | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 36,
+    "repo": "experiments",
+    "text": "| Plato's Key, real Qwen hidden states at D != 128 | cos **0.99999** at D = 64 / 128 / 256 (control <= 0) | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 37,
+    "repo": "experiments",
+    "text": "| Plato's Key, cross-family (Qwen<->distilgpt2) | cosine **-0.003 -> 0.854**, top-8 65% | TRUE (partial) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 38,
+    "repo": "experiments",
+    "text": "| Plato's Key, brain MRI images | cosine **0.23 -> 0.62**, top-8 98% (400 imgs of 2169) | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 39,
+    "repo": "experiments",
+    "text": "| flow matching 2D | energy dist **0.0057 vs 0.236** (97.6% closer); step curve bottoms at 110-120 steps | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 42,
+    "repo": "experiments",
+    "text": "| Heston pricing | closed **8.6378** vs MC 8.6698\u00b10.018 (1.77 SE), validated vs BS 7e-6 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 43,
+    "repo": "experiments",
+    "text": "| blind-isometry search | argmax invariant; **R recoverable** (cos 1.0); error grows linearly in noise | TRUE (obfuscation, not encryption) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 44,
+    "repo": "experiments",
+    "text": "| repulsive partition ascent | NN dist **1.76x**, log-density -11.7 | TRUE (qualitative) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 46,
+    "repo": "experiments",
+    "text": "| spin-glass ground state (bounded cut) | **exact at 28 qubits** (6.1 GB peak); 99.96% pruned | TRUE for bounded-cut pruning; the #P histogram (J-52) enumerates 2^30 states in 29.5 s with a few MB |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 47,
+    "repo": "experiments",
+    "text": "| Shannon rate-distortion | **0 points below Shannon** at N=800k, b=1..8; gap +0.947 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 48,
+    "repo": "experiments",
+    "text": "| Fibonacci braiding invariants | power traces exact to **9.5e-13** over 58 named knots + 8000 stress words | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 49,
+    "repo": "experiments",
+    "text": "| LoRA synthesis rank frontier | retrieval beats SGD by **230x at 2D**, 1.6x at 32D, none at 48D | TRUE (continuous decay, quality not time) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 50,
+    "repo": "experiments",
+    "text": "| O(2) gauge averaging (drumhead) | canonical gauge incomplete; completing it cuts E **0.8545 -> 0.6947**; O(2) averaging is worst (1.32) | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 51,
+    "repo": "experiments",
+    "text": "| XENO bf16 ratio model | **ratio = P*(0.5 + H/16 + 0.0031 + 1.5p)** predicts all 11 sources within 0.0011; ~2/3 <=> H ~ 2.62 bits | TRUE - 2/3 is the bf16 format, not the model (raw fp16: 1.0005) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 54,
+    "repo": "experiments",
+    "text": "| Dual-bound pruning kernel | materialized: **6.8-16.6x slower** than brute force | FALSE - the bound costs more than it saves |",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "README.md",
+    "line": 55,
+    "repo": "experiments",
+    "text": "| SHARP-P spin-glass #P (J-52) | 30 qubits (2^30 states) in 29.5 s: Z(DOS) = Z(direct) at **6e-16**, Omega_GS, all thermodynamics from one pass | TRUE (CI run 49549142698) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 56,
+    "repo": "experiments",
+    "text": "| Lorenz-96 Koopman EDMD (J-53) | cos **0.996** over 20 closed-loop steps, zero PDE calls (persistence 0.850) | TRUE on accuracy; **no speedup** (x1.0) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 58,
+    "repo": "experiments",
+    "text": "| LES grid convergence | non-monotone over 5 seeds (n=64 worse than n=32) | FALSE - no convergence observed |",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "README.md",
+    "line": 61,
+    "repo": "experiments",
+    "text": "| Twin selectivity (J-55) | pruned Dinkelbach on 1M bilinear ratios: lambda = brute at **0 ulp**, 4 iters, 31.7% blocks, **x10.6** | TRUE - first real pruning speedup; oscillates without a positive denominator |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "README.md",
+    "line": 62,
+    "repo": "experiments",
+    "text": "| Dream-logic exclusion (J-56) | trap 8/8 -> **8/8** recovered by a rank-1 query projection, keys untouched; direction 0.9993 from 8 keys | TRUE - costs true signal when no trap exists |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "SYNERGIES.md",
+    "line": 21,
+    "repo": "experiments",
+    "text": "| 6 | **Unified claims index**: every TRUE / FALSE / UNVERIFIABLE / measured claim with file:line | `ecosystem.py claims` -> `docs/ecosystem/CLAIMS.md` |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/CODEX.md",
+    "line": 69,
+    "repo": "experiments",
+    "text": "Same checkpoint, same tensor selection. XENO roundtrip bit-exact, 566.7 MB/s vs 274.2 MB/s for ZipNN (official wheel 0.1.1, zstd+bg4, no delta). XENO ratio stable across models: 0.6664 (Qwen2.5-0.5B), 0.6673 (opt-125m bf16), 0.6651 (LFM3-1.",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/CODEX.md",
+    "line": 294,
+    "repo": "experiments",
+    "text": "MLA absorption 9e-16, chunked CE exactly equal (4x peak logits), INT4 KV bound S/2 holds (8x bandwidth), Blelloch scan 2e-12, Min-P mask identical, RoPE 4e-16, Amdahl 1.855 = claimed 1.85. T4 (torch 2.14.1+cu130) measured with finite L_inf ",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/CODEX.md",
+    "line": 430,
+    "repo": "experiments",
+    "text": "- **TRUE :** les mecanismes d'exactitude se reproduisent (Dinkelbach exact, BVH = brute 5.3e-16, 0/20 oracle acoustique, invariants J-37 tous exacts, DP/Laplace, integration conservante).",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/CODEX.md",
+    "line": 431,
+    "repo": "experiments",
+    "text": "- **TRUE :** les chiffres de tete (latences, speedups, echelles 1M/2^20/40 qubits, memoire GPU) ne se reproduisent pas - 109 non testes et 67 ecarts, presque tous a echelle reduite.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/CODEX.md",
+    "line": 432,
+    "repo": "experiments",
+    "text": "- **FALSE :** << tout ecart est documente >> - 6 claims sur 233 (2.6 %) sont des ecarts silencieux, concentres dans le groupe 2 : Kessler/3-body/Heston/DP-oracle mesurent une propriete voisine mais pas la cible numerique de la spec (ex. Hes",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/E8-ratio-invariance.md",
+    "line": 32,
+    "repo": "experiments",
+    "text": "- **TRUE (mesure) :** sur toute source dense a haute entropie - gaussien, lowrank, bruit,",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/E8-ratio-invariance.md",
+    "line": 37,
+    "repo": "experiments",
+    "text": "- **FALSE : \u00ab le ratio est ~2/3 partout \u00bb.** Les donnees structurees tombent au plancher du",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/E8-ratio-invariance.md",
+    "line": 40,
+    "repo": "experiments",
+    "text": "- **FALSE : \u00ab XENO domine zstd sur tout bf16 \u00bb.** Sur one-hot zstd fait 0.0138 contre",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/E8-ratio-invariance.md",
+    "line": 116,
+    "repo": "experiments",
+    "text": "- **TRUE (derive) :** `ratio = P * (0.5 + H/16 + 0.0031 + 1.5p)`, verifie sur les",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/E8-ratio-invariance.md",
+    "line": 118,
+    "repo": "experiments",
+    "text": "- **TRUE :** le plancher 0.5031 est le meme modele avec H=0, p=0, P=1 :",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/E8-ratio-invariance.md",
+    "line": 120,
+    "repo": "experiments",
+    "text": "- **TRUE :** le 1.2991 est le meme modele multiplie par le padding :",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/E8-ratio-invariance.md",
+    "line": 123,
+    "repo": "experiments",
+    "text": "- **TRUE :** \u00ab ~2/3 \u00bb <=> H ~ 2.62 bits. Gaussien 2.54 -> 0.662 ; lowrank 2.62 ->",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/E8-ratio-invariance.md",
+    "line": 126,
+    "repo": "experiments",
+    "text": "- **TRUE :** pour un tenseur multiple de 16384 sans exception, le format borne le",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/E8-ratio-invariance.md",
+    "line": 129,
+    "repo": "experiments",
+    "text": "- **FALSE :** \u00ab le ratio ~2/3 est une constante du format \u00bb. Le format fixe le",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/E8-ratio-invariance.md",
+    "line": 133,
+    "repo": "experiments",
+    "text": "- **FALSE :** \u00ab XENO domine zstd sur tout bf16 \u00bb (inchange : one-hot 0.5103 contre",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/E8-ratio-invariance.md",
+    "line": 189,
+    "repo": "experiments",
+    "text": "- **TRUE (mesure) - le ~2/3 est une propriete du payload bf16, pas du dtype source :**",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/E8-ratio-invariance.md",
+    "line": 195,
+    "repo": "experiments",
+    "text": "- **TRUE - l'inflation 1.2991 n'est pas une propriete des poids vision :** les 21",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/E8-ratio-invariance.md",
+    "line": 199,
+    "repo": "experiments",
+    "text": "- **FALSE - \u00ab XENO compresse le fp16 \u00bb :** en fp16 brut, XENO reste a 1.0005 sur les 5",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/E8-ratio-invariance.md",
+    "line": 205,
+    "repo": "experiments",
+    "text": "- **FALSE - \u00ab le ~2/3 est partout \u00bb :** le plancher 0.5031 et l'inflation 1.2991 restent",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/M02-int8-probe.md",
+    "line": 9,
+    "repo": "experiments",
+    "text": "**TRUE** pour \u00ab hits int8 (corrig\u00e9) = hits FP32 \u00e0 B=16 \u00bb : **16/16** avec le correctif, contre 4/16 pour",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M02-int8-probe.md",
+    "line": 10,
+    "repo": "experiments",
+    "text": "l'int8 pur et 16/16 pour le rerank FP32. **FALSE** pour \u00ab speedup mesur\u00e9 >= int8 actuel \u00bb : le correctif",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/M02-int8-probe.md",
+    "line": 16,
+    "repo": "experiments",
+    "text": "**FALSE** pour \u00ab exact par construction \u00bb : aucune borne pire-cas ne garantit 16/16 (voir \u00a7Pourquoi pas",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/M02-int8-probe.md",
+    "line": 105,
+    "repo": "experiments",
+    "text": "- **TRUE (mesur\u00e9)** : \u00e0 B=16, M02_TOPK=16 donne 16/16 hits, \u00e9gal au rerank FP32.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M02-int8-probe.md",
+    "line": 106,
+    "repo": "experiments",
+    "text": "- **FALSE (mesur\u00e9)** : \u00ab co\u00fbt \u2264 int8 \u00bb. Le correctif n'est jamais plus rapide (4.60 vs 4.70 ms m\u00e9dians",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/M02-int8-probe.md",
+    "line": 109,
+    "repo": "experiments",
+    "text": "- **TRUE (mesur\u00e9)** : valeur et logZ inchang\u00e9s vs int8 pur (min_cos 0.994773, dlogZ 1.70679) ; seul",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M02-int8-probe.md",
+    "line": 111,
+    "repo": "experiments",
+    "text": "- **TRUE (mesur\u00e9)** : le rang int8 du vrai max est 10-11 au pire (K=10 manque 1 query, K=12 non) ;",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M02-int8-probe.md",
+    "line": 113,
+    "repo": "experiments",
+    "text": "- **FALSE** : \u00ab l'argmax est exact par construction \u00bb. Aucune borne pire-cas ne tient \u00e0 co\u00fbt int8",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/M02-int8-probe.md",
+    "line": 115,
+    "repo": "experiments",
+    "text": "- **FALSE** : \u00ab le score int8 du probe est corrig\u00e9 \u00bb. Le score est inchang\u00e9 ; c'est l'\u00e9lection qui",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/M02-int8-probe.md",
+    "line": 223,
+    "repo": "experiments",
+    "text": "- **TRUE (mesur\u00e9)** : sur le second jeu, M02_TOPK=16 donne 0/16, identique \u00e0 l'int8 pur.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M02-int8-probe.md",
+    "line": 224,
+    "repo": "experiments",
+    "text": "- **TRUE (mesur\u00e9)** : le rang int8 du vrai max y est 750-896 (C : 860), pas 10-11.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M02-int8-probe.md",
+    "line": 225,
+    "repo": "experiments",
+    "text": "- **FALSE** : \u00ab le rang pire est 10-11 et K=16 garde >= 4 rangs de marge \u00bb comme propri\u00e9t\u00e9 du",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/M02-int8-probe.md",
+    "line": 227,
+    "repo": "experiments",
+    "text": "- **FALSE** : \u00ab l'exactitude empirique \u00e0 K=16 tient sur un second jeu de la m\u00eame famille \u00bb.",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/M02-int8-probe.md",
+    "line": 228,
+    "repo": "experiments",
+    "text": "- **TRUE (mesur\u00e9)** : K=2048 et K=4096 redonnent 16/16 ; mais ce n'est plus un co\u00fbt int8.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M02-int8-probe.md",
+    "line": 229,
+    "repo": "experiments",
+    "text": "- **TRUE (mesur\u00e9)** : le rerank FP32 reste exact (16/16) sur le m\u00eame fichier.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/paper1-benchmark-report.md",
+    "line": 15,
+    "repo": "experiments",
+    "text": "| **XENO** | **658.4 MB** | **0.6664** | 53.3 MB/s | **bit-exact \u2705** |",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/paper1-benchmark-report.md",
+    "line": 17,
+    "repo": "experiments",
+    "text": "| zstd -19 | 762.1 MB | 0.7714 | 0.7 MB/s | bit-exact \u2705 |",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/paper1-benchmark-report.md",
+    "line": 18,
+    "repo": "experiments",
+    "text": "| zstd -3 | 766.3 MB | 0.7756 | ~109 MB/s | bit-exact \u2705 |",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/paper1-benchmark-report.md",
+    "line": 19,
+    "repo": "experiments",
+    "text": "| lzma -9 | 699.2 MB | 0.7078 | 0.5 MB/s | bit-exact \u2705 |",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/J-batch7-spear-invariants.md",
+    "line": 10,
+    "repo": "experiments",
+    "text": "| E8 roots: 240 vectors, all norm^2=2 | 240, True | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-batch7-spear-invariants.md",
+    "line": 11,
+    "repo": "experiments",
+    "text": "| Th.8 4-design: sum r r^T = 60 I8 | max deviation **0.00e+00** | TRUE (exact) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-batch7-spear-invariants.md",
+    "line": 12,
+    "repo": "experiments",
+    "text": "| BT31 E8 fast decoder vs brute force ([-2,2]^8 lattice) | 3/3 queries identical distances, point in E8 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-batch7-spear-invariants.md",
+    "line": 13,
+    "repo": "experiments",
+    "text": "| Th.5 Cardano 3x3 vs LAPACK (100k matrices) | max \\|dlambda\\| = **1.49e-13** (paper: 1.696e-13) | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-batch7-spear-invariants.md",
+    "line": 14,
+    "repo": "experiments",
+    "text": "| Th.4 Wasserstein-1 closed form vs exact coupling | 0.008894163506 vs 0.008894163506, diff **0.00e+00** | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-batch7-spear-invariants.md",
+    "line": 15,
+    "repo": "experiments",
+    "text": "| Th.3 Gabor gradient bound sqrt(2g/e)+w | sup \\|\\|grad\\|\\| = 4.6447 <= bound 5.8578 | TRUE (bound holds, not tight) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-batch7-spear-invariants.md",
+    "line": 16,
+    "repo": "experiments",
+    "text": "| Sec.4 pendulum, law of the LaSalle proof, from 0.3 rad | -> theta=0, theta_dot=0, \\|u\\|max 0.88 | TRUE (local) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-batch7-spear-invariants.md",
+    "line": 17,
+    "repo": "experiments",
+    "text": "| Sec.4 hybrid controller, from hanging (pi) | **stays at pi**, u=0 | FALSE (no swing-up) |",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/J-batch7-spear-invariants.md",
+    "line": 18,
+    "repo": "experiments",
+    "text": "| Sec.4 hybrid controller, from pi-0.4 | -> theta=-0.0129, saturated \\|u\\|=2 | TRUE (catches) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-batch7-spear-invariants.md",
+    "line": 38,
+    "repo": "experiments",
+    "text": "| MLA absorption: score(q, c W_UK) == score(q W_UK^T, c) | max diff **8.88e-16** | TRUE (exact up to fp) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-batch7-spear-invariants.md",
+    "line": 39,
+    "repo": "experiments",
+    "text": "| Chunked cross-entropy == full CE | 39.414521688156 == full; \\|chunk - fp64 ref\\| = **0.00e+00** | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-batch7-spear-invariants.md",
+    "line": 40,
+    "repo": "experiments",
+    "text": "| peak logits memory N*V -> C*V | 1 024 000 -> 256 000 (4x at N=512, C=128; 32x at N=4096) | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-batch7-spear-invariants.md",
+    "line": 41,
+    "repo": "experiments",
+    "text": "| INT4 KV-cache: \\|Delta\\|_inf <= S/2 | max err 0.2114 <= bound 0.2191 | TRUE (bound), 8x bandwidth |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-batch7-spear-invariants.md",
+    "line": 42,
+    "repo": "experiments",
+    "text": "| Blelloch/scalar log-formula scan == sequential | max diff **1.91e-12** | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-batch7-spear-invariants.md",
+    "line": 43,
+    "repo": "experiments",
+    "text": "| Min-P sort-free mask == sorted-threshold mask | identical, 16/10000 kept | TRUE (exact) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-batch7-spear-invariants.md",
+    "line": 44,
+    "repo": "experiments",
+    "text": "| RoPE phasor == cos/sin rotation | max diff **4.44e-16** | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-batch7-spear-invariants.md",
+    "line": 45,
+    "repo": "experiments",
+    "text": "| Amdahl decomposition | S_global = **1.8550** (paper: 1.85x) | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-batch7-spear-invariants.md",
+    "line": 47,
+    "repo": "experiments",
+    "text": "UNVERIFIABLE here: the GPU speedups (2.32x .. 452.61x on Tesla T4) -- this machine has no GPU.",
+    "verdict": "UNVERIFIABLE"
+  },
+  {
+    "file": "docs/PAPER1-DRAFT.md",
+    "line": 13,
+    "repo": "experiments",
+    "text": "Large language models ship as hundreds of megabytes of BF16 weights, and a lossless codec has to be exact: any bit flipped changes the model. We present XENO, a lossless BF16 codec built on three ideas. Bucket-factored arithmetic regroups t",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/PAPER1-DRAFT.md",
+    "line": 73,
+    "repo": "experiments",
+    "text": "**Setup.** Qwen2.5-0.5B, 169 BF16 tensors with at least 4096 elements, 987.9 MB raw. Machine: Intel i7-7660U (Kaby Lake, 2 cores / 4 threads, 4 MiB L3), 16 GB RAM. Single runs unless stated (`docs/paper1-benchmark-report.md`). Tensors below",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/PAPER1-DRAFT.md",
+    "line": 138,
+    "repo": "experiments",
+    "text": "Conclusion: the memory-traffic reduction does not translate into a speed gain on this CPU. The 1.05x-1.27x figure probably comes from other hardware or another kernel and must be re-measured on the target machine before it can be claimed (`",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/PAPER1-DRAFT.md",
+    "line": 150,
+    "repo": "experiments",
+    "text": "- **The hardware is unfavorable.** The i7-7660U has 4 MiB L3 and no AVX-512; server-class numbers are to be measured (`docs/paper1-benchmark-report.md`; `experiments/docs/G2-G4-fair-thread-stats.md`).",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/PAPER1-DRAFT.md",
+    "line": 154,
+    "repo": "experiments",
+    "text": "- **Compression throughput is machine-dependent and is reported as a measured range**: 53.3 MB/s (`experiments/docs/I-02-safetensors-result.md`) to 244 MB/s (Experiment E7), for the same checkpoint and the same ratio 0.6664. The ratio is de",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/PAPER1-DRAFT.md",
+    "line": 163,
+    "repo": "experiments",
+    "text": "On a real Qwen2.5-0.5B checkpoint, XENO compresses BF16 weights to ratio 0.6664 with a bit-exact roundtrip, beating zstd-19 (0.7714) and lzma-9 (0.7078) on both ratio and speed, and tying ZipNN (0.6661) on ratio while being about 5.6x slowe",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/J54-ml-decoding.md",
+    "line": 32,
+    "repo": "experiments",
+    "text": "- **TRUE (mesure)** : le decodeur ML exact et le decodeur syndrome sont egaux dans le bruit a 2000 essais - les deux decodeurs du plus proche mot de code, seules les egalites de distance les departagent.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J54-ml-decoding.md",
+    "line": 33,
+    "repo": "experiments",
+    "text": "- **TRUE (mesure)** : les post\u00e9rieurs exacts sont calibres : pour un mot recu **sans egalite**, la probabilite d'erreur predite par le LLR egale l'erreur observee (0.399 vs 0.403 au bin le plus bas) ; l'ecart residuel vient du departage des",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J54-ml-decoding.md",
+    "line": 34,
+    "repo": "experiments",
+    "text": "- **FALSE** : \u00ab a n=20, le decodage ML est proche de la limite de Shannon \u00bb. A p=0.11 (la limite), l'erreur bloc est encore 29 % ; il faut descendre a p=0.02 pour 0.65 %. C'est le trou de longueur finie - n=20 avec dmin=4 est tres loin de l",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/M47-j39-ranks.md",
+    "line": 118,
+    "repo": "experiments",
+    "text": "-> [VERDICT] **TRUE**.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M47-j39-ranks.md",
+    "line": 130,
+    "repo": "experiments",
+    "text": "-> [VERDICT] **TRUE** (avantage \u2264 1.2x, dans le bruit des seeds).",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M47-j39-ranks.md",
+    "line": 136,
+    "repo": "experiments",
+    "text": "-> [VERDICT] **TRUE** : le retrieval garde un avantage net (\u2265 3x) jusqu'\u00e0 16D, il est marginal",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M47-j39-ranks.md",
+    "line": 143,
+    "repo": "experiments",
+    "text": "-> [VERDICT] **FALSE** pour le temps ; **TRUE** pour la qualit\u00e9 \u00e0 budget \u00e9gal.",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/M47-j39-ranks.md",
+    "line": 150,
+    "repo": "experiments",
+    "text": "-> [VERDICT] **TRUE** (\u00e0 l'arrondi pr\u00e8s ; les ratios affich\u00e9s sont les valeurs exactes du script).",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/CONSOLIDATION-39-PAPERS.md",
+    "line": 60,
+    "repo": "experiments",
+    "text": "- **TRUE :** les mecanismes d'exactitude se reproduisent (Dinkelbach exact, BVH = brute 5.3e-16, 0/20 oracle acoustique, invariants J-37 tous exacts, DP/Laplace, integration conservante).",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/CONSOLIDATION-39-PAPERS.md",
+    "line": 61,
+    "repo": "experiments",
+    "text": "- **TRUE :** les chiffres de tete (latences, speedups, echelles 1M/2^20/40 qubits, memoire GPU) ne se reproduisent pas - 109 non testes et 67 ecarts, presque tous a echelle reduite.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/CONSOLIDATION-39-PAPERS.md",
+    "line": 62,
+    "repo": "experiments",
+    "text": "- **FALSE :** << tout ecart est documente >> - 6 claims sur 233 (2.6 %) sont des ecarts silencieux, concentres dans le groupe 2 : Kessler/3-body/Heston/DP-oracle mesurent une propriete voisine mais pas la cible numerique de la spec (ex. Hes",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/M48-j04-adversarial.md",
+    "line": 30,
+    "repo": "experiments",
+    "text": "VERDICT: TRUE (dual bound valid, ball rotation-invariant)",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-batch3-bounds-shannon.md",
+    "line": 31,
+    "repo": "experiments",
+    "text": "- Verdict: TRUE -- empirical RD curve sits above the exact bound with a measured gap.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J53-koopman.md",
+    "line": 23,
+    "repo": "experiments",
+    "text": "- **TRUE (mesure)** : la prediction en boucle fermee bat la persistance sur tout l'horizon et garde cos > 0.95 a 20 pas, sans aucun appel PDE.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J53-koopman.md",
+    "line": 24,
+    "repo": "experiments",
+    "text": "- **FALSE** : \u00ab le pas Koopman est plus rapide que le PDE \u00bb - a n=40 le RHS de Lorenz-96 est bon marche (4 evaluations de 40 dimensions) alors que le produit dense 861x861 coute autant : x1.0, pas de gain. **Nuance CI (run `49552317343`, `d",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/J53-koopman.md",
+    "line": 25,
+    "repo": "experiments",
+    "text": "- **FALSE** : \u00ab la prediction reste stable hors horizon \u00bb - la boucle diverge (overflow observe avant correction de la boucle de timing) : c'est le chaos, pas un bug de fit.",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/M32-j15-noise.md",
+    "line": 85,
+    "repo": "experiments",
+    "text": "-> [VERDICT] **TRUE** (lin\u00e9aire, \u00e9cart < 1 % sur 4 d\u00e9cades, 1 % de d\u00e9viation \u00e0 \u03c3 = 1e-1).",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M32-j15-noise.md",
+    "line": 100,
+    "repo": "experiments",
+    "text": "-> [VERDICT] **TRUE pour la lin\u00e9arit\u00e9**, **PARTIEL pour la constante** : la pente mesur\u00e9e 20.8 est",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M32-j15-noise.md",
+    "line": 107,
+    "repo": "experiments",
+    "text": "-> [VERDICT] **TRUE**.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M32-j15-noise.md",
+    "line": 112,
+    "repo": "experiments",
+    "text": "-> [VERDICT] **FALSE** (d\u00e9gradation, mais pas de rupture : cos reste > 0.96).",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/M32-j15-noise.md",
+    "line": 116,
+    "repo": "experiments",
+    "text": "**TRUE** : la r\u00e9cup\u00e9ration de R r\u00e9siste au bruit croissant, avec une d\u00e9gradation **lin\u00e9aire** en \u03c3",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J03-dual-bound.md",
+    "line": 131,
+    "repo": "experiments",
+    "text": "- **TRUE** : 0 faux n\u00e9gatif partout. La borne n'est jamais sous le max r\u00e9el d'un bloc,",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J03-dual-bound.md",
+    "line": 133,
+    "repo": "experiments",
+    "text": "- **TRUE** : le r\u00e9sultat \u00e9lagu\u00e9 reste \u00e9gal au bruteforce \u00e0 la tol\u00e9rance pr\u00e8s. Erreur",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J03-dual-bound.md",
+    "line": 137,
+    "repo": "experiments",
+    "text": "- **TRUE** : l'ellipso\u00efde \u00e9lague plus en moyenne. \u00c0 \u03b4 = 1e-2, 17.4 % de blocs \u00e9lagu\u00e9s en",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J03-dual-bound.md",
+    "line": 141,
+    "repo": "experiments",
+    "text": "- **TRUE (d\u00e9rivation)** : le jeton du max global n'est jamais \u00e9lagu\u00e9. Le bloc qui contient",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J03-dual-bound.md",
+    "line": 145,
+    "repo": "experiments",
+    "text": "- **FALSE** : \u00ab le r\u00e9sultat \u00e9lagu\u00e9 est identique bit \u00e0 bit au bruteforce \u00bb. D\u00e8s qu'un bloc",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/J03-dual-bound.md",
+    "line": 148,
+    "repo": "experiments",
+    "text": "- **FALSE** : \u00ab l'ellipso\u00efde est toujours plus serr\u00e9 que la balle \u00bb. Ce n'est pas un",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/J-27-result.md",
+    "line": 76,
+    "repo": "experiments",
+    "text": "overhead (measured ~5 us for a `math.exp` call), which inflates the scalar",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/J03-pruned-kernel.md",
+    "line": 100,
+    "repo": "experiments",
+    "text": "- **TRUE** : le noyau saute r\u00e9ellement les blocs ferm\u00e9s (aucune cl\u00e9 ferm\u00e9e n'est lue) et sa sortie",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J03-pruned-kernel.md",
+    "line": 103,
+    "repo": "experiments",
+    "text": "- **TRUE** : l'\u00e9lagage mat\u00e9rialis\u00e9 est **plus lent** que le bruteforce dans toutes les cellules",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J03-pruned-kernel.md",
+    "line": 105,
+    "repo": "experiments",
+    "text": "- **TRUE** : la borne seule co\u00fbte d\u00e9j\u00e0 2.3 \u00e0 12.8\u00d7 le bruteforce complet (m\u00e9dianes du run",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J03-pruned-kernel.md",
+    "line": 108,
+    "repo": "experiments",
+    "text": "- **TRUE** : \u00e0 d = 64, B = 8 et 16, la balle \u00e9value 100 % des blocs (le raffinement ouvre tout)",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J03-pruned-kernel.md",
+    "line": 110,
+    "repo": "experiments",
+    "text": "- **TRUE** : l'ellipso\u00efde ouvre moins de blocs que la balle dans les 6 cellules (68.3\u201392.7 %",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J03-pruned-kernel.md",
+    "line": 113,
+    "repo": "experiments",
+    "text": "- **FALSE** : \u00ab l'\u00e9lagage mat\u00e9riel donne un gain de vitesse \u00bb. Mesur\u00e9 : jamais, \u00d73.9 au mieux",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/J03-pruned-kernel.md",
+    "line": 115,
+    "repo": "experiments",
+    "text": "- **FALSE** : \u00ab le raffinement n'\u00e9value que le masque final \u00bb. Faux pour la balle : jusqu'\u00e0",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/J03-pruned-kernel.md",
+    "line": 117,
+    "repo": "experiments",
+    "text": "- **FALSE / non \u00e9tabli** : \u00ab l'ellipso\u00efde est plus rapide que la balle parce qu'il \u00e9lague plus \u00bb.",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/J07-scaleup.md",
+    "line": 48,
+    "repo": "experiments",
+    "text": "- Le run par d\u00e9faut apr\u00e8s modification : `|diff| = 3.20e-13`, TT faible rang 51,2\u00d7 plus petit, VERDICT `TRUE (TT contraction exact)`.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M16-plato-ci.md",
+    "line": 9,
+    "repo": "experiments",
+    "text": "(SHA256 des deux fichiers: `A2BE38541C9AC4CB396928ADF917F86896BC5A11472459CAE22C876FF83A0CB5` \u2192 TRUE).",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M06-plato-real-dims.md",
+    "line": 38,
+    "repo": "experiments",
+    "text": "- **TRUE (mesur\u00e9) :** sur de vraies K/V/Q, \u00e0 D=64, 128 et 256, le fit Procrustes retrouve",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M06-plato-real-dims.md",
+    "line": 41,
+    "repo": "experiments",
+    "text": "- **TRUE :** le contr\u00f4le sans adjoint a un cos proche de 0 (voire n\u00e9gatif) : c'est bien",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J52-sharp-p.md",
+    "line": 24,
+    "repo": "experiments",
+    "text": "| F <= Emin (tout beta) | TRUE | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J52-sharp-p.md",
+    "line": 25,
+    "repo": "experiments",
+    "text": "| S >= 0 (tout beta) | TRUE | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J52-sharp-p.md",
+    "line": 31,
+    "repo": "experiments",
+    "text": "- **TRUE (mesure)** : Z calculee par l'histogramme et Z calculee directement sur les poids coincident a 6e-16 - la DOS est exacte (multiple de 0.25 exact par construction, verifie par assertion).",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J52-sharp-p.md",
+    "line": 32,
+    "repo": "experiments",
+    "text": "- **TRUE (mesure)** : la borne variationnelle F <= Emin tient a tout beta teste, l'entropie est >= 0, et S(beta=0) = N ln 2 exactement.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J52-sharp-p.md",
+    "line": 33,
+    "repo": "experiments",
+    "text": "- **TRUE (mesure)** : les aimantations tendent vers les signes du fondamental unique (1.34e-03 a beta=8). A beta=0 elles sont exactement nulles.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J52-sharp-p.md",
+    "line": 34,
+    "repo": "experiments",
+    "text": "- **FALSE** : \u00ab le 30 qubits du monographe est inatteignable ici \u00bb - 2^30 etats enumeres en 29.5 s sur un runner Actions avec quelques Mo de memoire.",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/MASTER.md",
+    "line": 198,
+    "repo": "experiments",
+    "text": "MLA absorption 9e-16, chunked CE exactly equal (4x peak logits), INT4 KV bound S/2 holds (8x bandwidth), Blelloch scan 2e-12, Min-P mask identical, RoPE 4e-16, Amdahl 1.855 = claimed 1.85. T4 (torch 2.14.1+cu130) measured with finite L_inf ",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/M36-mppi-12seeds.md",
+    "line": 18,
+    "repo": "experiments",
+    "text": "- **TRUE (mesure)** : l'ecart-type entre graines (~0.7) est ~3x l'effet maximal de K (0.2).",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M36-mppi-12seeds.md",
+    "line": 20,
+    "repo": "experiments",
+    "text": "- **FALSE** : \u00ab K=400 est significativement meilleur que K=800 \u00bb - 2 graines suffisent a",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/M36-mppi-12seeds.md",
+    "line": 22,
+    "repo": "experiments",
+    "text": "- **FALSE** : la non-monotonie du sweep a 5 graines (K=100 +0.592, K=400 -0.096,",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/COMPENDIUM.md",
+    "line": 56,
+    "repo": "experiments",
+    "text": "Same checkpoint, same tensor selection. XENO roundtrip bit-exact, 566.7 MB/s vs 274.2 MB/s for ZipNN (official wheel 0.1.1, zstd+bg4, no delta). XENO ratio stable across models: 0.6664 (Qwen2.5-0.5B), 0.6673 (opt-125m bf16), 0.6651 (LFM3-1.",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/COMPENDIUM.md",
+    "line": 275,
+    "repo": "experiments",
+    "text": "MLA absorption 9e-16, chunked CE exactly equal (4x peak logits), INT4 KV bound S/2 holds (8x bandwidth), Blelloch scan 2e-12, Min-P mask identical, RoPE 4e-16, Amdahl 1.855 = claimed 1.85. T4 (torch 2.14.1+cu130) measured with finite L_inf ",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/COMPENDIUM.md",
+    "line": 356,
+    "repo": "experiments",
+    "text": "| M-23 / #16 | XENO vs ZipNN sur LFM3-1.7B (Llama-3 substitue, licence HF) | XENO 0.6651 vs lzma 0.7043, ZipNN 0.7125, zstd 0.7720 (3457.2 MB) ; bit-exact ; 566.7 vs 274.2 MB/s ; ratio stable sur 3 modeles (0.6664/0.6673/0.6651) | `b4b119b`",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/M07-long-context-actions.md",
+    "line": 26,
+    "repo": "experiments",
+    "text": "- **TRUE (mesur\u00e9) :** les hits et le min_cos sont identiques \u00e0 tous les T - la qualit\u00e9",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M07-long-context-actions.md",
+    "line": 28,
+    "repo": "experiments",
+    "text": "- **TRUE (mesur\u00e9) :** le speedup vs FP32 cro\u00eet avec T (1.0x \u00e0 2048 \u2192 3.0x \u00e0 8960) parce",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M17-avx512.md",
+    "line": 9,
+    "repo": "experiments",
+    "text": "**TRUE** pour les deux points entiers D=128 (`dot_i16_i8_128`, `ub_box_dot_128`), valid\u00e9 par",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-batch6-fmm-synth.md",
+    "line": 17,
+    "repo": "experiments",
+    "text": "- earlier run (N=3000, D=64) printed a TRUE verdict from an error-only check; the verdict",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-batch6-fmm-synth.md",
+    "line": 18,
+    "repo": "experiments",
+    "text": "is now gated on the actual speedup, and it is FALSE.",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/J14-scaleup.md",
+    "line": 36,
+    "repo": "experiments",
+    "text": "VERDICT: TRUE (probe fled the cluster into a void)",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J14-scaleup.md",
+    "line": 116,
+    "repo": "experiments",
+    "text": "**TRUE pour les cinq r\u00e9glages** : dans chaque cas, la distance au plus proche voisin augmente",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-T4-gpu-results.md",
+    "line": 33,
+    "repo": "experiments",
+    "text": "| Amdahl | 1.82 with measured | 1.85x | 0.00e+00 | reproduced: the paper's own numbers give 1.8550; with the measured norm/sampling speedups it is 1.8212. |",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/J-T4-gpu-results.md",
+    "line": 36,
+    "repo": "experiments",
+    "text": "RMSNorm (2.07x measured vs 5.39x claimed), and that is a kernel-tuning gap, not a",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/M02-int8-exact.md",
+    "line": 7,
+    "repo": "experiments",
+    "text": "**FALSE** pour la proposition \u00ab l'argmax XPv4 est exact \u00e0 co\u00fbt int8 sans rerank FP32, sur ces donn\u00e9es \u00bb.",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/M02-int8-exact.md",
+    "line": 95,
+    "repo": "experiments",
+    "text": "**FALSE** : sur ces donn\u00e9es (T=4096, D=128, 16 queries), l'argmax XPv4 n'est pas exact \u00e0 co\u00fbt int8",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/M33-j16-scale.md",
+    "line": 66,
+    "repo": "experiments",
+    "text": "[CLAIM] lnZ elague = lnZ naif -> [CHECK] script naif separe, meme generateur -> [EVIDENCE] 2.815222576841972 vs 2.815 -> [VERDICT] TRUE",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M38-j21-rung4.md",
+    "line": 112,
+    "repo": "experiments",
+    "text": "**TRUE** \u2014 tous les chiffres sont mesur\u00e9s et concordent avec l'analytique exact \u00e0 moins",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/MUST-HAVES.md",
+    "line": 120,
+    "repo": "experiments",
+    "text": "- **M-23** : XENO vs ZipNN sur LFM3-1.7B (Llama-3 substitue, licence HF) - XENO 0.6651 meilleur des 4 codecs (lzma 0.7043, ZipNN 0.7125, zstd 0.7720), bit-exact, 2x plus rapide que ZipNN (`LFM3-xeno-vs-zipnn.md`).",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/M21-les-subgrids.md",
+    "line": 123,
+    "repo": "experiments",
+    "text": "| L'erreur sous-grille d\u00e9cro\u00eet avec la r\u00e9solution | graine 0 : E 5.1 -> 25.6 -> 0.4 % ; eps 9.2 -> 17.4 -> 2.3 % ; graine 1 : E 29.4 -> 11.4 -> 13.6 % ; eps 16.3 -> 17.2 -> 13.6 % | **FALSE** (non monotone aux deux graines) |",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/M21-les-subgrids.md",
+    "line": 124,
+    "repo": "experiments",
+    "text": "| L'ordre observ\u00e9 de Richardson est stable | graine 0 : E -0.30 puis +5.84 ; eps -1.27 puis +3.07 ; graine 1 : E +4.19 puis -2.60 ; eps +3.22 puis -1.92 | **FALSE** (le signe change avec la graine) |",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/M21-les-subgrids.md",
+    "line": 125,
+    "repo": "experiments",
+    "text": "| Le run 3 grilles ant\u00e9rieur est reproductible | p=-5.83 / -3.40 identiques au run CI enregistr\u00e9 | **TRUE** |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M21-les-subgrids.md",
+    "line": 126,
+    "repo": "experiments",
+    "text": "| La condition initiale est partag\u00e9e | E0 = 7.991115e-03 sur 32/64/128/256 ; champ tronqu\u00e9 = champ 256 \u00e9chantillonn\u00e9 | **TRUE** |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/M21-les-subgrids.md",
+    "line": 128,
+    "repo": "experiments",
+    "text": "| n=128 est d\u00e9j\u00e0 converg\u00e9 (erreur ~0 vs DNS) | erreur vs 256 : 0.4 % / 2.3 % (graine 0) mais 13.6 % / 13.6 % (graine 1) | **FALSE** |",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/LFM3-xeno-vs-zipnn.md",
+    "line": 30,
+    "repo": "experiments",
+    "text": "Raw 3457.2 MB (167-169 tenseurs). XENO roundtrip : bit-exact sur chaque tenseur.",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/LFM3-xeno-vs-zipnn.md",
+    "line": 34,
+    "repo": "experiments",
+    "text": "- **TRUE (mesur\u00e9) :** XENO compresse le mieux des quatre sur ce mod\u00e8le (0.6651), devant",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/LFM3-xeno-vs-zipnn.md",
+    "line": 36,
+    "repo": "experiments",
+    "text": "- **TRUE (mesur\u00e9) :** le ratio XENO est stable sur les trois mod\u00e8les test\u00e9s - 0.6664",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J-batch2-rff-synapse.md",
+    "line": 30,
+    "repo": "experiments",
+    "text": "Honest verdict: UNVERIFIABLE with this family; the prior helps only under stronger structure.",
+    "verdict": "UNVERIFIABLE"
+  },
+  {
+    "file": "docs/J56-plato-dream.md",
+    "line": 20,
+    "repo": "experiments",
+    "text": "- **TRUE (mesure)** : avec le piege, les 8 requetes basculent du leurre a la vraie cible apres une projection rang-1, sans toucher les cles (le KV n'est pas reconstruit : seule la requete change).",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J56-plato-dream.md",
+    "line": 21,
+    "repo": "experiments",
+    "text": "- **TRUE (mesure)** : `u` est retrouve a 0.9993 pres sans etre donne - la moyenne des cles recuperees suffit (le piege vit dans la moyenne, pas la variance : une SVD centree donne 0.0115, mesuree).",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J56-plato-dream.md",
+    "line": 22,
+    "repo": "experiments",
+    "text": "- **FALSE** : \u00ab la correction est sans cout quand il n'y a pas de piege \u00bb - au controle, cos(q, k_cible) chute de +0.31 a +0.07 : la projection retire aussi du vrai signal. Elle ne doit s'appliquer que si un piege est detecte.",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/J55-twin-selectivity.md",
+    "line": 22,
+    "repo": "experiments",
+    "text": "- **TRUE (mesure)** : le lambda final egale l'optimum global a 0 ulp pres - l'optimalite de Dinkelbach avec elagage exact tient sur 1M cles.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J55-twin-selectivity.md",
+    "line": 23,
+    "repo": "experiments",
+    "text": "- **TRUE (mesure)** : le speedup est reel (x10.6 contre 4 passes completes), contrairement aux experiences M-08/N-05 ou la borne coutait plus qu'elle ne rapportait : ici l'argmax interne est lineaire et la borne est amortie par les iteratio",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/J55-twin-selectivity.md",
+    "line": 24,
+    "repo": "experiments",
+    "text": "- **TRUE (mesure, negatif)** : sans l'hypothese de positivite du denominateur (c0=1 avec Qoff d'echelle 0.5 traversant zero), Dinkelbach ne converge pas - cycle de periode 2 entre 4.3856 et -0.5034, RESULT FAIL. L'hypothese n'est pas cosmet",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "colab/README.md",
+    "line": 14,
+    "repo": "experiments",
+    "text": "Sizes are set from measured peaks (standard Colab has ~12.7 GB of RAM): J-09 at 16M peaked",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 11,
+    "repo": "experiments",
+    "text": "| J-17 | metric \u00ab OMP test MSE 1.206 vs random 3.649 (3.03x) \u00bb | 1.206 et 3.649 dans la table ; 3.649/1.206 = 3.03 | J-batch2-rff-synapse.md:9-12 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 12,
+    "repo": "experiments",
+    "text": "| J-17 | detail \u00ab 12 neurons selected by OMP from 20000 cosine features + exact ridge \u00bb | 20000 candidats, 12 s\u00e9lectionn\u00e9s, ridge exact | J-batch2-rff-synapse.md:4-5 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 13,
+    "repo": "experiments",
+    "text": "| J-17 | detail \u00ab beats 12 random neurons 3x on unseen test \u00bb | test MSE 1.206 vs 3.649 | J-batch2-rff-synapse.md:10-12 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 14,
+    "repo": "experiments",
+    "text": "| J-17 | detail \u00ab Absolute higher than paper (coreset not tuned) \u00bb | papier 0.019 ; 12 neurones cosinus sans coreset 64 points | J-batch2-rff-synapse.md:13-14 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 15,
+    "repo": "experiments",
+    "text": "| J-17 | detail \u00ab ratio 0.80-0.89x at 3/6/12/24 features \u00bb | 0,89 / 0,80 / 0,81 / 0,84 | J17-scaleup.md:50-53 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 16,
+    "repo": "experiments",
+    "text": "| J-17 | detail \u00ab OMP fits f, not the kernel \u00bb | conclusion du scale-up | J17-scaleup.md:73-77 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 24,
+    "repo": "experiments",
+    "text": "| J-39 | metric \u00ab 9.7x on 8D manifold; 1.2x full-rank \u00bb | 9.7x = 0.1305/0.0134 ; 1.2x = 0.1362/0.1169 | J-batch8-synapse-lora.md:12-13 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 25,
+    "repo": "experiments",
+    "text": "| J-39 | detail \u00ab Isometric beta=40 expectation over 2^16 adapters (5 seeds) \u00bb | beta=40, N=2^16, moyennes sur 5 seeds | J-batch8-synapse-lora.md:5-8 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 26,
+    "repo": "experiments",
+    "text": "| J-39 | detail \u00ab 9.7x lower test MSE than 80-step SGD ... 8D manifold \u00bb | 9.7x, SGD 80 pas | J-batch8-synapse-lora.md:7,13 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 27,
+    "repo": "experiments",
+    "text": "| J-39 | detail \u00ab only 1.2x (within noise) for a full-rank family \u00bb | \u00ab 1.2x (within noise) \u00bb | J-batch8-synapse-lora.md:12 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 28,
+    "repo": "experiments",
+    "text": "| J-39 | detail \u00ab The paper's 19.6x needs the manifold prior \u00bb | 19.6x non reproduit hors manifold | J-batch8-synapse-lora.md:15-20 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 29,
+    "repo": "experiments",
+    "text": "| J-39 | detail \u00ab ridge == SGD \u00bb | les deux convergent vers la moyenne post\u00e9rieure | J-batch8-synapse-lora.md:21-22 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 31,
+    "repo": "experiments",
+    "text": "R\u00e9sidu cross-rapport : J-batch2-rff-synapse.md:16-30 (11/12 12:11) concluait \u00ab NOT reproduced / UNVERIFIABLE \u00bb ; J-batch8 (11/12 13:21) le remplace et le feed suit J-batch8. L'ancien rapport n'est pas marqu\u00e9 obsol\u00e8te.",
+    "verdict": "UNVERIFIABLE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 37,
+    "repo": "experiments",
+    "text": "| J-04 | metric \u00ab 0 false negatives \u00bb | AABB / ball / dual = 0 / 0 / 0 sur 400 essais | J-batch3-bounds-shannon.md:4,8 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 38,
+    "repo": "experiments",
+    "text": "| J-04 | metric \u00ab ball invariant, AABB not \u00bb | 1.78e-15 vs 0.337 | J-batch3-bounds-shannon.md:11-12 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 39,
+    "repo": "experiments",
+    "text": "| J-04 | detail \u00ab Dual lower bound valid over 400 trials (0 FN) \u00bb | 400 trials, 0 FN | J-batch3-bounds-shannon.md:4,8 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 40,
+    "repo": "experiments",
+    "text": "| J-04 | detail \u00ab ball bound rotation-invariant (1.8e-15) \u00bb | le rapport \u00e9crit 1.78e-15 (arrondi 1.8) | J-batch3-bounds-shannon.md:11 | TRUE (arrondi) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 41,
+    "repo": "experiments",
+    "text": "| J-04 | detail \u00ab vs AABB (0.337) \u00bb | 0.3367 | J-batch3-bounds-shannon.md:12 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 42,
+    "repo": "experiments",
+    "text": "| J-04 | detail \u00ab Tightness 0.10 = loose on isotropic data (as the paper admits) \u00bb | table 0.103 ; \u00ab Tightness 0.10 \u00bb en prose | J-batch3-bounds-shannon.md:10,15-16 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 48,
+    "repo": "experiments",
+    "text": "| J-05 | metric \u00ab 0 points below Shannon, gap +0.845 bits \u00bb | 0 point (l.28) ; +0.845 (l.30) | J-batch3-bounds-shannon.md:28,30 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 49,
+    "repo": "experiments",
+    "text": "| J-05 | detail \u00ab Gaussian source, Lloyd-Max 1-8 bits \u00bb | Gaussienne sigma^2=1.0028 ; table b = 1,3,5,8 | J-batch3-bounds-shannon.md:19-26 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 50,
+    "repo": "experiments",
+    "text": "| J-05 | detail \u00ab every empirical point respects R(D)=0.5log2(s2/D) \u00bb | v\u00e9rifi\u00e9, 0 point sous la borne | J-batch3-bounds-shannon.md:28-29 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 51,
+    "repo": "experiments",
+    "text": "| J-05 | detail \u00ab scalar quantizer is 0.845 bits suboptimal on average \u00bb | +0.845 (l.30) ; mais moyenne des 4 gaps tabul\u00e9s = 0.9165 ; J05-scaleup:18 reproduit +0.8446 sur b = 1..6,8 (7 points) | J-batch3-bounds-shannon.md:21-30 ; J05-scaleu",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 57,
+    "repo": "experiments",
+    "text": "| J-35 | metric \u00ab power-trace invariant 4.6e-16 \u00bb | rapport 4.58e-16 ; 4.6e-16 est explicitement la valeur registre arrondie | J-batch3-bounds-shannon.md:35 ; J35-scaleup.md:16 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 58,
+    "repo": "experiments",
+    "text": "| J-35 | metric \u00ab T-fid 0.997@L16 \u00bb | rapport 0.9969 ; scale-up 0.996923 | J-batch3-bounds-shannon.md:37 ; J35-scaleup.md:21 | TRUE (arrondi) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 59,
+    "repo": "experiments",
+    "text": "| J-35 | detail \u00ab exact conjugacy invariants (57 distinct spectra/2000 braids) \u00bb | 57 spectres distincts sur 2000 tressages | J-batch3-bounds-shannon.md:35-36 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 60,
+    "repo": "experiments",
+    "text": "| J-35 | detail \u00ab fidelity rises with braid length then plateaus (random search, not the paper compiler) \u00bb | L4 0.9455, L12 0.9889, L16 0.9969, plateau ; compilateur du papier non reproduit | J-batch3-bounds-shannon.md:37-38 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 61,
+    "repo": "experiments",
+    "text": "| J-35 | detail \u00ab 58 named knots \u00bb | 58 n\u0153uds au total = 4 nomm\u00e9s + 8 \u03c31\u1d4f + 6 (\u03c31\u03c32)\u1d4f + 40 al\u00e9atoires ; la l.116 appelle les 58 \u00ab nomm\u00e9s \u00bb | J35-scaleup.md:77 vs :116 | FALSE |",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 62,
+    "repo": "experiments",
+    "text": "| J-35 | detail \u00ab 8000 stress words to length 1000 \u00bb | 8000 mots, longueurs 10-1000 | J35-scaleup.md:88 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 63,
+    "repo": "experiments",
+    "text": "| J-35 | detail \u00ab max error 9.5e-13 \u00bb | 9.51e-13 (Newton, stress) | J35-scaleup.md:89,117 | TRUE (arrondi) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 64,
+    "repo": "experiments",
+    "text": "| J-35 | detail \u00ab against 4 independent paths (spectral, Newton recurrence, exact determinant, unitarity) \u00bb | 4 contr\u00f4les par mot de stress | J35-scaleup.md:89 ; \u00a73 :39-44 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 70,
+    "repo": "experiments",
+    "text": "| J-07 | metric \u00ab exact 3.2e-13 \u00bb | 3.20e-13 | J-batch4-tt-cp-marginal.md:5 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 71,
+    "repo": "experiments",
+    "text": "| J-07 | metric \u00ab low-rank 51x smaller \u00bb | 51.2x ; \u00ab 51\u00d7 \u00bb registre confirm\u00e9 | J-batch4-tt-cp-marginal.md:7 ; J07-scaleup.md:12 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 72,
+    "repo": "experiments",
+    "text": "| J-07 | detail \u00ab TT inner product exact vs dense \u00bb | |diff| = 3.20e-13 | J-batch4-tt-cp-marginal.md:5 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 73,
+    "repo": "experiments",
+    "text": "| J-07 | detail \u00ab random tensor full-rank (no win) \u00bb | TT 0.2x le dense | J-batch4-tt-cp-marginal.md:6 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 74,
+    "repo": "experiments",
+    "text": "| J-07 | detail \u00ab low-rank(2) tensor 80 vs 4096 elements (51x) at 1e-14 \u00bb | 80 vs 4096, 51.2x, erreur de reconstruction 1.07e-14 | J-batch4-tt-cp-marginal.md:7 | TRUE (arrondi 1e-14) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 75,
+    "repo": "experiments",
+    "text": "| J-07 | detail \u00ab exactness holds at every rank (<=2.4e-13 to r=16) \u00bb | \u00ab \u2264 2,4e-13 jusqu'\u00e0 r=16 \u00bb | J07-scaleup.md:52 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 76,
+    "repo": "experiments",
+    "text": "| J-07 | detail \u00ab TT contraction is faster than dense only at r=1 (1.48x) \u00bb | 1,48\u00d7 \u00e0 r=1 ; 0,80 / 0,52 / 0,60 / 0,06 / 0,00 au-del\u00e0 | J07-scaleup.md:35-40,54 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 77,
+    "repo": "experiments",
+    "text": "| J-07 | detail \u00ab the real win is storage (7-1024x smaller) \u00bb | table : 1024x (r=1) \u2026 7,1x (r=16) \u2026 2,6x (r=32) ; la plage annonc\u00e9e exclut r=32 | J07-scaleup.md:35-40 vs :56 | FALSE (plage incompl\u00e8te) |",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 83,
+    "repo": "experiments",
+    "text": "| J-11 | metric \u00ab monotone 0.95->0.61 \u00bb | \u00e9crit tel quel dans le rapport ; table 0.9490 \u2192 0.6126 | J-batch4-tt-cp-marginal.md:15-22 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 84,
+    "repo": "experiments",
+    "text": "| J-11 | metric \u00ab HOSVD exact@R8 \u00bb | HOSVD 0.000 \u00e0 R=8 | J-batch4-tt-cp-marginal.md:19,23 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 85,
+    "repo": "experiments",
+    "text": "| J-11 | detail \u00ab HOSVD exact at R=8, greedy 0.61 at R=10 \u00bb | 0.684 / 0.000 \u00e0 R=8 ; 0.613 \u00e0 R=10 | J-batch4-tt-cp-marginal.md:19-20,23 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 86,
+    "repo": "experiments",
+    "text": "| J-11 | detail \u00ab Simple but suboptimal \u00bb | verdict du rapport | J-batch4-tt-cp-marginal.md:24 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 87,
+    "repo": "experiments",
+    "text": "| J-11 | detail \u00ab best mean gain -0.38% \u00bb | \u22120.0023 d'erreur = \u22120.38 % relatif | J11-scaleup.md:98 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 88,
+    "repo": "experiments",
+    "text": "| J-11 | detail \u00ab ~10x larger seed spread \u00bb | dispersion 0.0243 vs gain 0.0023 | J11-scaleup.md:101 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partB.md",
+    "line": 89,
+    "repo": "experiments",
+    "text": "| J-11 | detail \u00ab the weakness is the missing joint ALS refinement \u00bb | le rapport \u00e9crit \u00ab hypoth\u00e8se (non mesur\u00e9e ici) \u00bb | J11-scaleup.md:110-114 | UNVERIFIABLE |",
+    "verdict": "UNVERIFIABLE"
+  },
+  {
+    "file": "docs/consolidation/PLAN.md",
+    "line": 16,
+    "repo": "experiments",
+    "text": "5. Verdict par claim : TRUE / FALSE / UNVERIFIABLE, avec fichier:ligne.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 15,
+    "repo": "experiments",
+    "text": "| J-32 | metric: kernel 0.1442 A vs R1 0.1151 | present (table noyau / R1) | J-32-result.md:36, :35 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 16,
+    "repo": "experiments",
+    "text": "| J-32 | metric: 99.86% chunks open | present (99.860%, sd 2.732%) | J-32-result.md:29 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 17,
+    "repo": "experiments",
+    "text": "| J-32 | detail: N=2^14, 16,000 library / 384 queries | present (\"N = 16384 = 2^14 ... library 16000 / queries 384\") | J-32-result.md:23 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 18,
+    "repo": "experiments",
+    "text": "| J-32 | detail: 32 C-alpha | present (\"Base = 32 C-alpha\") | J-32-result.md:11 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 19,
+    "repo": "experiments",
+    "text": "| J-32 | detail: kernel beats R0 (0.1442 vs 0.2045 A) | present (R0 0.2045, noyau 0.1442, lignes de verdict) | J-32-result.md:34, :36, :50 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 20,
+    "repo": "experiments",
+    "text": "| J-32 | detail: loses to R1 (0.1151 A) | present (\"not reproduced\", R1 0.1151) | J-32-result.md:35, :51 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 21,
+    "repo": "experiments",
+    "text": "| J-32 | detail: AABB lower bound never exceeds the true minimum (0 violation) | present (max lb-actual = 0.000e+00, \"never positive\") | J-32-result.md:29, :53 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 22,
+    "repo": "experiments",
+    "text": "| J-32 | detail: 58.2 ms/query | present (58.2083 +/- 39.2465 ms) | J-32-result.md:30 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 31,
+    "repo": "experiments",
+    "text": "| J-36 | metric: E unc 1.3166 vs gauge 0.8939 | present (1.316639 / 0.893904) | J-36-result.md:37, :38 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 32,
+    "repo": "experiments",
+    "text": "| J-36 | metric: 0/20 seeds pass | present (\"passes both: 0/20\") | J-36-result.md:50 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 33,
+    "repo": "experiments",
+    "text": "| J-36 | detail: 128 entries (8 shapes x 16 rotations) | present | J-36-result.md:12, :23 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 34,
+    "repo": "experiments",
+    "text": "| J-36 | detail: 10 eigenvalues | present (10, first 16 solved) | J-36-result.md:13 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 35,
+    "repo": "experiments",
+    "text": "| J-36 | detail: 5% noise | present (\"5% spectral noise\", \"5% noise on 10 eigenvalues\") | J-36-result.md:65, :92 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 36,
+    "repo": "experiments",
+    "text": "| J-36 | detail: O(2) averaging cancels coefficients (0.00000 vs 0.06488) | present (amplitude true 0.06488 / unc 0.00000) | J-36-result.md:43 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 37,
+    "repo": "experiments",
+    "text": "| J-36 | detail: gauge recovers a2 = 0.04696, not a3/b3 | present (a2 0.04696; a3/b3 average to 0) | J-36-result.md:41, :62-63 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 38,
+    "repo": "experiments",
+    "text": "| J-36 | detail: pass criterion fails (0/20) | present (\"FAIL ... 0/20 pass both\") | J-36-result.md:44, :50 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 39,
+    "repo": "experiments",
+    "text": "| J-36 | detail: rotation check 1.2387% (<2%) | present | J-36-result.md:30 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 48,
+    "repo": "experiments",
+    "text": "| J-02-int4 | metric: rerank 16/16 at D=32/64/128 | present (table, rang\u00e9es \"oui\", int8 et int4) | J02-int4-vs-int8.md:58-59, :62-63, :66-67 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 49,
+    "repo": "experiments",
+    "text": "| J-02-int4 | metric: no rerank D=128: int8 4/16, int4 0/16 | present (table) | J02-int4-vs-int8.md:64-65 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 50,
+    "repo": "experiments",
+    "text": "| J-02-int4 | detail: full 4096-token scan reproduces XPv4 hits 6/6 | present (\"6 combinaisons sur 6\") | J02-int4-vs-int8.md:85 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 51,
+    "repo": "experiments",
+    "text": "| J-02-int4 | detail: argmax loss from key quantization, not page pruning | present (phrase identique) | J02-int4-vs-int8.md:85-86 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 52,
+    "repo": "experiments",
+    "text": "| J-02-int4 | detail: rerank int4 = int8 (16/16, min_cos 1.0, max_dlogZ <= 6e-5) | present; \"6e-5\" ecrit 0.00006 dans le rapport | J02-int4-vs-int8.md:66-67, :92 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 53,
+    "repo": "experiments",
+    "text": "| J-02-int4 | detail: sans rerank int4 pire (min_cos 0.962 vs 0.995 a D=128) | present; 0.995 est l'arrondi de 0.994773 | J02-int4-vs-int8.md:64-65, :98 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 54,
+    "repo": "experiments",
+    "text": "| J-02-int4 | coherence inter-rapports: rerank D=128 = 16/16 | contredit par J02-root (4/16) avec le meme drapeau, les memes donnees et le meme ck=2907 / min_cos=1.000000 / max_dlogZ=0.00006 | J02-int4-vs-int8.md:66 vs J02-root-cause.md:51 ",
+    "verdict": "UNVERIFIABLE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 62,
+    "repo": "experiments",
+    "text": "| J-02-root | metric: true token opened 16/16 | present (\"exactly scored ... for every query\", pactive/opened=1 sur 16 lignes) | J02-root-cause.md:121, :137 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 63,
+    "repo": "experiments",
+    "text": "| J-02-root | metric: elected 4/16 | present (\"only 4 are elected\"; hits B=16 = 4/16) | J02-root-cause.md:138, :51 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 64,
+    "repo": "experiments",
+    "text": "| J-02-root | metric: FP32 probe + rerank 16/16 | present (hits=16/16) | J02-root-cause.md:128 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 65,
+    "repo": "experiments",
+    "text": "| J-02-root | detail: verdict B, election int8 probe vs FP32 chunk max, strict > | present (verdict B; mecanisme detaille) | J02-root-cause.md:135, :138 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 66,
+    "repo": "experiments",
+    "text": "| J-02-root | detail: exact probe + rerank 16/16; exact probe + int8 chunk 4/16 | present (16/16 puis 4/16) | J02-root-cause.md:128-129 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 76,
+    "repo": "experiments",
+    "text": "| J-05-scaleup | metric: 0 points below Shannon; mean gap +0.947 bits at N=800k | present (8 points, 0 sous Shannon, +0.9470 moyen) | J05-scaleup.md:55 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 77,
+    "repo": "experiments",
+    "text": "| J-05-scaleup | detail: N=800,000, b=1..8, 8 points, 0 below, +0.9470 | present | J05-scaleup.md:55, :70-72 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 78,
+    "repo": "experiments",
+    "text": "| J-05-scaleup | detail: default N=400,000 +0.8446 | present (registre +0.8446) | J05-scaleup.md:18, :54 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 79,
+    "repo": "experiments",
+    "text": "| J-05-scaleup | detail: N=2,000,000: 0 below, +0.8472 | present (7 points, 0, +0.8472) | J05-scaleup.md:56 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 80,
+    "repo": "experiments",
+    "text": "| J-05-scaleup | detail: memory <= 104.6 MB | present (104.6 Mo, budget 8 Go) | J05-scaleup.md:56, :97 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 81,
+    "repo": "experiments",
+    "text": "| J-05-scaleup | detail: gap measures quantizer suboptimality, not the bound | present (\"pas une mesure de precision de la borne mais de la sous-optimalite du quantifieur\") | J05-scaleup.md:90-91 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 90,
+    "repo": "experiments",
+    "text": "| J-27-real | metric: 21/2497 leaves (0.84%) | present (table) | J27-real-guides.md:19 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 91,
+    "repo": "experiments",
+    "text": "| J-27-real | metric: Z rel err 0.0 | present (0.00; 1.14e-13 sur 5 requetes de controle) | J27-real-guides.md:18 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 92,
+    "repo": "experiments",
+    "text": "| J-27-real | metric: BVH 0.04x brute | present (gain 0.04x) | J27-real-guides.md:23 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 93,
+    "repo": "experiments",
+    "text": "| J-27-real | detail: 2497 real 16-nt windows of TP53 | present | J27-real-guides.md:9 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 94,
+    "repo": "experiments",
+    "text": "| J-27-real | detail: pruning/exactness generalize (0.84% leaves, Z identical) | present (99.2% elagues; erreur relative 0.0) | J27-real-guides.md:18-19, :27-28 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 95,
+    "repo": "experiments",
+    "text": "| J-27-real | detail: ~25x slower (17.87 vs 0.63 ms/query) | present; le rapport dit \"~25-28x\" et le ratio exact 17.87/0.63 = 28.4x | J27-real-guides.md:21-22, :29 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 96,
+    "repo": "experiments",
+    "text": "| J-27-real | detail: negative result confirmed on real data | present (\"negatif et confirme sur donnees reelles\") | J27-real-guides.md:33 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 105,
+    "repo": "experiments",
+    "text": "| J-32-pdb | metric: kernel 0.077 A beats R1 0.089 | present (table) | J32-real-pdb.md:22-23 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 106,
+    "repo": "experiments",
+    "text": "| J-32-pdb | metric: 66.08% chunks open | present (table) | J32-real-pdb.md:26 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 107,
+    "repo": "experiments",
+    "text": "| J-32-pdb | detail: 495 conformations (11 models x 45 windows, 372/123 split) | present (11 x 45 = 495; 372 + 123 = 495) | J32-real-pdb.md:11-12 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 108,
+    "repo": "experiments",
+    "text": "| J-32-pdb | detail: kernel 0.077 beats R0 6.312 and R1 0.089 (14%) | present (R0 6.312, R1 0.089, \"soit 14 %\") | J32-real-pdb.md:21-23, :33 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 109,
+    "repo": "experiments",
+    "text": "| J-32-pdb | detail: AABB weaker (66.08% open vs 99.9% synthetic) | present (table 99.86 %, texte \"99.9 %\") | J32-real-pdb.md:26, :36 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 110,
+    "repo": "experiments",
+    "text": "| J-32-pdb | detail: single protein, correlated windows | present (11 modeles, fenetres chevauchantes, split non i.i.d.) | J32-real-pdb.md:43-45 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 120,
+    "repo": "experiments",
+    "text": "| J-03-dual | metric: 0 false negatives in 108 runs | present (27 cellules x 2 bornes x 2 tolerances; 0 FN partout) | J03-dual-bound.md:129, :131 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 121,
+    "repo": "experiments",
+    "text": "| J-03-dual | metric: opened 82.6% ell vs 93.7% ball at delta=1e-2 | present (agregats) | J03-dual-bound.md:119-120 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 122,
+    "repo": "experiments",
+    "text": "| J-03-dual | detail: T=65536, 16 clusters, 27 cells x 2 bounds x 2 tolerances | present | J03-dual-bound.md:6, :129 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 123,
+    "repo": "experiments",
+    "text": "| J-03-dual | detail: max rel error 2.99e-06 (1e-4) and 7.72e-04 (1e-2) | present (agregats et claims) | J03-dual-bound.md:79, :120, :134 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 124,
+    "repo": "experiments",
+    "text": "| J-03-dual | detail: ellipsoid prunes more on average (17.4% vs 6.3% at 1e-2) | present (complement exact de 82.6 % / 93.7 %) | J03-dual-bound.md:137-138 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 125,
+    "repo": "experiments",
+    "text": "| J-03-dual | detail: not always tighter (1/27 cell worse) | present (d=16, B=32, graine 2, 1e-2: 206 vs 212) | J03-dual-bound.md:148-151 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 126,
+    "repo": "experiments",
+    "text": "| J-03-dual | detail: at 1e-4 still opens 97.3% on average | present (opened mean 97.3%, min 79.3%) | J03-dual-bound.md:79, :159 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 127,
+    "repo": "experiments",
+    "text": "| J-03-dual | detail: no speed gain measured | present | J03-dual-bound.md:172-173 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partF.md",
+    "line": 129,
+    "repo": "experiments",
+    "text": "Aucune section de correction; les claims FALSE (:145-151) portent sur des affirmations externes",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 4,
+    "repo": "experiments",
+    "text": "Convention : un arrondi fid\u00e8le (1-2 chiffres significatifs) d'un nombre du rapport est TRUE ; une valeur \u00e0 un ordre de grandeur pr\u00e8s est not\u00e9e TRUE (r\u00e9serve) ; un nombre absent ou faux est DEFAUT.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 15,
+    "repo": "experiments",
+    "text": "| J-08 | metric \u00ab exact \u00bb | marginal vectoris\u00e9e = accumulation brute force pour chaque sous-ensemble | J-batch4-tt-cp-marginal.md:36 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 16,
+    "repo": "experiments",
+    "text": "| J-08 | metric \u00ab 45-3257x faster than brute \u00bb | tableau : 71x, 3257x, 45x \u2192 min 45, max 3257 | J-batch4-tt-cp-marginal.md:32-34 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 17,
+    "repo": "experiments",
+    "text": "| J-08 | detail \u00ab 2^20 joint \u00bb | \u00ab 2^20 = 1,048,576 entries \u00bb | J-batch4-tt-cp-marginal.md:28 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 18,
+    "repo": "experiments",
+    "text": "| J-08 | detail \u00ab Full marginal = 1.0 \u00bb | \u00ab full marginal = 1.000000 \u00bb (arrondi) | J-batch4-tt-cp-marginal.md:36 | TRUE (arrondi) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 30,
+    "repo": "experiments",
+    "text": "| J-22 | metric \u00ab ratio <= e^eps exact \u00bb | max density ratio = colonne e^eps (1.1052\u20267.3891) ; borne atteinte, pas seulement respect\u00e9e | J-batch5-dp-kessler.md:8-11,13 ; J22-scaleup.md:20-22 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 31,
+    "repo": "experiments",
+    "text": "| J-22 | metric \u00ab std=sqrt2/eps \u00bb | \u00ab empirical noise std = sqrt2/eps exactly \u00bb ; \u00e9cart 14.148 vs 14.142 \u00e0 eps=0.1 = bruit Monte-Carlo | J-batch5-dp-kessler.md:8,14 | TRUE (r\u00e9serve MC) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 32,
+    "repo": "experiments",
+    "text": "| J-22 | detail \u00ab MAE ~ 1/eps \u00bb | \u00ab MAE ~ 1/eps tradeoff \u00bb | J-batch5-dp-kessler.md:15 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 33,
+    "repo": "experiments",
+    "text": "| J-22 | detail \u00ab min(eps1, eps2) (\u00b14e-5) \u00bb | tableau : 0.100037/0.100037/0.5/1.0/1.0/2.0 \u2248 min de chaque paire, \u00e0 4e-5 pr\u00e8s | J22-scaleup.md:45-52,54-55 | TRUE (voir r\u00e9serve) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 34,
+    "repo": "experiments",
+    "text": "| J-22 | detail \u00ab naive sum is 50-83% loose \u00bb | \u00e9carts relatifs 49.98 % \u00e0 83.33 % | J22-scaleup.md:47-52,59 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 35,
+    "repo": "experiments",
+    "text": "| J-22 | detail \u00ab round-2 check : somme exacte \u00e0 delta=0 ; 25-37 % \u00e0 delta>0 \u00bb | absent de J22-scaleup.md (grep `round-2`, `delta`, `25-37` : aucun match) ; les nombres existent dans le doc de benchmark | PROMPT-BENCH-REAL2.md:12-15 (et non",
+    "verdict": "UNVERIFIABLE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 50,
+    "repo": "experiments",
+    "text": "| J-23 | metric \u00ab closure 2e-13 \u00bb | \u00ab down to the float64 floor (~2e-13) \u00bb ; tableau 2.29e-13 et 2.46e-13 \u00e0 10k/100k pas | J-batch5-dp-kessler.md:27,23-24 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 51,
+    "repo": "experiments",
+    "text": "| J-23 | metric \u00ab dE/dL ~1e-13 \u00bb | \u00ab energy and angular momentum conserved to ~1e-13 \u00bb ; vrai \u00e0 10k+ pas (6.22e-15/7.22e-15, 2.61e-14/2.32e-14), faux \u00e0 1000 pas (7.74e-12/4.08e-12) | J-batch5-dp-kessler.md:28,22-24 | TRUE (r\u00e9serve : pas 100",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 52,
+    "repo": "experiments",
+    "text": "| J-23 | detail \u00ab 4th-order convergence \u00bb | \u00ab closure improves with step count (4th-order RK4) \u00bb | J-batch5-dp-kessler.md:27 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 53,
+    "repo": "experiments",
+    "text": "| J-23 | detail \u00ab analytic E=-0.5 matched \u00bb | \u00ab analytic specific energy -mu/(2a) = -0.5 matches the numeric E0 exactly \u00bb | J-batch5-dp-kessler.md:26 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 54,
+    "repo": "experiments",
+    "text": "| J-23 | detail \u00ab RK4 one period a=1 e=0.3 \u00bb | \u00ab Kepler two-body a=1, e=0.3, mu=1, RK4 for one period T=6.2832 \u00bb | J-batch5-dp-kessler.md:18 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 66,
+    "repo": "experiments",
+    "text": "| J-24 | metric \u00ab energy drift 6e-13 \u00bb | \u00ab drift 5.95e-13 \u00bb (6e-13 = arrondi ; la valeur exacte n'appara\u00eet pas sous cette forme) | J-batch5-dp-kessler.md:32 | TRUE (arrondi) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 67,
+    "repo": "experiments",
+    "text": "| J-24 | metric \u00ab Lyapunov 0.113>0 \u00bb | \u00ab fitted Lyapunov exponent ~= 0.113 / time (>0 = chaotic) \u00bb | J-batch5-dp-kessler.md:34 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 68,
+    "repo": "experiments",
+    "text": "| J-24 | detail \u00ab energy & momentum conserved to ~1e-13 \u00bb | \u00e9nergie 5.95e-13 (~6e-13, 6x au-dessus de 1e-13) ; moment 1.82e-14 ; contredit la metric 6e-13 de la m\u00eame entr\u00e9e | J-batch5-dp-kessler.md:32-33 | FALSE (\u00e9nergie) / TRUE (momentum) ",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 69,
+    "repo": "experiments",
+    "text": "| J-24 | detail \u00ab lambda~0.113 = chaos confirmed \u00bb | s\u00e9paration 1e-6 \u2192 2.236e-05, exposant positif | J-batch5-dp-kessler.md:34-36 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 82,
+    "repo": "experiments",
+    "text": "| J-20 | metric \u00ab 54 unique candidates \u00bb | \u00ab unique candidate programs explored: 54 \u00bb | J-batch6-fmm-synth.md:24 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 83,
+    "repo": "experiments",
+    "text": "| J-20 | metric \u00ab exact fit \u00bb | \u00ab matches all 25 examples \u00bb | J-batch6-fmm-synth.md:25 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 84,
+    "repo": "experiments",
+    "text": "| J-20 | detail \u00ab 25 I/O examples \u00bb | \u00ab 25 examples (a,b in 0..4) \u00bb | J-batch6-fmm-synth.md:22 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 85,
+    "repo": "experiments",
+    "text": "| J-20 | detail \u00ab synthesized (b + a*a) \u00bb | \u00ab synthesized (b + (a * a)) \u00bb | J-batch6-fmm-synth.md:25 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 86,
+    "repo": "experiments",
+    "text": "| J-20 | detail \u00ab Semantic dedup by value-signature \u00bb | \u00ab semantic dedup by value-signature \u00bb | J-batch6-fmm-synth.md:23 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 98,
+    "repo": "experiments",
+    "text": "| J-21 | metric \u00ab Rung-2 err 2e-3 \u00bb | \u00ab max error 0.0022 \u00bb (2e-3 = arrondi) | J-batch6-fmm-synth.md:52 | TRUE (arrondi) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 99,
+    "repo": "experiments",
+    "text": "| J-21 | metric \u00ab Rung-3 = Rung-2 \u00bb | \u00ab Rung-3 ... matches the interventional mean: max diff 0.0011 \u00bb + \u00ab counterfactuals ... reproduce what a fresh intervention would give \u00bb ; \u00e9galit\u00e9 approch\u00e9e, pas exacte | J-batch6-fmm-synth.md:53-54 | T",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 100,
+    "repo": "experiments",
+    "text": "| J-21 | detail \u00ab max err 0.0022 \u00bb | \u00ab max error 0.0022 \u00bb | J-batch6-fmm-synth.md:52 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 101,
+    "repo": "experiments",
+    "text": "| J-21 | detail \u00ab max diff 0.0011 \u00bb | \u00ab max diff 0.0011 \u00bb | J-batch6-fmm-synth.md:53 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 102,
+    "repo": "experiments",
+    "text": "| J-21 | detail \u00ab SCM X->Z->Y, matches analytic 3z \u00bb | SCM X=Nx, Z=2X+Nz, Y=3Z+X+Ny ; \u00ab Analytic E[Y|do(Z=z)] = 3z \u00bb | J-batch6-fmm-synth.md:43,52 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 114,
+    "repo": "experiments",
+    "text": "| J-06 | metric \u00ab 5.6x @D=2 \u00bb | tableau D=2 : speedup 5.6x | J-batch6-fmm-synth.md:9 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 115,
+    "repo": "experiments",
+    "text": "| J-06 | metric \u00ab 1.0x @D=8/64 \u00bb | tableau D=8 : 1.0x ; D=64 : 1.0x | J-batch6-fmm-synth.md:10-11 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 116,
+    "repo": "experiments",
+    "text": "| J-06 | detail \u00ab error ~1e-2 throughout \u00bb | 3.59e-02, 1.13e-02, 1.14e-02 ; le rapport \u00e9crit lui-m\u00eame \u00ab accurate everywhere (1e-2) \u00bb - 3.6e-2 \u00e0 D=2 est 3.6x au-dessus | J-batch6-fmm-synth.md:9-11,13 | TRUE (r\u00e9serve) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 117,
+    "repo": "experiments",
+    "text": "| J-06 | detail \u00ab curse of dimensionality \u00bb | \u00ab that is the curse of dimensionality for multipole methods, measured \u00bb | J-batch6-fmm-synth.md:16 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partC.md",
+    "line": 118,
+    "repo": "experiments",
+    "text": "| J-06 | detail \u00ab Honest negative for high D \u00bb | verdict \u00ab FALSE in high D (honest negative) \u00bb ; correction interne : l'ancien verdict TRUE (error-only) est explicitement retir\u00e9 | J-batch6-fmm-synth.md:3,17-18 | TRUE |",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 23,
+    "repo": "experiments",
+    "text": "| J-38 | metric : E8 4-design exact | max deviation 0.00e+00 | B7:11 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 24,
+    "repo": "experiments",
+    "text": "| J-38 | metric : Cardano 1.5e-13 | 1.49e-13 (ARR \u00e0 1.5) | B7:13 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 25,
+    "repo": "experiments",
+    "text": "| J-38 | metric : W1 exact | diff 0.00e+00 | B7:14 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 26,
+    "repo": "experiments",
+    "text": "| J-38 | detail : sum r r^T = 60 I8 sur 240 racines | 240 vecteurs, norm^2=2, somme = 60 I8 | B7:10-11 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 27,
+    "repo": "experiments",
+    "text": "| J-38 | detail : E8 decoder = brute force | 3/3 requ\u00eates identiques (\u00e9chantillon mince) | B7:12 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 28,
+    "repo": "experiments",
+    "text": "| J-38 | detail : Cardano 3x3 vs LAPACK 1.5e-13 | idem 1.49e-13 | B7:13 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 29,
+    "repo": "experiments",
+    "text": "| J-38 | detail : Wasserstein-1 = couplage exact | 0.008894163506 vs 0.008894163506 | B7:14 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 30,
+    "repo": "experiments",
+    "text": "| J-38 | detail : loi de preuve stabilise, hybride parque \u00e0 pi | theta=0 stable ; depuis pi : reste \u00e0 pi, u=0 | B7:16-17,25 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 36,
+    "repo": "experiments",
+    "text": "| J-37 | metric : L_inf<=7e-7 invariants on CPU | max CPU = 1.91e-12 <= 7e-7 : borne vraie, mais 7e-7 est la valeur T4 RMSNorm (7.15e-07), pas une mesure CPU | B7:42 ; T4:11 | TRUE (borne) / libell\u00e9 D1 |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 37,
+    "repo": "experiments",
+    "text": "| J-37 | metric : T4 scan 2500x, minp 10.27x, tree 25.90x, rmsnorm 2.07x | 2500.03x / 10.27x / 25.90x / 2.07x | T4:8-11 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 38,
+    "repo": "experiments",
+    "text": "| J-37 | detail : MLA absorption 9e-16 | 8.88e-16 (ARR) | B7:38 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 39,
+    "repo": "experiments",
+    "text": "| J-37 | detail : CE chunked = CE full, 4x peak logits | 0.00e+00 ; 1 024 000 -> 256 000 (4x \u00e0 N=512) | B7:39-40 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 40,
+    "repo": "experiments",
+    "text": "| J-37 | detail : INT4 KV borne S/2, 8x bande passante | 0.2114 <= 0.2191 ; 8x | B7:41 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 41,
+    "repo": "experiments",
+    "text": "| J-37 | detail : Blelloch scan 2e-12 | 1.91e-12 (ARR) | B7:42 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 42,
+    "repo": "experiments",
+    "text": "| J-37 | detail : Min-P masque identique | identique, 16/10000 gard\u00e9s | B7:43 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 43,
+    "repo": "experiments",
+    "text": "| J-37 | detail : RoPE 4e-16 | 4.44e-16 (ARR) | B7:44 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 44,
+    "repo": "experiments",
+    "text": "| J-37 | detail : Amdahl 1.855 = claimed 1.85 | 1.8550 vs 1.85x | B7:45 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 45,
+    "repo": "experiments",
+    "text": "| J-37 | detail : scan 2500.03 vs 452.61 (L_inf 6.0e-7) ; tree 25.90 vs 17.68 (9.5e-7) ; rmsnorm 2.07 vs 5.39 (7.2e-7, non r\u00e9gl\u00e9) ; Amdahl mesur\u00e9 1.821 | 6.02e-07 ; 9.54e-07 ; 7.15e-07 + \"not tuned\" ; 1.8212 vs 1.8550 | T4:8-12,29-33 | TRUE",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 46,
+    "repo": "experiments",
+    "text": "| J-37 | detail : scan v1 30419.9x, L_inf=nan, \u00e9cart\u00e9 | 30419.91x, L_inf nan, \"never quoted\" | T4:19-23 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 52,
+    "repo": "experiments",
+    "text": "| J-25 | metric : closed 8.6378 | 8.637773 (ARR) | B9:27 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 53,
+    "repo": "experiments",
+    "text": "| J-25 | metric : MC 8.6698 +- 0.018 (1.77 SE) | 8.669772 +- 0.018126 (+1.77 SE) | B9:27 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 54,
+    "repo": "experiments",
+    "text": "| J-25 | detail : Gil-Pelaez vs Euler full-truncation | non nomm\u00e9 dans le rapport (grep \"Gil-Pelaez|full-truncation|Euler\" : aucun match) ; confirm\u00e9 dans le code | HEST:4,55-57 | TRUE (hors rapport) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 55,
+    "repo": "experiments",
+    "text": "| J-25 | detail : limite BS \u00e0 7e-6 | 8.916030 vs 8.916037 = 7e-6 | B9:28 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 56,
+    "repo": "experiments",
+    "text": "| J-25 | detail : audit de discr\u00e9tisation, 4 pas, pas de biais | -2.05/-1.84/-0.77/-1.61 SE, pas de tendance | B9:30-32 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 57,
+    "repo": "experiments",
+    "text": "| J-25 | detail : vol stochastique -0.278 vs BS plat | -0.2783 | B9:29 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 63,
+    "repo": "experiments",
+    "text": "| J-09 | metric : argmax exact | True clustered et uniform | B11:13-14 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 64,
+    "repo": "experiments",
+    "text": "| J-09 | metric : 21.7% blocs ouverts (4M) | 21.70%, N=4M | B11:9,13 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 65,
+    "repo": "experiments",
+    "text": "| J-09 | detail : 27.6% uniforme | 27.64% | B11:14 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 66,
+    "repo": "experiments",
+    "text": "| J-09 | detail : Gibbs 32% / 62% | 32.05% / 61.84% | B11:13-14 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 67,
+    "repo": "experiments",
+    "text": "| J-09 | detail : logZ erreur 0 | 0.0 (bornes 1.4e-16 / 4.6e-16) | B11:13-14 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 68,
+    "repo": "experiments",
+    "text": "| J-09 | detail : papier 100M | 100.66M (ARR) | B11:9 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 69,
+    "repo": "experiments",
+    "text": "| J-09 | detail : tri en chunks essentiel, sans tri rien n'\u00e9lague | sans tri : 100% ouverts | B11:20-21 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 75,
+    "repo": "experiments",
+    "text": "| J-33 | metric : Emin exact | match True aux 3 tailles (brute-force) | S33:17-25,80-82 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 76,
+    "repo": "experiments",
+    "text": "| J-33 | metric : 99.99% paires \u00e9lagu\u00e9es \u00e0 28 qubits | 99.99 (68/1 048 576) | S33:15,25 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 77,
+    "repo": "experiments",
+    "text": "| J-33 | detail : 24/26/28 qubits, papier 40 qubits / D_cut=8 | 24/26/28 mesur\u00e9s ; papier 40 q / D_cut=8 | S33:13-15 ; B11:27 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 78,
+    "repo": "experiments",
+    "text": "| J-33 | detail : 99.96/99.997/99.99% \u00e9lagu\u00e9s | 99.96 / 99.997 / 99.99 | S33:13-15 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 79,
+    "repo": "experiments",
+    "text": "| J-33 | detail : 12.1/25.6/229.0 s | 12.1 / 25.6 / 229.0 s | S33:13-15 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 80,
+    "repo": "experiments",
+    "text": "| J-33 | detail : 0.5/2.1/6.1 GB peak | 533/2088/6058 MB (GB d\u00e9cimaux ; ARR) | S33:13-15 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 81,
+    "repo": "experiments",
+    "text": "| J-33 | detail : 30 qubits ~26 GB, ne tient pas | 32768^2 x 8 x 3 \u2248 26 GB, non lanc\u00e9 | S33:73-76 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 82,
+    "repo": "experiments",
+    "text": "| J-33 | detail : logZ(beta=4) 100% ouvert | 100.00% ouvert \u00e0 toutes les tailles | B11:33 ; S33:47,83 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 83,
+    "repo": "experiments",
+    "text": "| J-33 | pointeur report | 26/28q absents de B11, pr\u00e9sents dans S33 (cit\u00e9 dans le detail) | B11:25-27 ; S33:9-25 | TRUE (pointeur secondaire) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 89,
+    "repo": "experiments",
+    "text": "| J-34 | metric : ring-bg 22.44 vs 0.27 | exact | B12:17-18 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 90,
+    "repo": "experiments",
+    "text": "| J-34 | metric : top-8 pr\u00e9cision 0.52 | 0.52 | B12:11-15,19 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 91,
+    "repo": "experiments",
+    "text": "| J-34 | metric : ratio N_eff 98.7 | 98.7 (sigma=1) | B12:15,21 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 92,
+    "repo": "experiments",
+    "text": "| J-34 | detail : M=4000 graphes, 8 anneaux, tau inf\u00e9r\u00e9 | M=4000, 8 anneaux, \"tau range ... INFERRED\" | B12:5-7 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 93,
+    "repo": "experiments",
+    "text": "| J-34 | detail : pas la pr\u00e9cision 1.0 du papier | \"0.52, not 1.0\" (valeur papier non cit\u00e9e telle quelle) | B12:19-20 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 94,
+    "repo": "experiments",
+    "text": "| J-34 | detail : vs ~6e4 revendiqu\u00e9 | ~6e4 (sigma=0.1) | B12:21-22 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 95,
+    "repo": "experiments",
+    "text": "| J-34 | detail : incoh\u00e9rence N_eff != e^{lnZ} confirm\u00e9e | rapport : \"noted in the spec\" ; N_eff = e^{entropy} par d\u00e9finition | B12:23-24 | TRUE (formulation plus forte que le rapport) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 96,
+    "repo": "experiments",
+    "text": "| J-34 | detail : r\u00e9el 0.00 (taille variable) / 0.16 (30 n\u0153uds) | 0.00 / 0.16 | RG34:23-24 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 97,
+    "repo": "experiments",
+    "text": "| J-34 | detail : ratio N_eff 367 / 19 | 366.9 / 19.0 (ARR) | RG34:23-24 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 98,
+    "repo": "experiments",
+    "text": "| J-34 | detail : mauvaise statistique de s\u00e9paration | \"mauvaise statistique de s\u00e9paration\" | RG34:35-36 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 105,
+    "repo": "experiments",
+    "text": "| J-16 | metric : RGB err 2.2e-16 | 2.22e-16 (ring ; ARR) | B12:33 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 106,
+    "repo": "experiments",
+    "text": "| J-16 | metric : gap de certification -47 (r\u00e8gle -28) | pire gap -46.91 (interior) ; r\u00e8gle e^-28 | B12:35,38-39 | TRUE (ARR) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 107,
+    "repo": "experiments",
+    "text": "| J-16 | detail : N=4096 surfels, 64 blocs Morton | N=4096 ; 64 blocs de 64 | B12:28-29 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 108,
+    "repo": "experiments",
+    "text": "| J-16 | detail : papier 2^20, cl\u00e9s 32-D | 2^20, 32-D | B12:81 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 109,
+    "repo": "experiments",
+    "text": "| J-16 | detail : gather \u00e9lagu\u00e9 = exhaustif, runs bit-identiques | 2e-16 ; deux runs identiques | B12:37-40 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 110,
+    "repo": "experiments",
+    "text": "| J-16 | detail : ring lnZ 2.815 > background 0.000 | 2.815 / 0.000 | B12:33-34,41 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partD.md",
+    "line": 111,
+    "repo": "experiments",
+    "text": "| J-16 | detail : 48.4% ouverts vs 6.3% papier | 48.4% ; papier 6.297% (ARR) | B12:33,42 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 7,
+    "repo": "experiments",
+    "text": "Legende : TRUE = claim confirmee par le rapport cite (fichier:ligne) ; les agregations exactes",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 14,
+    "repo": "experiments",
+    "text": "| J-28 | metric : `0/20 oracle mismatch` | 0/20 desaccords argmax vs oracle FP64 | J-batch12-goal-ideas.md:51 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 15,
+    "repo": "experiments",
+    "text": "| J-28 | metric : `3.6 iters` | 3.6 iterations Dinkelbach (papier : 3) | J-batch12-goal-ideas.md:52 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 16,
+    "repo": "experiments",
+    "text": "| J-28 | metric : `51.8% chunks/iter` | 51.8% de chunks ouverts par iteration (papier 51/65536 = 0.078%) | J-batch12-goal-ideas.md:53 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 17,
+    "repo": "experiments",
+    "text": "| J-28 | detail : `N=8192 ... 512 chunks (paper 1M, 65536), c0=0.01` | N=8192, 512 chunks de 16, c0=0.01 ; papier 1M / 65 536 chunks | J-batch12-goal-ideas.md:48, :82 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 18,
+    "repo": "experiments",
+    "text": "| J-28 | detail : `suppression 4.9x median (paper 1e6x) ... excludes c0` | mediane 4.9x ; papier 1 003 044x ; plafond c0 confirme | J-batch12-goal-ideas.md:55-57 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 19,
+    "repo": "experiments",
+    "text": "| J-28 | detail : `Target retention 0.647 vs 0.793` | 0.647 (papier : 0.793) | J-batch12-goal-ideas.md:58 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 20,
+    "repo": "experiments",
+    "text": "| J-28 | detail : `M-42 ... 51.8->26.1, 4.9x->9.5x, 53.7, 23.8, 14.9x` | 5 lignes du tableau hetero ; le bruit est le facteur dominant | J28-hetero.md:20-24, :31-34 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 21,
+    "repo": "experiments",
+    "text": "| J-28 | detail : `0/20 oracle mismatch in every cell` | 0/20 desaccord oracle dans les 5 cellules | J28-hetero.md:38-39 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 27,
+    "repo": "experiments",
+    "text": "| J-29 | metric : `posterior exact 6.4e-14 km` | max diff moyenne 6.4e-14 km (ecart-type 5.1e-13) | J-batch12-goal-ideas.md:67 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 28,
+    "repo": "experiments",
+    "text": "| J-29 | metric : `dropout trap 31.36 km vs 0.00` | piege Q_offline=0 : 31.36 km ; masque actif : 0.00 km | J-batch12-goal-ideas.md:71-73 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 29,
+    "repo": "experiments",
+    "text": "| J-29 | detail : `32^3 grid, 8 stations, 3 offline (paper 2^20, 16)` | 32^3, 8 stations, hors ligne {2,5,7} ; papier 2^20, 16 stations | J-batch12-goal-ideas.md:62-63, :83 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 30,
+    "repo": "experiments",
+    "text": "| J-29 | detail : `25.78% blocks opened vs 0.708%` | 25.78% (papier : 0.708% a 3/16 hors ligne) | J-batch12-goal-ideas.md:69 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 31,
+    "repo": "experiments",
+    "text": "| J-29 | detail : `Demix lambda 3.60 vs true 3.5 ... 12.19 km off` | lambda 3.60, vrai 3.5, moyenne encore a 12.19 km | J-batch12-goal-ideas.md:74-76 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 32,
+    "repo": "experiments",
+    "text": "| J-29 | detail : `M-43 ... 3.6e-14 km, 0.00, 6.28 km, 41.41%, 9.8 vs 3.7 km` | tableau stations reelles Parkfield | J29-real-stations.md:23-30 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 33,
+    "repo": "experiments",
+    "text": "| J-29 | detail : `near-linear real network is the worst case` | geometrie quasi lineaire = pire cas d'elagage | J29-real-stations.md:38-42 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 39,
+    "repo": "experiments",
+    "text": "| J-10 | metric : `exact m_best 0` | abs(m_best - m_ref) = 0.00e+00 (papier : 1.78e-15) | J-batch12-goal-ideas.md:172 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 40,
+    "repo": "experiments",
+    "text": "| J-10 | metric : `lnZ 3.55e-15` | abs(lnZ_hist - lnZ_ref) = 3.55e-15 (papier : 1.63e-13) | J-batch12-goal-ideas.md:173-174 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 41,
+    "repo": "experiments",
+    "text": "| J-10 | metric : `0.46x brute time` | 0.46x = (12.8+61.2)/160.6 ms (agregation exacte) | J-batch12-goal-ideas.md:181 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 42,
+    "repo": "experiments",
+    "text": "| J-10 | metric : `906k terms` | 906 084 paires (bucket, code) non nulles | J-batch12-goal-ideas.md:176 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 43,
+    "repo": "experiments",
+    "text": "| J-10 | detail : `N=2^21, 4096 buckets, 256 codes (paper 2^30, 65536), 200 random queries` | N=2 097 152 ; 4096 buckets ; 256 codes ; 200 requetes ; papier 2^30 / 65 536 | J-batch12-goal-ideas.md:169-170 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 44,
+    "repo": "experiments",
+    "text": "| J-10 | detail : `top-1 100%` | accord top-1 100% | J-batch12-goal-ideas.md:175 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 45,
+    "repo": "experiments",
+    "text": "| J-10 | detail : `2.3x ... 64x per bucket ... ~43% of pairs` | 2 097 152/906 084 = 2.31 ; 256/bucket vs ~512 ; ~43% gardes | J-batch12-goal-ideas.md:176-180 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 51,
+    "repo": "experiments",
+    "text": "| J-26 | metric : `Dinkelbach exact 20/20` | lambda 20/20 et argmax 20/20 vs force brute | J-26-result.md:49 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 52,
+    "repo": "experiments",
+    "text": "| J-26 | metric : `0 false prunes` | 0 faux elagages (20 tirages x 2 ensembles x 3125 boites) | J-26-result.md:57 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 53,
+    "repo": "experiments",
+    "text": "| J-26 | metric : `lift +3.0%` | lift moyen +3.0% (min 0.0, max 7.5) | J-26-result.md:51 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 54,
+    "repo": "experiments",
+    "text": "| J-26 | detail : `N=100,000, 10 reactions, 20 draws, 3,125 boxes` | 100 000 = 3125 boites x 32 ; 10 reactions ; 20 tirages | J-26-result.md:13-14 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 55,
+    "repo": "experiments",
+    "text": "| J-26 | detail : `continuous prune fraction 100%, sparse diagnostic mean 5.0%` | 100.0% ; 5.0% (min 0, max 100) | J-26-result.md:52-53 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 56,
+    "repo": "experiments",
+    "text": "| J-26 | detail : `polytope-vs-sample gap mean 0.1389` | moyenne 0.138896 | J-26-result.md:54 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 57,
+    "repo": "experiments",
+    "text": "| J-26 | detail : `selectivity is untested; runtime 54.6 s` | \u00ab Selectivity untested \u00bb ; runtime 54.6 s | J-26-result.md:69, :58 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 63,
+    "repo": "experiments",
+    "text": "| J-27 | metric : `Z max rel err 5.3e-16` | max 5.300e-16 sur 5 guides (PASS <= 1e-12) | J-27-result.md:27 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 64,
+    "repo": "experiments",
+    "text": "| J-27 | metric : `26/4096 leaves` | 26/4096 = 0.0063 | J-27-result.md:30 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 65,
+    "repo": "experiments",
+    "text": "| J-27 | metric : `4 Dinkelbach iters` | iterations = 4 (PASS <= 10) | J-27-result.md:38 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 66,
+    "repo": "experiments",
+    "text": "| J-27 | detail : `M=4096/65536, D=64, beta=18 ... 2.2e-14 at M=65536` | M=4096 (a/c), 65536 (b) ; D=64 ; beta=18 ; rel_err 2.20e-14 | J-27-result.md:8-10, :31 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 67,
+    "repo": "experiments",
+    "text": "| J-27 | detail : `0.63%/0.05% of leaves` | 0.0063 = 26/4096 -> 0.63% ; 0.0005 = 31/65536 -> 0.05% (agregation exacte) | J-27-result.md:30-31 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 68,
+    "repo": "experiments",
+    "text": "| J-27 | detail : `argmax and ratio match brute force` | t=242 des deux cotes ; ratio 1.604444, rel_diff 0 | J-27-result.md:41-42 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 69,
+    "repo": "experiments",
+    "text": "| J-27 | detail : `BVH slower (47.6 vs 0.8 ms/query)` | BVH 47.585 ms vs brute 0.801 ms (M=4096) | J-27-result.md:30 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 75,
+    "repo": "experiments",
+    "text": "| J-30 | metric : `zero-pad bias 1.521 dex / 586.6 K` | abs(Delta) vs moyenne posterior : 1.521 dex, 586.6 K | J-30-result.md:37 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 76,
+    "repo": "experiments",
+    "text": "| J-30 | metric : `active mask Teq 1.4 sigma` | Teq 500 K a ~1.4 sigma (586.6/408.7) | J-30-result.md:65 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 77,
+    "repo": "experiments",
+    "text": "| J-30 | detail : `32 bands, 64x64 grid, 4/32 masked channels` | 32 bandes ; 4096 spectres ; 4/32 = 12.5% (indices 9-12) | J-30-result.md:10-14 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 78,
+    "repo": "experiments",
+    "text": "| J-30 | detail : `zero-pad ... fails 1-sigma coverage` | A zero-pad [False, False] a 1 sigma | J-30-result.md:43 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 79,
+    "repo": "experiments",
+    "text": "| J-30 | detail : `within 1 sigma for logCH4 (0.701 dex)` | 0.701 < 0.738 | J-30-result.md:39, :64 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 80,
+    "repo": "experiments",
+    "text": "| J-30 | detail : `Active mask opens 3/64 tiles vs 1/64` | A 1/64 ; B 3/64 ; proxy non reproduit | J-30-result.md:46, :70-75 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 81,
+    "repo": "experiments",
+    "text": "| J-30 | detail : `Grid posterior agrees with 1e5-step MCMC` | (-2.479, 1086.6)/(0.738, 408.7) vs (-2.457, 1112.9)/(0.734, 411.7), 86% | J-30-result.md:31-34, :78-80 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 87,
+    "repo": "experiments",
+    "text": "| J-31 | metric : `kernel err 0.1787 vs Smagorinsky 1.0006` | moyenne 0.1787 ; Smagorinsky 1.0006 | J-31-result.md:58, :66 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 88,
+    "repo": "experiments",
+    "text": "| J-31 | metric : `retained 2.099%` | retained fraction 2.099% (97.901% defausse) | J-31-result.md:60 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 89,
+    "repo": "experiments",
+    "text": "| J-31 | detail : `128x128 DNS, N=16,384 patches, 32-D features` | 128x128 ; library N=16 384 cellules ; 32-D (nombre exact, le rapport dit \u00ab cells \u00bb) | J-31-result.md:8-9 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 90,
+    "repo": "experiments",
+    "text": "| J-31 | detail : `median 0.1251, 1.763 ms/query` | mediane 0.1251 ; 1.763 ms/query | J-31-result.md:58, :61 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 91,
+    "repo": "experiments",
+    "text": "| J-31 | detail : `error shrinks with N (0.5097 at 1k, 0.2765 at 4k)` | 0.5097 (N=1024), 0.2765 (N=4096) | J-31-result.md:74-75 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 92,
+    "repo": "experiments",
+    "text": "| J-31 | detail : `Pass criterion FAIL on retained <1% and <1 ms` | retained 2.099% < 1% : False ; 1.763 < 1 : False -> FAIL | J-31-result.md:78-80 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partE.md",
+    "line": 93,
+    "repo": "experiments",
+    "text": "| J-31 | detail : `Grid convergence n=64/128/256 is inconclusive` | \u00ab NOT conclusive \u00bb, condensee dominee par le condensat | J-31-result.md:94-99 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 10,
+    "repo": "experiments",
+    "text": "| J-51 | metric : aligned cos 0.97/0.79/0.73/0.75 | arrondis de 0.9692/0.7857/0.7288/0.7536 | J51-sphere-rot.md:28-31 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 11,
+    "repo": "experiments",
+    "text": "| J-51 | metric : raw 0.34/0.06/0.01/0.01 | le 3e brut vaut -0.0080, soit -0.01 : le feed \u00e9crit 0.01 (signe perdu) | J51-sphere-rot.md:28-31 | FALSE |",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 12,
+    "repo": "experiments",
+    "text": "| J-51 | metric : yaw 5.6-90 deg | 5.62\u00b0 \u00e0 90.00\u00b0 | J51-sphere-rot.md:28-31 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 13,
+    "repo": "experiments",
+    "text": "| J-51 | detail : l<=6, 64x32, D=128, 384 train, held-out 0.928 | 0.9282 | J51-sphere-rot.md:10-24 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 14,
+    "repo": "experiments",
+    "text": "| J-51 | detail : yaw exact = d\u00e9calage colonne, op\u00e9rateur par moindres carr\u00e9s | | J51-sphere-rot.md:14-18 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 15,
+    "repo": "experiments",
+    "text": "| J-51 | detail : raw <= 0.34, accord 0.73-0.97 apr\u00e8s cl\u00e9 | | J51-sphere-rot.md:36-38 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 16,
+    "repo": "experiments",
+    "text": "| J-51 | detail : \"The drift grows with the yaw angle\" | d\u00e9rives 0.2483/0.6539/0.7308/0.7016 : 90\u00b0 (0.7016) < 45\u00b0 (0.7308), pas monotone | J51-sphere-rot.md:30-31 | FALSE |",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 17,
+    "repo": "experiments",
+    "text": "| J-51 | detail : \"(rank-128 projection limit), not from a geometry break\" | le rapport conclut lui-m\u00eame : \"NON \u00c9TABLI : que la limite de rang 128 soit la cause du gain ... variance de tirage\" | J51-sphere-rot.md:92-96, 98-102 | UNVERIFIABL",
+    "verdict": "UNVERIFIABLE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 18,
+    "repo": "experiments",
+    "text": "| J-51 | detail : D=256, aligned 0.8747-0.9887 (vs 0.7536-0.9692), held-out 0.9647 | | J51-sphere-rot.md:73-80, 104 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 19,
+    "repo": "experiments",
+    "text": "| J-51 | detail : one seed, projections diff\u00e8rent | | J51-sphere-rot.md:92-96 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 25,
+    "repo": "experiments",
+    "text": "| J-15 | metric : argmax invariant | | J-batch-blind-krr-repulsive.md:7 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 26,
+    "repo": "experiments",
+    "text": "| J-15 | metric : R recoverable cos=1.0 | cos = 1.000000 | J-batch-blind-krr-repulsive.md:11 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 27,
+    "repo": "experiments",
+    "text": "| J-15 | detail : real Qwen 64D | Qwen hidden states -> PCA 64D | J-batch-blind-krr-repulsive.md:6 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 28,
+    "repo": "experiments",
+    "text": "| J-15 | detail : ball invariant 2.9e-8 rel | 2.89e-08 | J-batch-blind-krr-repulsive.md:8 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 29,
+    "repo": "experiments",
+    "text": "| J-15 | detail : AABB non invariant, 12.32 | | J-batch-blind-krr-repulsive.md:10 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 30,
+    "repo": "experiments",
+    "text": "| J-15 | detail : Procrustes 5e-14 | 4.96e-14 (arrondi) | J-batch-blind-krr-repulsive.md:11 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 36,
+    "repo": "experiments",
+    "text": "| J-14 | metric : NN 1.76x | | J-batch-blind-krr-repulsive.md:16 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 37,
+    "repo": "experiments",
+    "text": "| J-14 | metric : log-density -11.7 | -11.72 | J-batch-blind-krr-repulsive.md:17 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 38,
+    "repo": "experiments",
+    "text": "| J-14 | detail : 0.61->1.08, +16.4->+4.7, 18 pas | 0.6140->1.0806, +16.44->+4.72 | J-batch-blind-krr-repulsive.md:15-17 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 39,
+    "repo": "experiments",
+    "text": "| J-14 | detail : N=65k (paper 1M) | | J-batch-blind-krr-repulsive.md:19 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 40,
+    "repo": "experiments",
+    "text": "| J-14 | detail : balayage beta, NN 1.55-1.82x, logZ -2.13 \u00e0 -33.65, beta 10-80, saturation 50-80 | 1,55 (beta 10) \u00e0 1,82 (beta 80) ; -2,127 \u00e0 -33,653 ; \"sature (1,81 -> 1,82 entre 50 et 80)\" | J14-scaleup.md:71-75, 79-80, 118 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 49,
+    "repo": "experiments",
+    "text": "| J-18 | metric : best KRR 0.091 (gamma=0.1) | 0.0910 (gamma=0.1, k=20, lam=1e-2) ; le meilleur du balayage k x lambda est 2.2452 : \"best\" d\u00e9signe le contr\u00f4le gamma, que le rapport appelle \"its best gamma (0.09)\" | J-batch10-partial-complet",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 50,
+    "repo": "experiments",
+    "text": "| J-18 | metric : MLP 0.0093 | 0.0093 | J-batch10-partial-completion.md:39 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 51,
+    "repo": "experiments",
+    "text": "| J-18 | detail : gamma calibr\u00e9 = mode d'\u00e9chec, 2.27 au gamma m\u00e9dian-NN | 2.2716 | J-batch10-partial-completion.md:42-43 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 52,
+    "repo": "experiments",
+    "text": "| J-18 | detail : ~10x pire que le MLP | 0.0910/0.0093 = 9.8 | J-batch10-partial-completion.md:44-45 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 53,
+    "repo": "experiments",
+    "text": "| J-18 | detail : z\u00e9ro-\u00e9poque non soutenu | | J-batch10-partial-completion.md:30, 45 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 63,
+    "repo": "experiments",
+    "text": "| J-12 | metric : 0.0058 vs bruit 0.236 (97.5%) | 0.0058 vs 0.2360 ; (0.236-0.0058)/0.236 = 97.5% (agr\u00e9gation exacte) | J-batch10-partial-completion.md:15 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 64,
+    "repo": "experiments",
+    "text": "| J-12 | detail : convergence ~50 pas Euler (0.0069), plateau ensuite | table 50:0.0069, 100:0.0075, 500:0.0078 ; \"converges by ~50 Euler steps\" | J-batch10-partial-completion.md:11-17 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 65,
+    "repo": "experiments",
+    "text": "| J-12 | detail : mean/std = cible | | J-batch10-partial-completion.md:16 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 66,
+    "repo": "experiments",
+    "text": "| J-12 | detail : flow-matching seed, pas le pont complet | | J-batch10-partial-completion.md:18 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 75,
+    "repo": "experiments",
+    "text": "| J-13 | metric : LID 809 (L3) -> 2.46 (L24), m\u00e9diane 5.88 | 809.33, 2.46, 5.88 | J-batch10-partial-completion.md:23-24 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 76,
+    "repo": "experiments",
+    "text": "| J-13 | detail : 1921 tokens, dim 896 | | J-batch10-partial-completion.md:22 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 77,
+    "repo": "experiments",
+    "text": "| J-13 | detail : d\u00e9but quasi plein-dim, compression ~2.5 | | J-batch10-partial-completion.md:23, 26-27 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 78,
+    "repo": "experiments",
+    "text": "| J-13 | detail : stable k=5/10/20 | 3.02/2.46/2.26 - mot du rapport ; \u00e9cart ~25%, \"stable\" est optimiste | J-batch10-partial-completion.md:25 | TRUE (nuance) |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 87,
+    "repo": "experiments",
+    "text": "| J-19 | metric : CPU steady 0.706 (K=400) | K=100 0.991, K=400 0.706, K=800 0.997 | J-batch10-partial-completion.md:52-54 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 88,
+    "repo": "experiments",
+    "text": "| J-19 | metric : T4 10 graines, toutes NEGATIF (-0.14/-0.06/-0.20) | -0.136/-0.059/-0.198 | J-T4-gpu-results.md:13-15, 43-45 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 89,
+    "repo": "experiments",
+    "text": "| J-19 | detail : monte la perche vs hasard 0.017, 45\u00b0 r\u00e9siduel \u00e0 K=400 | final /theta/ = 0.787 rad = 45.1\u00b0 | J-batch10-partial-completion.md:56 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 90,
+    "repo": "experiments",
+    "text": "| J-19 | detail : sweep K non monotone, variance mono-graine | 0.991/0.706/0.997 | J-batch10-partial-completion.md:57-58 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 91,
+    "repo": "experiments",
+    "text": "| J-19 | detail : T4 torch 2.14.1+cu130, 10 graines, moyennes -0.136+-0.651, -0.059+-0.641, -0.198+-0.571 | | J-T4-gpu-results.md:1, 43-45 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 92,
+    "repo": "experiments",
+    "text": "| J-19 | detail : sweep CPU 5 graines sur Actions (r2_mppi_cartpole.txt) : +0.592+-0.664 / -0.096+-0.726 / +0.585+-0.343 | le txt cit\u00e9 contient le run 12 graines (+0.026/+0.225/+0.220, l.3-5) ; les moyennes 5 graines ne subsistent qu'en M36",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 93,
+    "repo": "experiments",
+    "text": "| J-19 | detail : rerun 12 graines +0.026+-0.717, +0.225+-0.695, +0.220+-0.703 | | M36-mppi-12seeds.md:12-14 ; r2_mppi_cartpole.txt:3-5 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/J-partA.md",
+    "line": 94,
+    "repo": "experiments",
+    "text": "| J-19 | detail : l'ordre change encore | | M36-mppi-12seeds.md:22-24 | TRUE |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/SPEC-part2.md",
+    "line": 9,
+    "repo": "experiments",
+    "text": "- **ECART NON DOCUMENTE** : mesure diff\u00e9rente, sans mention de l'\u00e9cart (le rapport peut conclure TRUE/PARTIAL par ailleurs).",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/SPEC-part5.md",
+    "line": 21,
+    "repo": "experiments",
+    "text": "| Estimateur | partitions gaussiennes dual-\u00e9chelle via XPv4 (\u03c31=0.08, \u03c32=0.13) | Levina-Bickel MLE (aucune fonction de partition) | **ECART NON DOCUMENTE** (substitution non signal\u00e9e, J-13 marqu\u00e9 TRUE sans caveat) | spec:12-14 ; R1-lid.md:3",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/SPEC-part5.md",
+    "line": 139,
+    "repo": "experiments",
+    "text": "lieu des partitions gaussiennes dual-\u00e9chelle), pr\u00e9sent\u00e9e comme TRUE sans caveat.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/consolidation/SPEC-part4.md",
+    "line": 123,
+    "repo": "experiments",
+    "text": "| Gain de pruning en D \u2208 [10,64], pas d'explosion 2^D | gain | 5.6x \u00e0 D=2 ; 1.0x \u00e0 D=8 ; 1.0x \u00e0 D=64 (verdict \u00ab FALSE in high D \u00bb) | \u00c9CART DOCUMENT\u00c9 | spec:10-12,44 ; J-batch6:3,9-18 |",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/consolidation/SPEC-part4.md",
+    "line": 140,
+    "repo": "experiments",
+    "text": "Note : le rapport conclut \u00ab TRUE \u00bb pour une autre affirmation (aucun point sous la borne de Shannon, \u00e9cart +0.845 bit), pas pour l'exactitude pointwise de la spec.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/ecosystem/CLAIMS.md",
+    "line": 7,
+    "repo": "experiments",
+    "text": "| TRUE | 1 |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/bench/prompt-bench/PROMPT-BENCH-REAL.md",
+    "line": 31,
+    "repo": "experiments",
+    "text": "| B stack | 11/11 | 1/2 | 8 (marked 1 UNVERIFIABLE) | 2/2 | 1 (ck) |",
+    "verdict": "UNVERIFIABLE"
+  },
+  {
+    "file": "docs/bench/prompt-bench/PROMPT-BENCH-REAL.md",
+    "line": 42,
+    "repo": "experiments",
+    "text": "TRUE: on real tasks, all four conditions are equally correct on the core answers",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/bench/prompt-bench/PROMPT-BENCH-REAL.md",
+    "line": 46,
+    "repo": "experiments",
+    "text": "FALSE: none is \"better\" in general - n=1 per cell, 3 tasks, and the subagents share a",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/bench/prompt-bench/PROMPTS.md",
+    "line": 46,
+    "repo": "experiments",
+    "text": "5. DISCIPLINE DU VERDICT : chaque affirmation finit par exactement un TRUE / FALSE / UNVERIFIABLE.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/bench/prompt-bench/PROMPT-BENCH.md",
+    "line": 9,
+    "repo": "experiments",
+    "text": "- **P_B** pile actuelle reconstruite: Auditor (verdicts TRUE/FALSE/UNVERIFIABLE) + Pareto Caveman.",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/bench/prompt-bench/PROMPT-BENCH.md",
+    "line": 39,
+    "repo": "experiments",
+    "text": "TRUE: sur ces taches, la justesse est au plafond pour les trois (9/9 cellules correctes); aucune",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/bench/prompt-bench/PROMPT-BENCH.md",
+    "line": 45,
+    "repo": "experiments",
+    "text": "FALSE: aucune des trois n'est \"meilleure\" au sens statistique - n=1 par cellule, 3 taches, et les",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/bench/prompt-bench/SENTINEL-APEX.md",
+    "line": 16,
+    "repo": "experiments",
+    "text": "(each verdict is exactly one of TRUE / FALSE / UNVERIFIABLE).",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/bench/prompt-bench/SENTINEL-APEX.md",
+    "line": 45,
+    "repo": "experiments",
+    "text": "DISPUTE FORMAT: [CLAIM] -> [CHECK] -> [EVIDENCE] -> [VERDICT: TRUE | FALSE | UNVERIFIABLE].",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/bench/prompt-bench/PROMPT-BENCH-REAL2.md",
+    "line": 35,
+    "repo": "experiments",
+    "text": "TRUE: no variant invents defects on a clean file, and all but V5 get the standard",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/bench/prompt-bench/PROMPT-BENCH-REAL2.md",
+    "line": 39,
+    "repo": "experiments",
+    "text": "FALSE: no variant is \"better\" statistically - n=1 per cell, 2 tasks, shared base prompt.",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/bench/prompt-bench/PROMPT-BENCH-REAL2.md",
+    "line": 80,
+    "repo": "experiments",
+    "text": "TRUE: each clause alone lands at 9.3-10.7, all above the base (7.33) and above the best",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/bench/prompt-bench/PROMPT-BENCH-REAL2.md",
+    "line": 84,
+    "repo": "experiments",
+    "text": "FALSE (self-falsification of the above): that W2 is \"the\" driver. W2's three counts",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "docs/bench/prompt-bench/PROMPT-BENCH-REAL2.md",
+    "line": 92,
+    "repo": "experiments",
+    "text": "TRUE: no run invents a structural defect (every run reports the 5 categories clean -",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/bench/prompt-bench/PROMPT-BENCH-REAL2.md",
+    "line": 96,
+    "repo": "experiments",
+    "text": "FALSE: any ranking. With n = 3 every range overlaps (V6's 8-10 overlaps V3/V4/C at 8,",
+    "verdict": "FALSE"
+  },
+  {
+    "file": "RESEARCH-REFERENCE.md",
+    "line": 207,
+    "repo": "superspear",
+    "text": "| **hill** \u2705 | pharmacology dose-response | **TRUE ZERO** at 9 units | c\u00b3/(1+c\u00b3) scaffold \u2192 exact recovery |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "RELEASE_NOTES.md",
+    "line": 11,
+    "repo": "superspear",
+    "text": "- **Edge CPU measurements (WASM, 200k elements)**: SiLU **\u00d72.12** (864 \u2192 409 ns/el), GELU \u00d72.32 vs industry tanh approximant. Slower variants are reported as measured, not hidden.",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "LAUNCH_POST.md",
+    "line": 7,
+    "repo": "superspear",
+    "text": "- On this machine (WASM, 200k elements): algebraic SiLU runs **\u00d72.12 faster** than the exp-based reference (409 vs 864 ns/el), GELU \u00d72.32. The fast sigmoid slot is *slower* here (\u00d70.82) \u2014 reported as measured.",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "SYNERGIES.md",
+    "line": 21,
+    "repo": "superspear",
+    "text": "| 6 | **Unified claims index**: every TRUE / FALSE / UNVERIFIABLE / measured claim with file:line | `ecosystem.py claims` -> `docs/ecosystem/CLAIMS.md` |",
+    "verdict": "TRUE"
+  },
+  {
+    "file": "docs/TOP100.md",
+    "line": 28,
+    "repo": "superspear",
+    "text": "18. **Measured-speed gate for fast slots** - 5 of 46 measured slots deliver under 1.05x, so require real speed before a slot is promoted - REPORTS/fast-slots-bench.md - effort S",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/TOP100.md",
+    "line": 44,
+    "repo": "superspear",
+    "text": "31. **XENO BF16 lossless weights** - bit-exact on 290/290 real Qwen2.5 tensors, 66.4% storage / 72.5% RAM (Qwen4-35B 113.65 -> 75.38 GB) - XENO-TOP50 #29 / issue #43 - effort M",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/TOP100.md",
+    "line": 53,
+    "repo": "superspear",
+    "text": "40. **int8 + RMSNorm + SwiGLU pw8 combo** - the full stack measured 2.46x generation / 1.70x prefill on Qwen2.5-0.5B low-end CPU, and stays coherent where combo_fast drifts - XENO-TOP50 #20 / issue #40 - effort L",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/TOP100.md",
+    "line": 84,
+    "repo": "superspear",
+    "text": "68. **Industrialize ledger compression** - 91/91 files bit-exact, 2.95 MB -> 114 KB (3.88%) vs deflate-9 4.59%, wired into the ledger pipeline and CI - XENO-TOP50 #28 / issue #42 - effort M",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/TOP100.md",
+    "line": 97,
+    "repo": "superspear",
+    "text": "78. **KV sparse SSA Top-4%** - 7.54x faster than dense at 71.9% RAM on Huginn 32-loop, with the context loss measured - XENO-TOP50 #24 / issue #30 - effort M",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/XENO-TOP50.md",
+    "line": 45,
+    "repo": "superspear",
+    "text": "28. **Compression ledger XENO** \u2705 script\u00e9 (`scripts/xeno-ledger.mjs`) : 91/91 fichiers bit-exact (sha256), 2.95 MB \u2192 114 KB (**3.88%**) vs deflate-9 4.59% \u2192 **1.18x plus petit**.",
+    "verdict": "MEASURED"
+  },
+  {
+    "file": "docs/XENO-TOP50.md",
+    "line": 46,
+    "repo": "superspear",
+    "text": "29. **XENO BF16 lossless** \u2014 bit-exact `memcmp==0` sur 290/290 tenseurs r\u00e9els Qwen2.5 ; 66.4% stockage / 72.5% RAM ; Qwen4-35B : 113.65 \u2192 75.38 GB.",
+    "verdict": "MEASURED"
+  }
+]

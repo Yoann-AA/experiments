@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""Cross-repo ecosystem tooling for bahira/{SpearVM,brainlab,experiments,superspear}.
+
+Stdlib only. Expects the four repos checked out side by side under --root
+(default: the parent of this repository).
+
+Subcommands (each writes a machine-readable report under docs/ecosystem/):
+  manifest   repos, HEAD, size, languages, test/CI presence, cross-repo mentions  -> manifest.json
+  links      broken relative markdown links and links between the repos            -> links.json
+  claims     every sentence with a TRUE/FALSE/UNVERIFIABLE verdict or measured
+             number+unit, indexed across repos with file:line                      -> claims.json, CLAIMS.md
+  gaps       synergies missing: repos that never reference each other, repos
+             without tests/CI/CHANGELOG/LICENSE, orphan docs                        -> gaps.json
+  drift      sha256 fingerprint of every result artifact; diff against a baseline
+             (--baseline FILE) to detect silently changed numbers                   -> fingerprint.json
+  all        run everything
+
+Exit code is 1 when `links` finds broken links or `drift` finds changed artifacts
+(use --no-fail to always exit 0).
+"""
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+REPOS = ["SpearVM", "brainlab", "experiments", "superspear"]
+SKIP_DIRS = {".git", "node_modules", "target", "__pycache__", ".venv", "dist", "build", ".next"}
+LANG = {".py": "Python", ".c": "C", ".h": "C", ".ts": "TypeScript", ".tsx": "TypeScript", ".js": "JavaScript",
+        ".mjs": "JavaScript", ".rs": "Rust", ".md": "Markdown", ".json": "JSON", ".yml": "YAML", ".yaml": "YAML"}
+OUT = Path(__file__).resolve().parent.parent / "docs" / "ecosystem"
+
+
+def files(repo: Path):
+    for p in repo.rglob("*"):
+        if p.is_file() and not (set(p.relative_to(repo).parts) & SKIP_DIRS):
+            yield p
+
+
+def git(repo: Path, *a):
+    try:
+        return subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True, check=True).stdout.strip()
+    except Exception:
+        return ""
+
+
+def read(p: Path):
+    try:
+        return p.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+
+
+def write(name, obj):
+    OUT.mkdir(parents=True, exist_ok=True)
+    p = OUT / name
+    p.write_text(obj if isinstance(obj, str) else json.dumps(obj, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"wrote {p}")
+
+
+def mentions(repos):
+    """repo A -> {repo B: count of textual references to B inside A's text files}."""
+    m = {a: {b: 0 for b in REPOS if b != a} for a in repos}
+    for a, root in repos.items():
+        for p in files(root):
+            if p.suffix.lower() not in (".md", ".py", ".ts", ".mjs", ".js", ".yml", ".json", ".toml", ".rs") or p.stat().st_size > 2_000_000:
+                continue
+            t = read(p).lower()
+            for b in m[a]:
+                m[a][b] += t.count(b.lower())
+    return m
+
+
+def cmd_manifest(repos, _a):
+    out = {}
+    for name, root in repos.items():
+        langs, n = {}, 0
+        for p in files(root):
+            n += 1
+            l = LANG.get(p.suffix.lower())
+            if l:
+                langs[l] = langs.get(l, 0) + 1
+        out[name] = {
+            "head": git(root, "rev-parse", "--short", "HEAD"),
+            "last_commit": git(root, "log", "-1", "--format=%cI"),
+            "files": n,
+            "languages": langs,
+            "has_tests": any(p.name.startswith(("test_", "tests_")) or ".test." in p.name or "tests" in p.parts for p in files(root)),
+            "has_ci": (root / ".github" / "workflows").is_dir(),
+            "has_license": any((root / x).exists() for x in ("LICENSE", "LICENSE.md")),
+            "has_changelog": (root / "CHANGELOG.md").exists(),
+        }
+    out["_cross_mentions"] = mentions(repos)
+    write("manifest.json", out)
+    return 0
+
+
+LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+
+
+def cmd_links(repos, a):
+    broken, cross = [], {}
+    for name, root in repos.items():
+        for p in files(root):
+            if p.suffix.lower() != ".md":
+                continue
+            for i, line in enumerate(read(p).splitlines(), 1):
+                for tgt in LINK.findall(line):
+                    for other in REPOS:
+                        if other != name and f"github.com/bahira/{other}" in tgt:
+                            cross.setdefault(f"{name}->{other}", 0)
+                            cross[f"{name}->{other}"] += 1
+                    if re.match(r"^(https?:|mailto:|#|data:)", tgt):
+                        continue
+                    path = tgt.split("#")[0].split("?")[0].strip("<>")
+                    if not path:
+                        continue
+                    dest = (root / path.lstrip("/")) if path.startswith("/") else (p.parent / path)
+                    if not dest.exists():
+                        broken.append({"repo": name, "file": str(p.relative_to(root)), "line": i, "target": tgt})
+    write("links.json", {"broken": broken, "cross_links": cross})
+    print(f"{len(broken)} broken relative links")
+    return 1 if broken and not a.no_fail else 0
+
+
+VERDICT = re.compile(r"\b(TRUE|FALSE|UNVERIFIABLE)\b")
+MEASURED = re.compile(r"\b\d+(?:\.\d+)?\s?(?:x|×|%|ms|µs|us|ns|MB|GB|MiB|GiB|tok/s|GFLOPS|bit-exact)\b")
+
+
+def cmd_claims(repos, _a):
+    claims = []
+    for name, root in repos.items():
+        for p in files(root):
+            if p.suffix.lower() != ".md" or p.stat().st_size > 1_000_000:
+                continue
+            for i, line in enumerate(read(p).splitlines(), 1):
+                s = line.strip()
+                if not s or s.startswith(("```", "|---", "#")):
+                    continue
+                v = VERDICT.search(s)
+                if v or (MEASURED.search(s) and ("measured" in s.lower() or "bit-exact" in s.lower())):
+                    claims.append({"repo": name, "file": str(p.relative_to(root)), "line": i,
+                                   "verdict": v.group(1) if v else "MEASURED", "text": s[:240]})
+    write("claims.json", claims)
+    by = {}
+    for c in claims:
+        by.setdefault(c["verdict"], []).append(c)
+    md = ["# Cross-repo claims index", "", "Generated by `tools/ecosystem.py claims`. Do not edit.", "",
+          "| verdict | count |", "|---|---|"] + [f"| {k} | {len(v)} |" for k, v in sorted(by.items())] + [""]
+    for k in ("FALSE", "UNVERIFIABLE"):
+        md += [f"## {k}", ""] + [f"- `{c['repo']}/{c['file']}:{c['line']}` — {c['text']}" for c in by.get(k, [])[:200]] + [""]
+    write("CLAIMS.md", "\n".join(md))
+    return 0
+
+
+def cmd_gaps(repos, _a):
+    gaps = []
+    m = mentions(repos)
+    for a_, row in m.items():
+        for b, n in row.items():
+            if n == 0:
+                gaps.append({"kind": "no-reference", "detail": f"{a_} never mentions {b}"})
+    for name, root in repos.items():
+        for label, ok in (("CI workflow", (root / ".github" / "workflows").is_dir()),
+                          ("LICENSE", any((root / x).exists() for x in ("LICENSE", "LICENSE.md"))),
+                          ("CHANGELOG.md", (root / "CHANGELOG.md").exists()),
+                          ("SYNERGIES.md", (root / "SYNERGIES.md").exists() or (root / "docs" / "SYNERGIES.md").exists()),
+                          ("SECURITY.md", (root / "SECURITY.md").exists() or (root / ".github" / "SECURITY.md").exists())):
+            if not ok:
+                gaps.append({"kind": "missing", "detail": f"{name} has no {label}"})
+        readme = read(root / "README.md")
+        for d in sorted((root / "docs").glob("*.md")) if (root / "docs").is_dir() else []:
+            if d.name not in readme and d.stem not in readme and d.name != "README.md":
+                gaps.append({"kind": "orphan-doc", "detail": f"{name}/docs/{d.name} is not linked from README.md"})
+    write("gaps.json", gaps)
+    print(f"{len(gaps)} gaps")
+    return 0
+
+
+def artifact_files(repos):
+    pats = {"brainlab": ["artifacts/*.json"], "experiments": ["docs/feed.json", "bench/**/*.json", "science/**/*.json"],
+            "superspear": ["spear-hall-of-fame.json", "*-results.json"], "SpearVM": ["docs/bench/**/*.json"]}
+    for name, root in repos.items():
+        for pat in pats.get(name, []):
+            for p in sorted(root.glob(pat)):
+                if p.is_file():
+                    yield name, p
+
+
+def volatile(o):
+    """drop timestamps/updated fields so re-runs of the same numbers hash equal."""
+    if isinstance(o, dict):
+        return {k: volatile(v) for k, v in o.items() if k not in ("timestamp", "updated", "generated", "git_head", "generatedAt")}
+    if isinstance(o, list):
+        return [volatile(v) for v in o]
+    return o
+
+
+def cmd_drift(repos, a):
+    fp = {}
+    for name, p in artifact_files(repos):
+        try:
+            canon = json.dumps(volatile(json.loads(read(p))), sort_keys=True)
+        except json.JSONDecodeError:
+            canon = read(p)
+        fp[f"{name}/{p.relative_to(repos[name])}"] = hashlib.sha256(canon.encode()).hexdigest()
+    write("fingerprint.json", fp)
+    if not a.baseline:
+        print(f"{len(fp)} artifacts fingerprinted (no baseline given)")
+        return 0
+    base = json.loads(Path(a.baseline).read_text())
+    changed = sorted(k for k in fp if k in base and fp[k] != base[k])
+    added, removed = sorted(set(fp) - set(base)), sorted(set(base) - set(fp))
+    print(f"changed={len(changed)} added={len(added)} removed={len(removed)}")
+    for k in changed:
+        print("  CHANGED", k)
+    return 1 if changed and not a.no_fail else 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=["manifest", "links", "claims", "gaps", "drift", "all"])
+    ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
+    ap.add_argument("--baseline")
+    ap.add_argument("--no-fail", action="store_true")
+    ap.add_argument("--out", type=Path, help="report directory (default docs/ecosystem)")
+    a = ap.parse_args()
+    global OUT
+    if a.out:
+        OUT = a.out
+    repos = {r: a.root / r for r in REPOS if (a.root / r).is_dir()}
+    if not repos:
+        sys.exit(f"no repos found under {a.root}")
+    cmds = {"manifest": cmd_manifest, "links": cmd_links, "claims": cmd_claims, "gaps": cmd_gaps, "drift": cmd_drift}
+    todo = list(cmds) if a.cmd == "all" else [a.cmd]
+    rc = 0
+    for c in todo:
+        rc |= cmds[c](repos, a)
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())
