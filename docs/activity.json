@@ -1,13 +1,31 @@
 {
- "generated_at": "2026-12-18T15:29:50Z",
+ "generated_at": "2026-12-18T23:20:34Z",
  "repo": {
   "stars": 0,
   "forks": 0,
   "open_issues": 2,
-  "pushed_at": "2026-12-18T08:49:57Z",
+  "pushed_at": "2026-12-18T22:22:13Z",
   "url": "https://github.com/bahira/experiments"
  },
  "commits": [
+  {
+   "sha": "7a1db65",
+   "msg": "feat: merge brainlab into feed, champions/header CI, drift baseline, export tests",
+   "date": "2026-12-18T22:22:12Z",
+   "author": "Antigravity"
+  },
+  {
+   "sha": "0ce9db2",
+   "msg": "feat: cross-repo synergies (ecosystem tooling, C99 champions header, feed bridge, governance files)",
+   "date": "2026-12-18T22:02:04Z",
+   "author": "Antigravity"
+  },
+  {
+   "sha": "7b3331c",
+   "msg": "activity: snapshot 2026-12-18T15:29:50Z",
+   "date": "2026-12-18T15:29:50Z",
+   "author": "github-actions[bot]"
+  },
   {
    "sha": "b879a02",
    "msg": "activity: snapshot 2026-12-18T08:49:56Z",
@@ -48,24 +66,6 @@
    "sha": "ce92a2e",
    "msg": "activity: snapshot 2026-12-17T09:05:58Z",
    "date": "2026-12-17T09:05:58Z",
-   "author": "github-actions[bot]"
-  },
-  {
-   "sha": "be07251",
-   "msg": "activity: snapshot 2026-12-17T02:55:49Z",
-   "date": "2026-12-17T02:55:49Z",
-   "author": "github-actions[bot]"
-  },
-  {
-   "sha": "5d4b544",
-   "msg": "activity: snapshot 2026-12-16T22:46:01Z",
-   "date": "2026-12-16T22:46:01Z",
-   "author": "github-actions[bot]"
-  },
-  {
-   "sha": "4f9ac9f",
-   "msg": "activity: snapshot 2026-12-16T15:33:28Z",
-   "date": "2026-12-16T15:33:28Z",
    "author": "github-actions[bot]"
   }
  ],
@@ -112,7 +112,7 @@
   },
   {
    "day": "2026-12-15",
-   "n": 39
+   "n": 36
   },
   {
    "day": "2026-12-16",
@@ -124,7 +124,7 @@
   },
   {
    "day": "2026-12-18",
-   "n": 2
+   "n": 5
   }
  ],
  "runs": [
@@ -132,65 +132,65 @@
    "workflow": "activity",
    "status": "in_progress",
    "conclusion": null,
-   "started": "2026-12-18T15:29:20Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/50326987367",
+   "started": "2026-12-18T23:20:20Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/50409394427",
    "seconds": null
+  },
+  {
+   "workflow": "ci",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-18T22:22:15Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/50400815504",
+   "seconds": 24
+  },
+  {
+   "workflow": "tools",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-18T22:22:15Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/50400815415",
+   "seconds": 13
   },
   {
    "workflow": "pages build and deployment",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-18T08:49:59Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/50260354406",
-   "seconds": 58
+   "started": "2026-12-18T22:22:14Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/50400813624",
+   "seconds": 81
   },
   {
-   "workflow": "activity",
+   "workflow": "tools",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-18T08:49:43Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/50260317713",
+   "started": "2026-12-18T22:02:08Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/50397567153",
+   "seconds": 26
+  },
+  {
+   "workflow": "ci",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-18T22:02:08Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/50397567116",
    "seconds": 17
   },
   {
    "workflow": "pages build and deployment",
    "status": "completed",
    "conclusion": "success",
-   "started": "2026-12-18T02:43:24Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/50211599903",
-   "seconds": 46
+   "started": "2026-12-18T22:02:07Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/50397565269",
+   "seconds": 47
   },
   {
    "workflow": "activity",
    "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-18T02:43:15Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/50211580876",
-   "seconds": 10
-  },
-  {
-   "workflow": "pages build and deployment",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-17T23:36:27Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/50184651238",
-   "seconds": 57
-  },
-  {
-   "workflow": "activity",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-17T23:36:17Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/50184624121",
-   "seconds": 12
-  },
-  {
-   "workflow": "pages build and deployment",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-17T20:09:48Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/50146660114",
-   "seconds": 43
+   "conclusion": "failure",
+   "started": "2026-12-18T19:57:35Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/50376794335",
+   "seconds": 17
   }
  ],
  "issues": [
