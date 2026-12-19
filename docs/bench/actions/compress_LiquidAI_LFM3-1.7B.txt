@@ -1,7 +1,7 @@
 tensors compressed: raw 3457.2 MB
-  xeno   2299.2 MB  ratio 0.6651  speed   566.7 MB/s
-  zstd   2668.8 MB  ratio 0.7720  speed     2.4 MB/s
-  lzma   2435.0 MB  ratio 0.7043  speed     1.5 MB/s
+  xeno   2299.2 MB  ratio 0.6651  speed   416.7 MB/s
+  zstd   2668.8 MB  ratio 0.7720  speed     2.3 MB/s
+  lzma   2435.0 MB  ratio 0.7043  speed     1.3 MB/s
   XENO roundtrip: bit-exact on every tensor
 (common.py not importable here: summary printed only, per-tensor data in e07_per_tensor.jsonl)
-wall 3798.42 s, max RSS 4307704 KB
+wall 4087.45 s, max RSS 4369008 KB
