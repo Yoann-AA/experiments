@@ -62,5 +62,11 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/bench/actions
           git commit -m "xpv4: Actions results for T=${{ inputs.Ts }}" || { echo "nothing to commit"; exit 0; }
-          git pull --rebase --autostash
-          git push
+          # retry: concurrent runs push to main at the same time
+          ok=0
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash && git push; then ok=1; break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 3
+          done
+          [ "$ok" = 1 ] || { echo "push failed after 5 attempts"; exit 1; }

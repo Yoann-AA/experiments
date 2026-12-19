@@ -30,5 +30,11 @@ jobs:
           git add docs/activity.json
           git diff --cached --quiet && { echo "no change"; exit 0; }
           git commit -m "activity: snapshot $(date -u +%FT%TZ)"
-          git pull --rebase --autostash
-          git push
+          # retry: concurrent runs push to main at the same time
+          ok=0
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash && git push; then ok=1; break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 3
+          done
+          [ "$ok" = 1 ] || { echo "push failed after 5 attempts"; exit 1; }
