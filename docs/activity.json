@@ -1,13 +1,19 @@
 {
- "generated_at": "2026-12-19T18:26:34Z",
+ "generated_at": "2026-12-19T21:33:49Z",
  "repo": {
   "stars": 0,
   "forks": 0,
   "open_issues": 2,
-  "pushed_at": "2026-12-19T14:47:35Z",
+  "pushed_at": "2026-12-19T18:26:36Z",
   "url": "https://github.com/bahira/experiments"
  },
  "commits": [
+  {
+   "sha": "90ffa91",
+   "msg": "activity: snapshot 2026-12-19T18:26:34Z",
+   "date": "2026-12-19T18:26:34Z",
+   "author": "github-actions[bot]"
+  },
   {
    "sha": "b7eaa2c",
    "msg": "xpv4: Actions results for T=4096 8960",
@@ -61,12 +67,6 @@
    "msg": "ratio: e08 bf16 ratio invariance",
    "date": "2026-12-18T23:50:27Z",
    "author": "github-actions[bot]"
-  },
-  {
-   "sha": "845228b",
-   "msg": "xpv4: Actions results for T=2048 4096 8192 8960",
-   "date": "2026-12-18T23:49:44Z",
-   "author": "github-actions[bot]"
   }
  ],
  "commit_days": [
@@ -108,7 +108,7 @@
   },
   {
    "day": "2026-12-15",
-   "n": 24
+   "n": 23
   },
   {
    "day": "2026-12-16",
@@ -124,7 +124,7 @@
   },
   {
    "day": "2026-12-19",
-   "n": 7
+   "n": 8
   }
  ],
  "runs": [
@@ -132,9 +132,25 @@
    "workflow": "activity",
    "status": "in_progress",
    "conclusion": null,
+   "started": "2026-12-19T21:33:36Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/50542478516",
+   "seconds": null
+  },
+  {
+   "workflow": "pages build and deployment",
+   "status": "completed",
+   "conclusion": "success",
+   "started": "2026-12-19T18:26:37Z",
+   "url": "https://github.com/bahira/experiments/actions/runs/50523501994",
+   "seconds": 50
+  },
+  {
+   "workflow": "activity",
+   "status": "completed",
+   "conclusion": "success",
    "started": "2026-12-19T18:26:21Z",
    "url": "https://github.com/bahira/experiments/actions/runs/50523475215",
-   "seconds": null
+   "seconds": 18
   },
   {
    "workflow": "pages build and deployment",
@@ -175,22 +191,6 @@
    "started": "2026-12-19T08:15:07Z",
    "url": "https://github.com/bahira/experiments/actions/runs/50464139994",
    "seconds": 48
-  },
-  {
-   "workflow": "activity",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-19T08:14:53Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/50464114535",
-   "seconds": 17
-  },
-  {
-   "workflow": "pages build and deployment",
-   "status": "completed",
-   "conclusion": "success",
-   "started": "2026-12-19T02:25:05Z",
-   "url": "https://github.com/bahira/experiments/actions/runs/50431461941",
-   "seconds": 57
   }
  ],
  "issues": [
