@@ -1,4 +1,14 @@
-# j09_bitbucket on ubuntu-latest, 2026-12-13T17:29:59Z, run 1
-clustered (4096 anchors, <=5 flips): N=16000000  argmax exact=True  argmax blocks opened 99070/1000000 (9.91%)  Gibbs(beta=10) opened 17.47%  logZ err=0.0e+00 (pruned-mass bound 1.0e-16)
-uniform random    : N=16000000  argmax exact=True  argmax blocks opened 165663/1000000 (16.57%)  Gibbs(beta=10) opened 46.38%  logZ err=0.0e+00 (pruned-mass bound 5.1e-16)
-wall 68.87 s, max RSS 15589276 KB
+# j09_bitbucket on ubuntu-latest, 2026-12-20T04:31:59Z, run 1
+Traceback (most recent call last):
+  File "/home/runner/work/experiments/experiments/science/j09_bitbucket.py", line 85, in <module>
+    evaluate(make_clustered(), "clustered (4096 anchors, <=5 flips)")
+  File "/home/runner/work/experiments/experiments/science/j09_bitbucket.py", line 41, in evaluate
+    w = pack(bits)
+        ^^^^^^^^^^
+  File "/home/runner/work/experiments/experiments/science/j09_bitbucket.py", line 24, in pack
+    return (bits.astype(np.uint64) << shifts).sum(1)
+            ^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 23.8 GiB for an array with shape (50000000, 64) and data type uint64
+Command exited with non-zero status 1
+wall 15.54 s, max RSS 10639036 KB
+FAILED with exit 1
