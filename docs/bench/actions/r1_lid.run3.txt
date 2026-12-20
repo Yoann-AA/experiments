@@ -1,8 +1,37 @@
-# r1_lid on ubuntu-latest, 2026-12-20T02:46:54Z, run 3
-Traceback (most recent call last):
-  File "/home/runner/work/experiments/experiments/science/r1_lid.py", line 9, in <module>
-    import torch
-ModuleNotFoundError: No module named 'torch'
-Command exited with non-zero status 1
-wall 0.06 s, max RSS 30896 KB
-FAILED with exit 1
+# r1_lid on ubuntu-latest, 2026-12-20T04:05:20Z, run 3
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:36,  7.90it/s]Loading weights:  80%|███████▉  | 231/290 [00:00<00:00, 1216.59it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1074.59it/s]
+tokens: 1921  layers: 25
+layer  LID mean  LID median
+    0     21.84       23.09
+    1      4.17        1.38
+    2      6.47        2.26
+    3    809.36        2.16
+    4      8.34        1.96
+    5      4.88        1.93
+    6      5.85        2.14
+    7      5.74        1.96
+    8     71.64        1.89
+    9      5.09        1.86
+   10      3.89        1.87
+   11      4.72        1.89
+   12      5.81        1.90
+   13      7.83        1.97
+   14      6.48        2.13
+   15      9.74        2.14
+   16      5.27        2.15
+   17     48.41        2.00
+   18      9.43        2.01
+   19      6.05        2.07
+   20      5.88        2.10
+   21     59.60        2.15
+   22      2.59        2.24
+   23      2.56        2.25
+   24      2.46        2.20
+
+LID mean across layers: min=2.46 (L24)  max=809.36 (L3)  median=5.88
+multi-k stability on last layer:
+  k= 5: mean=3.02 median=2.68
+  k=10: mean=2.46 median=2.20
+  k=20: mean=2.26 median=2.04
+embedding dim is 896 -> LID is far lower: intrinsic dimension is a small fraction
+wall 19.50 s, max RSS 3443140 KB

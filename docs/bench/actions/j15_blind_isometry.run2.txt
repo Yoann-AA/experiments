@@ -1,8 +1,8 @@
-# j15_blind_isometry on ubuntu-latest, 2026-12-20T02:46:54Z, run 2
-Traceback (most recent call last):
-  File "/home/runner/work/experiments/experiments/science/j15_blind_isometry.py", line 15, in <module>
-    import torch
-ModuleNotFoundError: No module named 'torch'
-Command exited with non-zero status 1
-wall 0.07 s, max RSS 31180 KB
-FAILED with exit 1
+# j15_blind_isometry on ubuntu-latest, 2026-12-20T04:05:51Z, run 2
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:38,  7.47it/s]Loading weights:  84%|████████▍ | 245/290 [00:00<00:00, 1254.38it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1118.96it/s]
+real embeddings: N=1024 D=64
+argmax identical under rotation: True  (2 == 2)
+UB_ball shift under rotation: 8.41e-02  (plain 2909984.5000 rot 2909984.4159, rel 2.89e-08)
+UB_box shift under rotation: 12.3285  (expect NON-zero: AABB not invariant)
+Procrustes recovery of R from (K, K~): ||R_rec - R|| = 3.55e-12  cos = 1.000000  (=> R is recoverable)
+wall 11.16 s, max RSS 3443800 KB
