@@ -1,0 +1,8 @@
+# r1_lid on ubuntu-latest, 2026-12-20T02:46:54Z, run 1
+Traceback (most recent call last):
+  File "/home/runner/work/experiments/experiments/science/r1_lid.py", line 9, in <module>
+    import torch
+ModuleNotFoundError: No module named 'torch'
+Command exited with non-zero status 1
+wall 0.07 s, max RSS 30924 KB
+FAILED with exit 1

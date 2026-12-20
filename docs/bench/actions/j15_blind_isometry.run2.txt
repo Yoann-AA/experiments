@@ -1,0 +1,8 @@
+# j15_blind_isometry on ubuntu-latest, 2026-12-20T02:46:54Z, run 2
+Traceback (most recent call last):
+  File "/home/runner/work/experiments/experiments/science/j15_blind_isometry.py", line 15, in <module>
+    import torch
+ModuleNotFoundError: No module named 'torch'
+Command exited with non-zero status 1
+wall 0.07 s, max RSS 31180 KB
+FAILED with exit 1
